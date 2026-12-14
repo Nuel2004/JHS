@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
 import { hermanoRepository } from '@/database/repositories';
 import type { Hermano } from '@/interfaces/Hermano';
@@ -15,7 +16,7 @@ const PUESTOS = [
   { id: 'Palma Grande',  label: 'Palma Grande',   desc: 'Palma rizada artesanal',           color: 'text-secondary  border-secondary/40  bg-secondary/5'},
   { id: 'Palma Chica',   label: 'Palma Chica',    desc: 'Para niños y acompañamiento',      color: 'text-secondary  border-secondary/30  bg-secondary/5'},
   { id: 'Costalero',     label: 'Costalero',      desc: 'Portador del paso',                color: 'text-red-700    border-red-400/40    bg-red-50'    },
-  { id: 'Sin asignar',   label: 'Sin preferencia',desc: 'Pendiente de asignación',          color: 'text-primary/40 border-secondary/15  bg-muted/40'  },
+  { id: 'Sin asignar',   label: 'Sin preferencia',desc: 'Pendiente de asignación',          color: 'text-primary/75 border-secondary/15  bg-muted/40'  },
 ];
 
 // ── Sub-componente: selector de puesto inline ─────────────────────────────────
@@ -49,7 +50,7 @@ function SelectorPuesto({ hermanoId, actual, onCambiado }: SelectorPuestoProps) 
         type="button"
         onClick={() => setAbierto(!abierto)}
         disabled={guardando}
-        className="flex items-center gap-1.5 px-2.5 py-1 border border-secondary/20 text-[9px] tracking-widest uppercase font-body text-primary/50 hover:border-secondary/50 hover:text-secondary transition-colors disabled:opacity-40"
+        className="flex items-center gap-1.5 px-2.5 py-1 border border-secondary/20 text-[9px] tracking-widest uppercase font-body text-primary/75 hover:border-secondary/50 hover:text-secondary transition-colors disabled:opacity-40"
       >
         {guardando
           ? <Loader2 size={10} className="animate-spin" />
@@ -75,7 +76,7 @@ function SelectorPuesto({ hermanoId, actual, onCambiado }: SelectorPuestoProps) 
                 onClick={() => cambiar(p.id)}
                 className={cn(
                   'w-full text-left px-3 py-2 font-body text-[10px] tracking-widest uppercase transition-colors hover:bg-muted/40',
-                  p.id === actual ? 'text-secondary' : 'text-primary/60'
+                  p.id === actual ? 'text-secondary' : 'text-primary/75'
                 )}
               >
                 {p.id === actual && '✓ '}{p.label}
@@ -95,7 +96,7 @@ function FilaHermano({ h, onCambiado }: { h: Hermano; onCambiado: (id: number, p
     <div className="flex items-center gap-3 px-4 py-2.5 hover:bg-muted/20 transition-colors">
       <div className="flex-1 min-w-0">
         <p className="font-serif text-sm text-primary truncate">{h.apellidos}, {h.nombre}</p>
-        <p className="font-body text-[10px] text-primary/35 truncate">{h.email}</p>
+        <p className="font-body text-[10px] text-primary/75 truncate">{h.email}</p>
       </div>
       <SelectorPuesto
         hermanoId={h.id}
@@ -109,6 +110,7 @@ function FilaHermano({ h, onCambiado }: { h: Hermano; onCambiado: (id: number, p
 // ── Página principal ─────────────────────────────────────────────────────────
 
 export default function AdminProcesionPage() {
+  useTitulo("Procesión · Administración");
   const [hermanos, setHermanos] = useState<Hermano[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -148,7 +150,7 @@ export default function AdminProcesionPage() {
       <div className="mb-8">
         <SectionLabel>Procesión</SectionLabel>
         <h1 className="font-display text-3xl md:text-4xl text-primary mt-1">Gestión de puestos</h1>
-        <p className="font-body text-sm text-primary/50 mt-1">
+        <p className="font-body text-sm text-primary/75 mt-1">
           Asigna y gestiona las posiciones de cada cofrade en la procesión
         </p>
       </div>
@@ -163,21 +165,21 @@ export default function AdminProcesionPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
             <div className="border border-secondary/15 p-4">
               <div className="flex items-center justify-between mb-2">
-                <p className="font-body text-[9px] tracking-widest uppercase text-primary/40">Total cofrades</p>
+                <p className="font-body text-[9px] tracking-widest uppercase text-primary/75">Total cofrades</p>
                 <Users size={13} className="text-primary/25" />
               </div>
               <p className="font-display text-3xl text-primary">{hermanos.length}</p>
             </div>
             <div className="border border-secondary/40 bg-secondary/5 p-4">
               <div className="flex items-center justify-between mb-2">
-                <p className="font-body text-[9px] tracking-widest uppercase text-primary/40">Asignados</p>
+                <p className="font-body text-[9px] tracking-widest uppercase text-primary/75">Asignados</p>
                 <CheckCircle2 size={13} className="text-secondary" />
               </div>
               <p className="font-display text-3xl text-secondary">{totalAsignados}</p>
             </div>
             <div className={cn('border p-4 col-span-2 md:col-span-1', sinPreferencia > 0 ? 'border-amber-400/30 bg-amber-50/50' : 'border-secondary/15')}>
               <div className="flex items-center justify-between mb-2">
-                <p className="font-body text-[9px] tracking-widest uppercase text-primary/40">Sin preferencia</p>
+                <p className="font-body text-[9px] tracking-widest uppercase text-primary/75">Sin preferencia</p>
                 <AlertCircle size={13} className={sinPreferencia > 0 ? 'text-amber-500' : 'text-primary/25'} />
               </div>
               <p className={cn('font-display text-3xl', sinPreferencia > 0 ? 'text-amber-600' : 'text-primary')}>
@@ -194,7 +196,7 @@ export default function AdminProcesionPage() {
                 <div className="px-4 py-3 border-b border-secondary/10 flex items-center justify-between bg-muted/20">
                   <div>
                     <p className="font-serif text-sm text-primary">{p.label}</p>
-                    <p className="font-body text-[10px] text-primary/40 mt-0.5">{p.desc}</p>
+                    <p className="font-body text-[10px] text-primary/75 mt-0.5">{p.desc}</p>
                   </div>
                   <span className={cn('ml-2 shrink-0 px-2 py-0.5 border text-[11px] font-display', p.color)}>
                     {p.hermanos.length}
@@ -218,7 +220,7 @@ export default function AdminProcesionPage() {
           </div>
 
           {hermanos.length === 0 && (
-            <p className="text-center font-body text-sm text-primary/35 py-16 border border-dashed border-secondary/20">
+            <p className="text-center font-body text-sm text-primary/75 py-16 border border-dashed border-secondary/20">
               No hay hermanos cofrades activos registrados.
             </p>
           )}

@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { Plus, Pencil, Trash2, EyeOff, Loader2 } from 'lucide-react';
@@ -14,6 +15,7 @@ const VACIO: VersiculoCreate = { coleccion: COLECCIONES[0].id, referencia: '', t
 const campo = 'w-full rounded-none border border-secondary/30 bg-background px-3 py-2 text-sm';
 
 export default function AdminPalabraPage() {
+  useTitulo("Libro de la Palabra · Administración");
   const [versiculos, setVersiculos] = useState<Versiculo[]>([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState<VersiculoCreate>(VACIO);
@@ -70,7 +72,7 @@ export default function AdminPalabraPage() {
           </Button>
         )}
       </div>
-      <p className="font-body text-sm text-primary/70 mb-8 max-w-2xl">
+      <p className="font-body text-sm text-primary/75 mb-8 max-w-2xl">
         Cada colección es una cinta del libro. El versículo del día sale de todas las colecciones; en Semana Santa, solo de «Entrada en Jerusalén».
         Mientras no haya ninguno publicado, la web enseña unos de muestra.
       </p>
@@ -128,25 +130,25 @@ export default function AdminPalabraPage() {
               <section key={c.id}>
                 <h2 className="font-display text-2xl text-primary mb-3 flex items-center gap-3">
                   <span className="inline-block w-3 h-6" style={{ background: c.color }} aria-hidden="true" />
-                  {c.titulo} <span className="font-body text-sm text-primary/50">{lista.length}</span>
+                  {c.titulo} <span className="font-body text-sm text-primary/75">{lista.length}</span>
                 </h2>
                 {lista.length === 0 ? (
-                  <p className="font-body text-sm text-primary/60 border border-dashed border-secondary/30 p-4">Sin versículos. Pulsa «Nuevo versículo» para añadir el primero.</p>
+                  <p className="font-body text-sm text-primary/75 border border-dashed border-secondary/30 p-4">Sin versículos. Pulsa «Nuevo versículo» para añadir el primero.</p>
                 ) : (
                   <ul className="divide-y divide-secondary/15 border-y border-secondary/15">
                     {lista.map((v) => (
                       <li key={v.id} className="py-3 flex gap-4 items-start">
-                        <span className="font-body text-xs text-primary/50 w-6 pt-1 tabular-nums">{v.orden}</span>
+                        <span className="font-body text-xs text-primary/75 w-6 pt-1 tabular-nums">{v.orden}</span>
                         <div className="flex-1 min-w-0">
                           <p className="font-serif text-primary font-semibold flex items-center gap-2">
                             {v.referencia}
-                            {!v.publicado && <span className="inline-flex items-center gap-1 text-xs font-body text-primary/50"><EyeOff size={12} /> Oculto</span>}
+                            {!v.publicado && <span className="inline-flex items-center gap-1 text-xs font-body text-primary/75"><EyeOff size={12} /> Oculto</span>}
                           </p>
                           <p className="font-body text-sm text-primary/75">{v.texto}</p>
-                          {v.nota && <p className="font-body text-sm italic text-primary/55 mt-1">{v.nota}</p>}
+                          {v.nota && <p className="font-body text-sm italic text-primary/75 mt-1">{v.nota}</p>}
                         </div>
-                        <button type="button" onClick={() => editar(v)} aria-label={`Editar ${v.referencia}`} className="p-2 text-primary/60 hover:text-secondary"><Pencil size={15} /></button>
-                        <button type="button" onClick={() => eliminar(v)} aria-label={`Eliminar ${v.referencia}`} className="p-2 text-primary/60 hover:text-destructive"><Trash2 size={15} /></button>
+                        <button type="button" onClick={() => editar(v)} aria-label={`Editar ${v.referencia}`} className="p-2 text-primary/75 hover:text-secondary"><Pencil size={15} /></button>
+                        <button type="button" onClick={() => eliminar(v)} aria-label={`Eliminar ${v.referencia}`} className="p-2 text-primary/75 hover:text-destructive"><Trash2 size={15} /></button>
                       </li>
                     ))}
                   </ul>

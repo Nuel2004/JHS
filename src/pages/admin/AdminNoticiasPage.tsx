@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useRef, useState } from 'react';
 import { noticiaRepository } from '@/database/repositories';
 import { useAuthStore } from '@/stores/authStore';
@@ -13,6 +14,7 @@ import { supabaseClient } from '@/database/supabase/Client';
 const VACIA: NoticiaCreate = { titulo: '', cuerpo: '', imagen_url: '', destacada: false, publicada: true };
 
 export default function AdminNoticiasPage() {
+  useTitulo("Noticias · Administración");
   const { sessionHermano } = useAuthStore();
   const hermano = sessionHermano!.hermano;
   const [noticias, setNoticias]     = useState<Noticia[]>([]);
@@ -132,13 +134,13 @@ export default function AdminNoticiasPage() {
           </p>
 
           <div className="space-y-1.5">
-            <Label className="text-[10px] uppercase tracking-widest text-primary/50">Título</Label>
+            <Label className="text-[10px] uppercase tracking-widest text-primary/75">Título</Label>
             <Input className="rounded-none border-secondary/30 bg-background"
               value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-[10px] uppercase tracking-widest text-primary/50">Cuerpo</Label>
+            <Label className="text-[10px] uppercase tracking-widest text-primary/75">Cuerpo</Label>
             <textarea rows={6}
               aria-label="Cuerpo de la noticia"
               className="w-full px-3 py-2 text-sm font-body bg-background border border-secondary/30 text-primary focus:outline-none focus:ring-1 focus:ring-secondary/40 resize-none"
@@ -147,7 +149,7 @@ export default function AdminNoticiasPage() {
 
           {/* Imagen / PDF */}
           <div className="space-y-2">
-            <Label className="text-[10px] uppercase tracking-widest text-primary/50">
+            <Label className="text-[10px] uppercase tracking-widest text-primary/75">
               Imagen o PDF (opcional)
             </Label>
 
@@ -159,13 +161,13 @@ export default function AdminNoticiasPage() {
                 ) : (
                   <img src={imagenActual} alt="" className="h-10 w-16 object-cover shrink-0" />
                 )}
-                <span className="font-body text-[11px] text-primary/50 truncate flex-1">
+                <span className="font-body text-[11px] text-primary/75 truncate flex-1">
                   Archivo actual
                 </span>
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, imagen_url: '' })}
-                  className="text-primary/30 hover:text-red-400 transition-colors"
+                  className="text-primary/75 hover:text-red-400 transition-colors"
                   title="Quitar imagen actual"
                 >
                   <X size={12} />
@@ -180,13 +182,13 @@ export default function AdminNoticiasPage() {
                   ? <FileText size={14} className="text-secondary shrink-0" />
                   : <Paperclip size={14} className="text-secondary shrink-0" />
                 }
-                <span className="font-body text-xs text-primary/70 truncate flex-1">
+                <span className="font-body text-xs text-primary/75 truncate flex-1">
                   {archivo.name}
                 </span>
                 <button
                   type="button"
                   onClick={quitarArchivo}
-                  className="text-primary/30 hover:text-red-400 transition-colors"
+                  className="text-primary/75 hover:text-red-400 transition-colors"
                 >
                   <X size={12} />
                 </button>
@@ -233,12 +235,12 @@ export default function AdminNoticiasPage() {
           </div>
 
           <div className="flex gap-6">
-            <label className="flex items-center gap-2 cursor-pointer font-body text-xs text-primary/60">
+            <label className="flex items-center gap-2 cursor-pointer font-body text-xs text-primary/75">
               <input type="checkbox" checked={form.publicada}
                 onChange={(e) => setForm({ ...form, publicada: e.target.checked })} />
               Publicada
             </label>
-            <label className="flex items-center gap-2 cursor-pointer font-body text-xs text-primary/60">
+            <label className="flex items-center gap-2 cursor-pointer font-body text-xs text-primary/75">
               <input type="checkbox" checked={form.destacada}
                 onChange={(e) => setForm({ ...form, destacada: e.target.checked })} />
               Destacada
@@ -251,7 +253,7 @@ export default function AdminNoticiasPage() {
               {guardando ? <Loader2 size={12} className="animate-spin" /> : 'Guardar'}
             </Button>
             <Button onClick={cancelar} variant="ghost"
-              className="rounded-none font-serif text-[10px] tracking-widest uppercase text-primary/50">
+              className="rounded-none font-serif text-[10px] tracking-widest uppercase text-primary/75">
               Cancelar
             </Button>
           </div>
@@ -270,15 +272,15 @@ export default function AdminNoticiasPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   {n.destacada && <Star size={11} className="text-secondary shrink-0" />}
-                  {!n.publicada && <EyeOff size={11} className="text-primary/30 shrink-0" />}
+                  {!n.publicada && <EyeOff size={11} className="text-primary/75 shrink-0" />}
                   {n.imagen_url && (
                     n.imagen_url.toLowerCase().endsWith('.pdf')
-                      ? <FileText size={11} className="text-primary/30 shrink-0" />
-                      : <Paperclip size={11} className="text-primary/30 shrink-0" />
+                      ? <FileText size={11} className="text-primary/75 shrink-0" />
+                      : <Paperclip size={11} className="text-primary/75 shrink-0" />
                   )}
                   <p className="font-serif text-sm text-primary truncate">{n.titulo}</p>
                 </div>
-                <p className="font-body text-[11px] text-primary/40">
+                <p className="font-body text-[11px] text-primary/75">
                   {new Date(n.fecha_publicacion).toLocaleDateString('es-ES')}
                   {' · '}
                   {n.cuerpo.slice(0, 60)}…
@@ -286,7 +288,7 @@ export default function AdminNoticiasPage() {
               </div>
               <div className="flex gap-2 shrink-0">
                 <button type="button" onClick={() => iniciarEdicion(n)}
-                  className="p-1.5 border border-secondary/20 text-primary/50 hover:text-secondary hover:border-secondary/40 transition-colors">
+                  className="p-1.5 border border-secondary/20 text-primary/75 hover:text-secondary hover:border-secondary/40 transition-colors">
                   <Pencil size={12} />
                 </button>
                 <button type="button" onClick={() => eliminar(n.id)}
@@ -297,7 +299,7 @@ export default function AdminNoticiasPage() {
             </div>
           ))}
           {noticias.length === 0 && (
-            <p className="text-center font-body text-sm text-primary/35 py-10">No hay noticias aún.</p>
+            <p className="text-center font-body text-sm text-primary/75 py-10">No hay noticias aún.</p>
           )}
         </div>
       )}

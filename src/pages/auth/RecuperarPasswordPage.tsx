@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
@@ -10,6 +11,7 @@ import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { Loader2, MailCheck } from 'lucide-react';
 
 export default function RecuperarPasswordPage() {
+  useTitulo("Recuperar contraseña");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState('');
@@ -41,7 +43,7 @@ export default function RecuperarPasswordPage() {
 
       <Card className="w-full max-w-md bg-muted/30 border-secondary/20 rounded-none shadow-none">
         <CardHeader className="text-center border-b border-secondary/10 pb-6">
-          <CardTitle className="font-display text-3xl text-primary">
+          <CardTitle role="heading" aria-level={1} className="font-display text-3xl text-primary">
             {sent ? 'Correo enviado' : 'Recuperar acceso'}
           </CardTitle>
         </CardHeader>
@@ -49,7 +51,7 @@ export default function RecuperarPasswordPage() {
           {sent ? (
             <div className="flex flex-col items-center gap-4 text-center">
               <MailCheck size={40} className="text-secondary" />
-              <p className="font-body text-sm text-primary/70">
+              <p className="font-body text-sm text-primary/75">
                 Hemos enviado un enlace de recuperación a{' '}
                 <span className="text-primary font-medium">{email}</span>.
                 Revisa tu bandeja de entrada y también la carpeta de spam.
@@ -57,7 +59,7 @@ export default function RecuperarPasswordPage() {
               <GoldenDivider className="w-full my-2" />
               <Link
                 to="/login"
-                className="font-serif text-[10px] tracking-widest uppercase text-secondary/70 hover:text-secondary no-underline transition-colors"
+                className="font-serif text-[10px] tracking-widest uppercase text-secondary hover:text-secondary no-underline transition-colors"
               >
                 Volver al inicio de sesión
               </Link>
@@ -65,10 +67,10 @@ export default function RecuperarPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <Label className="text-[10px] uppercase tracking-widest text-primary/70">
+                <Label htmlFor="recuperar-1" className="text-[10px] uppercase tracking-widest text-primary/75">
                   Correo electrónico
                 </Label>
-                <Input
+                <Input id="recuperar-1"
                   type="email"
                   required
                   autoComplete="email"
@@ -89,9 +91,9 @@ export default function RecuperarPasswordPage() {
                 {loading ? <Loader2 size={15} className="animate-spin" /> : 'Enviar enlace'}
               </Button>
 
-              <p className="text-center font-body text-[11px] text-primary/50">
+              <p className="text-center font-body text-[11px] text-primary/75">
                 ¿Recuerdas tu contraseña?{' '}
-                <Link to="/login" className="text-secondary hover:underline">
+                <Link to="/login" className="text-secondary underline underline-offset-2">
                   Inicia sesión
                 </Link>
               </p>

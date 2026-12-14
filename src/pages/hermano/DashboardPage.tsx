@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useAuthStore } from '@/stores/authStore';
 import { Link } from 'react-router-dom';
 import { GoldenDivider, SectionLabel } from '@/components/landing/Helpers';
@@ -63,6 +64,7 @@ const ACCESOS: AccesoItem[] = [
 ];
 
 export default function DashboardPage() {
+  useTitulo("Mi hermandad");
   const { sessionHermano, isCofrade } = useAuthStore();
   const hermano = sessionHermano!.hermano;
 
@@ -75,7 +77,7 @@ export default function DashboardPage() {
         <h1 className="font-display text-3xl md:text-4xl text-primary mt-1">
           Bienvenido, {hermano.nombre}
         </h1>
-        <p className="font-body text-sm text-primary/45 mt-1">{hermano.apellidos}</p>
+        <p className="font-body text-sm text-primary/75 mt-1">{hermano.apellidos}</p>
         <div className="mt-4">
           <EstadoBadge estado={hermano.estado} esCofrade={hermano.es_cofrade} />
         </div>
@@ -88,7 +90,7 @@ export default function DashboardPage() {
           <AlertCircle className="text-amber-500 mt-0.5 shrink-0" size={18} />
           <div className="flex-1 min-w-0">
             <p className="font-serif text-sm text-primary font-medium">Cuota pendiente</p>
-            <p className="font-body text-xs text-primary/60 mt-0.5 leading-relaxed">
+            <p className="font-body text-xs text-primary/75 mt-0.5 leading-relaxed">
               Abona tu cuota anual de <strong>10 €</strong> para activarte como Hermano Cofrade
               y desbloquear todas las funciones.
             </p>
@@ -117,7 +119,7 @@ export default function DashboardPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-display text-sm text-primary">{title}</p>
-                <p className="font-body text-[11px] text-primary/45 mt-0.5 leading-snug">{desc}</p>
+                <p className="font-body text-[11px] text-primary/75 mt-0.5 leading-snug">{desc}</p>
               </div>
               <ChevronRight size={14} className="shrink-0 text-primary/20 group-hover:text-secondary transition-colors" />
             </div>
@@ -147,8 +149,8 @@ export default function DashboardPage() {
       {/* Datos personales */}
       <div className="mt-10 md:mt-12 pt-7 border-t border-secondary/10">
         <div className="flex items-center gap-2 mb-5">
-          <User size={12} className="text-primary/30" />
-          <p className="font-body text-[10px] tracking-widest uppercase text-primary/35">Tus datos</p>
+          <User size={12} className="text-primary/75" />
+          <p className="font-body text-[10px] tracking-widest uppercase text-primary/75">Tus datos</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -160,8 +162,8 @@ export default function DashboardPage() {
             { label: 'Cofrade', value: hermano.es_cofrade ? 'Sí' : 'No' },
           ].map(({ label, value }) => (
             <div key={label} className="min-w-0">
-              <span className="block font-body text-[9px] uppercase tracking-widest text-primary/30 mb-0.5">{label}</span>
-              <span className="font-body text-xs text-primary/60 truncate block">{value}</span>
+              <span className="block font-body text-[9px] uppercase tracking-widest text-primary/75 mb-0.5">{label}</span>
+              <span className="font-body text-xs text-primary/75 truncate block">{value}</span>
             </div>
           ))}
         </div>

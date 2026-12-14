@@ -7,8 +7,9 @@
   --color-primary: #1B3022;
   --color-primary-foreground: #F5F2E9;
 
-  /* Dorado (Secondary de la imagen) */
-  --color-secondary: #B8860B;
+  /* Dorado. Sobre el fondo claro va oscurecido para que el texto se lea (contraste 5,1:1);
+     dentro de .oscuro (secciones verdes) vuelve al dorado brillante #C8972B (5,3:1). */
+  --color-secondary: #86600A;
   --color-secondary-foreground: #F5F2E9;
 
   /* Amarillo Mostaza (Tertiary de la imagen) */
@@ -46,6 +47,12 @@
   h1, h2, h3, .font-display {
     @apply font-display;
   }
+}
+
+/* Secciones con fondo verde: dorado brillante para que se lea sobre el verde */
+.oscuro {
+  --color-secondary: #C8972B;
+  --color-secondary-foreground: #1B3022;
 }
 
 /* === MODO LECTURA === */

@@ -36,7 +36,7 @@ export function HistoriaSection() {
           <GoldenDivider className="justify-start my-5" />
         </m.div>
 
-        <m.p {...fadeUp(0.2)} className="font-body text-base md:text-lg leading-[1.9] text-primary/65 max-w-2xl mb-16">
+        <m.p {...fadeUp(0.2)} className="font-body text-base md:text-lg leading-[1.9] text-primary/75 max-w-2xl mb-16">
           La Cofradía Jesús Salvador de los Hombres, conocida popularmente como{" "}
           <span className="text-secondary font-semibold">«La Burrita»</span>, nació en Montijo en{" "}
           <span className="text-primary/90">1981</span> impulsada por la devoción al Domingo de Ramos.
@@ -66,7 +66,7 @@ export function HistoriaSection() {
 
                 {/* Contenido */}
                 <div className="flex-1 border border-secondary/10 hover:border-secondary/30 transition-colors duration-300 px-6 py-4">
-                  <p className="font-body text-sm md:text-base leading-[1.8] text-primary/70">{hito.text}</p>
+                  <p className="font-body text-sm md:text-base leading-[1.8] text-primary/75">{hito.text}</p>
                 </div>
               </m.div>
             ))}
@@ -81,7 +81,7 @@ export function HistoriaSection() {
           <div className="shrink-0 text-secondary text-3xl font-display">✦</div>
           <div>
             <p className="font-body text-[11px] tracking-[0.35em] uppercase text-secondary mb-1">Imagen titular</p>
-            <p className="font-body text-sm leading-[1.8] text-primary/65">
+            <p className="font-body text-sm leading-[1.8] text-primary/75">
               <span className="text-primary/90 font-medium">Jesús Salvador de los Hombres</span>, obra seriada de los
               Talleres El Arte Cristiano de Olot, restaurada en 1998 por el imaginero extremeño
               Luis Peña Maldonado. Se custodia en la Ermita de Jesús de Montijo.

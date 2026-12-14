@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/landing/Hero";
@@ -10,6 +11,7 @@ import { VerseOfTheDay } from "@/components/landing/VerseOfTheDay";
 import { HistoriaSection } from "@/components/landing/HistoriaSection";
 
 export default function LandingPage() {
+  useTitulo(null);
     return (
         <main className="bg-background text-foreground font-body overflow-x-hidden min-h-screen">
             <Navbar />

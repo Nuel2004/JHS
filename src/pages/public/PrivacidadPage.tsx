@@ -1,7 +1,9 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { SectionLabel } from '@/components/landing/Helpers';
 import { COFRADIA, NOMBRE_COMPLETO } from '@/config/cofradia';
 
 export default function PrivacidadPage() {
+  useTitulo("Política de privacidad");
   return (
     <div className="max-w-3xl mx-auto px-6 md:px-8 py-16">
       <SectionLabel>Privacidad</SectionLabel>
@@ -9,14 +11,14 @@ export default function PrivacidadPage() {
         Política de Privacidad
       </h1>
 
-      <div className="space-y-8 font-body text-sm text-primary/70 leading-relaxed">
+      <div className="space-y-8 font-body text-sm text-primary/75 leading-relaxed">
 
         <section>
           <h2 className="font-display text-lg text-primary mb-3">1. Responsable del tratamiento</h2>
           <ul className="space-y-1 pl-4 border-l-2 border-secondary/20">
             <li><span className="text-primary font-serif">Identidad:</span> {NOMBRE_COMPLETO}</li>
             <li><span className="text-primary font-serif">Localidad:</span> {COFRADIA.localidad}, {COFRADIA.provincia} (España)</li>
-            <li><span className="text-primary font-serif">Contacto:</span> disponible en <a href="/contacto" className="text-secondary hover:underline">la sección Contacto</a></li>
+            <li><span className="text-primary font-serif">Contacto:</span> disponible en <a href="/contacto" className="text-secondary underline underline-offset-2">la sección Contacto</a></li>
           </ul>
         </section>
 
@@ -96,14 +98,14 @@ export default function PrivacidadPage() {
           </ul>
           <p className="mt-3">
             Para ejercer estos derechos, contacta a través de la{' '}
-            <a href="/contacto" className="text-secondary hover:underline">sección Contacto</a>.
+            <a href="/contacto" className="text-secondary underline underline-offset-2">sección Contacto</a>.
             También tienes derecho a presentar una reclamación ante la{' '}
             <strong className="text-primary/90">Agencia Española de Protección de Datos (AEPD)</strong> en{' '}
-            <span className="text-primary/60">www.aepd.es</span>.
+            <span className="text-primary/75">www.aepd.es</span>.
           </p>
         </section>
 
-        <p className="text-xs text-primary/35 pt-4 border-t border-secondary/10">
+        <p className="text-xs text-primary/75 pt-4 border-t border-secondary/10">
           Última actualización: diciembre de 2026
         </p>
       </div>

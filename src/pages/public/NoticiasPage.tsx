@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
 import { noticiaRepository } from '@/database/repositories';
 import type { Noticia } from '@/interfaces/Noticia';
@@ -32,7 +33,7 @@ function NoticiaCard({ noticia }: { noticia: Noticia }) {
         )
       )}
       <div className="flex items-center gap-3 mb-3">
-        <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary/35">{fecha}</span>
+        <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary/75">{fecha}</span>
         {noticia.destacada && (
           <span className="px-2 py-0.5 text-[9px] tracking-widest uppercase border border-secondary/40 text-secondary">
             Destacada
@@ -40,12 +41,13 @@ function NoticiaCard({ noticia }: { noticia: Noticia }) {
         )}
       </div>
       <h2 className="font-display text-xl text-primary mb-2 leading-snug">{noticia.titulo}</h2>
-      <p className="font-body text-sm text-primary/60 leading-relaxed line-clamp-3">{noticia.cuerpo}</p>
+      <p className="font-body text-sm text-primary/75 leading-relaxed line-clamp-3">{noticia.cuerpo}</p>
     </article>
   );
 }
 
 export default function NoticiasPage() {
+  useTitulo("Noticias", "Noticias, cultos y avisos de la Cofradía Jesús Salvador de los Hombres de Montijo.");
   const [noticias, setNoticias] = useState<Noticia[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -62,7 +64,7 @@ export default function NoticiasPage() {
     <div className="max-w-3xl mx-auto px-6 py-12">
       <SectionLabel>Hermandad {COFRADIA.nombreCorto}</SectionLabel>
       <h1 className="font-display text-5xl text-primary mt-1 mb-2">Noticias</h1>
-      <p className="font-body text-sm text-primary/50 mb-2">
+      <p className="font-body text-sm text-primary/75 mb-2">
         Novedades, eventos y comunicados de la hermandad.
       </p>
       <GoldenDivider className="justify-start" />
@@ -75,7 +77,7 @@ export default function NoticiasPage() {
         )}
         {error && <p className="font-body text-sm text-red-500">{error}</p>}
         {!loading && noticias.length === 0 && (
-          <p className="font-body text-sm text-primary/40 py-10 text-center">
+          <p className="font-body text-sm text-primary/75 py-10 text-center">
             No hay noticias publicadas aún.
           </p>
         )}

@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
@@ -11,6 +12,7 @@ import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 
 export default function ResetPasswordPage() {
+  useTitulo("Nueva contraseña");
   const navigate = useNavigate();
   const [sessionReady, setSessionReady] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -86,18 +88,18 @@ export default function ResetPasswordPage() {
 
       <Card className="w-full max-w-md bg-muted/30 border-secondary/20 rounded-none shadow-none">
         <CardHeader className="text-center border-b border-secondary/10 pb-6">
-          <CardTitle className="font-display text-3xl text-primary">
+          <CardTitle role="heading" aria-level={1} className="font-display text-3xl text-primary">
             Establece tu contraseña
           </CardTitle>
         </CardHeader>
         <CardContent className="pt-8">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/70">
+              <Label htmlFor="reset-1" className="text-[10px] uppercase tracking-widest text-primary/75">
                 Nueva contraseña
               </Label>
               <div className="relative">
-                <Input
+                <Input id="reset-1"
                   type={showPassword ? 'text' : 'password'}
                   required
                   autoComplete="new-password"
@@ -109,7 +111,8 @@ export default function ResetPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary/70"
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/75 hover:text-primary/75"
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -117,11 +120,11 @@ export default function ResetPasswordPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/70">
+              <Label htmlFor="reset-2" className="text-[10px] uppercase tracking-widest text-primary/75">
                 Confirmar contraseña
               </Label>
               <div className="relative">
-                <Input
+                <Input id="reset-2"
                   type={showConfirm ? 'text' : 'password'}
                   required
                   autoComplete="new-password"
@@ -133,7 +136,7 @@ export default function ResetPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary/70"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/75 hover:text-primary/75"
                 >
                   {showConfirm ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>

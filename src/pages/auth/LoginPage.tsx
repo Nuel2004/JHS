@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
@@ -11,6 +12,7 @@ import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 
 export default function LoginPage() {
+  useTitulo("Iniciar sesión");
   const navigate = useNavigate();
   const { setSession } = useAuthStore();
   const [loading, setLoading] = useState(false);
@@ -56,25 +58,26 @@ export default function LoginPage() {
 
       <Card className="w-full max-w-md bg-muted/30 border-secondary/20 rounded-none shadow-none">
         <CardHeader className="text-center border-b border-secondary/10 pb-6">
-          <CardTitle className="font-display text-3xl text-primary">Iniciar sesión</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="font-display text-3xl text-primary">Iniciar sesión</CardTitle>
         </CardHeader>
         <CardContent className="pt-8">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/70">Correo electrónico</Label>
-              <Input type="email" required autoComplete="email"
+              <Label htmlFor="login-1" className="text-[10px] uppercase tracking-widest text-primary/75">Correo electrónico</Label>
+              <Input id="login-1" type="email" required autoComplete="email"
                 className="bg-background border-secondary/30 rounded-none focus-visible:ring-secondary/50"
                 value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/70">Contraseña</Label>
+              <Label htmlFor="login-2" className="text-[10px] uppercase tracking-widest text-primary/75">Contraseña</Label>
               <div className="relative">
-                <Input type={showPassword ? 'text' : 'password'} required autoComplete="current-password"
+                <Input id="login-2" type={showPassword ? 'text' : 'password'} required autoComplete="current-password"
                   className="bg-background border-secondary/30 rounded-none focus-visible:ring-secondary/50 pr-10"
                   value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
                 <button type="button" onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary/70">
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/75 hover:text-primary/75">
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -89,13 +92,13 @@ export default function LoginPage() {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className="size-3.5 accent-secondary cursor-pointer"
                 />
-                <span className="font-body text-[10px] uppercase tracking-widest text-primary/60">
+                <span className="font-body text-[10px] uppercase tracking-widest text-primary/75">
                   Recordar sesión
                 </span>
               </label>
 
               <Link to="/recuperar-password"
-                className="font-serif text-[10px] tracking-widest uppercase text-secondary/70 hover:text-secondary no-underline transition-colors">
+                className="font-serif text-[10px] tracking-widest uppercase text-secondary hover:text-secondary no-underline transition-colors">
                 ¿Olvidaste tu contraseña?
               </Link>
             </div>
@@ -108,9 +111,9 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <p className="text-center font-body text-[11px] text-primary/50 mt-6">
+          <p className="text-center font-body text-[11px] text-primary/75 mt-6">
             ¿Aún no eres hermano?{' '}
-            <Link to="/registro" className="text-secondary hover:underline">Regístrate aquí</Link>
+            <Link to="/registro" className="text-secondary underline underline-offset-2">Regístrate aquí</Link>
           </p>
         </CardContent>
       </Card>

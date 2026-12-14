@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState, useRef } from 'react';
 import { hermanoRepository } from '@/database/repositories';
 import type { Hermano, EstadoHermano, Genero, RolUsuario } from '@/interfaces/Hermano';
@@ -115,10 +116,10 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
         {/* Cabecera */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-secondary/15">
           <div>
-            <p className="font-body text-[9px] tracking-widest uppercase text-primary/40">Editar hermano</p>
+            <p className="font-body text-[9px] tracking-widest uppercase text-primary/75">Editar hermano</p>
             <p className="font-serif text-primary">{hermano.apellidos}, {hermano.nombre}</p>
           </div>
-          <button type="button" onClick={onClose} className="p-1.5 text-primary/30 hover:text-primary transition-colors">
+          <button type="button" onClick={onClose} className="p-1.5 text-primary/75 hover:text-primary transition-colors">
             <X size={16} />
           </button>
         </div>
@@ -127,7 +128,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-[9px] uppercase tracking-widest text-primary/50">Nombre</Label>
+              <Label className="text-[9px] uppercase tracking-widest text-primary/75">Nombre</Label>
               <Input
                 className="rounded-none border-secondary/30 bg-background text-sm"
                 value={form.nombre ?? ''}
@@ -135,7 +136,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[9px] uppercase tracking-widest text-primary/50">Apellidos</Label>
+              <Label className="text-[9px] uppercase tracking-widest text-primary/75">Apellidos</Label>
               <Input
                 className="rounded-none border-secondary/30 bg-background text-sm"
                 value={form.apellidos ?? ''}
@@ -146,7 +147,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-[9px] uppercase tracking-widest text-primary/50">Género</Label>
+              <Label className="text-[9px] uppercase tracking-widest text-primary/75">Género</Label>
               <Select
                 value={form.genero}
                 onValueChange={(v) => set('genero', v as Genero)}
@@ -162,7 +163,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[9px] uppercase tracking-widest text-primary/50">F. Nacimiento</Label>
+              <Label className="text-[9px] uppercase tracking-widest text-primary/75">F. Nacimiento</Label>
               <Input
                 type="date"
                 className="rounded-none border-secondary/30 bg-background text-sm"
@@ -173,7 +174,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-[9px] uppercase tracking-widest text-primary/50">Teléfono</Label>
+            <Label className="text-[9px] uppercase tracking-widest text-primary/75">Teléfono</Label>
             <Input
               className="rounded-none border-secondary/30 bg-background text-sm"
               value={form.telefono ?? ''}
@@ -182,7 +183,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-[9px] uppercase tracking-widest text-primary/50">Dirección</Label>
+            <Label className="text-[9px] uppercase tracking-widest text-primary/75">Dirección</Label>
             <Input
               className="rounded-none border-secondary/30 bg-background text-sm"
               value={form.direccion ?? ''}
@@ -192,7 +193,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-[9px] uppercase tracking-widest text-primary/50">Estado</Label>
+              <Label className="text-[9px] uppercase tracking-widest text-primary/75">Estado</Label>
               <Select
                 value={form.estado}
                 onValueChange={(v) => set('estado', v as EstadoHermano)}
@@ -208,7 +209,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[9px] uppercase tracking-widest text-primary/50">Bautizado</Label>
+              <Label className="text-[9px] uppercase tracking-widest text-primary/75">Bautizado</Label>
               <div className="flex gap-2 h-9">
                 {([true, false] as const).map((val) => (
                   <button
@@ -219,7 +220,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
                       'flex-1 border text-xs font-body transition-colors',
                       form.bautizado === val
                         ? 'border-secondary bg-secondary/10 text-secondary'
-                        : 'border-secondary/20 text-primary/40 hover:text-primary/70'
+                        : 'border-secondary/20 text-primary/75 hover:text-primary/75'
                     )}
                   >
                     {val ? 'Sí' : 'No'}
@@ -232,7 +233,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
           {/* Fe de bautismo */}
           {form.bautizado && (
             <div className="border border-secondary/10 p-3 space-y-2">
-              <p className="font-body text-[9px] tracking-widest uppercase text-primary/30">Fe de bautismo</p>
+              <p className="font-body text-[9px] tracking-widest uppercase text-primary/75">Fe de bautismo</p>
               <input
                 ref={fotoInputRef}
                 type="file"
@@ -244,9 +245,9 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
               {fotoFile ? (
                 <div className="flex items-center gap-2">
                   <Paperclip size={11} className="text-secondary shrink-0" />
-                  <span className="font-body text-[10px] text-primary/60 truncate flex-1">{fotoFile.name}</span>
+                  <span className="font-body text-[10px] text-primary/75 truncate flex-1">{fotoFile.name}</span>
                   <button type="button" onClick={() => { setFotoFile(null); if (fotoInputRef.current) fotoInputRef.current.value = ''; }}
-                    className="text-primary/30 hover:text-red-500 transition-colors">
+                    className="text-primary/75 hover:text-red-500 transition-colors">
                     <X size={11} />
                   </button>
                 </div>
@@ -257,13 +258,13 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
                     Ver foto actual
                   </a>
                   <button type="button" onClick={() => fotoInputRef.current?.click()}
-                    className="font-body text-[9px] tracking-widest uppercase text-primary/40 hover:text-secondary border border-secondary/20 px-2 py-1 transition-colors shrink-0">
+                    className="font-body text-[9px] tracking-widest uppercase text-primary/75 hover:text-secondary border border-secondary/20 px-2 py-1 transition-colors shrink-0">
                     Reemplazar
                   </button>
                 </div>
               ) : (
                 <button type="button" onClick={() => fotoInputRef.current?.click()}
-                  className="flex items-center gap-2 border border-dashed border-secondary/30 px-3 py-2 font-body text-[10px] tracking-widest uppercase text-primary/40 hover:text-secondary hover:border-secondary/40 transition-colors w-full">
+                  className="flex items-center gap-2 border border-dashed border-secondary/30 px-3 py-2 font-body text-[10px] tracking-widest uppercase text-primary/75 hover:text-secondary hover:border-secondary/40 transition-colors w-full">
                   <Paperclip size={11} />
                   Sin foto — subir documento
                 </button>
@@ -272,7 +273,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
           )}
 
           <div className="space-y-1.5">
-            <Label className="text-[9px] uppercase tracking-widest text-primary/50">Notas admin</Label>
+            <Label className="text-[9px] uppercase tracking-widest text-primary/75">Notas admin</Label>
             <textarea
               rows={4}
               aria-label="Notas de administrador (observaciones internas no visibles para el hermano)"
@@ -285,7 +286,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
 
           {/* Info de solo lectura */}
           <div className="border border-secondary/10 p-3 space-y-1.5">
-            <p className="font-body text-[9px] tracking-widest uppercase text-primary/30 mb-2">Solo lectura</p>
+            <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Solo lectura</p>
             <InfoRow label="Email" value={hermano.email} />
             <InfoRow label="Puesto procesión" value={hermano.preferencia_paso ?? '—'} />
             <InfoRow label="Cofrade" value={hermano.es_cofrade ? 'Sí' : 'No'} />
@@ -299,13 +300,13 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
           {/* Gestión de rol — solo superadmin */}
           {isSuperAdmin && hermano.rol !== 'superadmin' && (
             <div className="border border-secondary/20 p-3">
-              <p className="font-body text-[9px] tracking-widest uppercase text-primary/30 mb-2">Rol de usuario</p>
+              <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Rol de usuario</p>
               <div className="flex items-center justify-between gap-3">
                 <span className={cn(
                   'font-body text-[10px] tracking-widest uppercase px-2 py-0.5 border',
                   hermano.rol === 'admin'
                     ? 'border-secondary/40 text-secondary bg-secondary/5'
-                    : 'border-secondary/15 text-primary/40 bg-muted/20'
+                    : 'border-secondary/15 text-primary/75 bg-muted/20'
                 )}>
                   {hermano.rol === 'admin' ? 'Admin' : 'Hermano'}
                 </span>
@@ -360,7 +361,7 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
                 <button
                   type="button"
                   onClick={() => setConfirmandoBaja(false)}
-                  className="px-3 py-2 text-[10px] tracking-widest uppercase font-body border border-secondary/20 text-primary/40 hover:text-primary/70 transition-colors"
+                  className="px-3 py-2 text-[10px] tracking-widest uppercase font-body border border-secondary/20 text-primary/75 hover:text-primary/75 transition-colors"
                 >
                   Cancelar
                 </button>
@@ -385,8 +386,8 @@ function EditPanel({ hermano, isSuperAdmin, onClose, onSaved }: EditPanelProps) 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-2">
-      <span className="font-body text-[10px] text-primary/35 uppercase tracking-widest shrink-0">{label}</span>
-      <span className="font-body text-[11px] text-primary/60 text-right truncate">{value}</span>
+      <span className="font-body text-[10px] text-primary/75 uppercase tracking-widest shrink-0">{label}</span>
+      <span className="font-body text-[11px] text-primary/75 text-right truncate">{value}</span>
     </div>
   );
 }
@@ -394,6 +395,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 // ── Página principal ─────────────────────────────────────────────────────────
 
 export default function AdminHermanosPage() {
+  useTitulo("Hermanos · Administración");
   const isSuperAdmin = useAuthStore((s) => s.isSuperAdmin);
   const [hermanos, setHermanos] = useState<Hermano[]>([]);
   const [filtro, setFiltro] = useState('');
@@ -443,12 +445,12 @@ export default function AdminHermanosPage() {
       <div className="mb-6">
         <SectionLabel>Gestión</SectionLabel>
         <h1 className="font-display text-3xl md:text-4xl text-primary mt-1">Hermanos</h1>
-        <p className="font-body text-sm text-primary/50 mt-1">{hermanos.length} registrados en total</p>
+        <p className="font-body text-sm text-primary/75 mt-1">{hermanos.length} registrados en total</p>
       </div>
 
       {/* Buscador */}
       <div className="relative mb-6 max-w-sm">
-        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary/30" />
+        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary/75" />
         <Input
           placeholder="Buscar por nombre o email…"
           className="pl-9 rounded-none border-secondary/30 bg-background text-sm"
@@ -470,7 +472,7 @@ export default function AdminHermanosPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-serif text-sm text-primary">{h.apellidos}, {h.nombre}</p>
-                      <p className="font-body text-[10px] text-primary/40 mt-0.5">{h.email}</p>
+                      <p className="font-body text-[10px] text-primary/75 mt-0.5">{h.email}</p>
                     </div>
                     <span className={cn('shrink-0 inline-block px-2 py-0.5 text-[9px] tracking-widest uppercase border font-body', est.color)}>
                       {est.label}
@@ -494,7 +496,7 @@ export default function AdminHermanosPage() {
                       <CheckCircle2 size={14} className="text-secondary" />
                     )}
                     <button type="button" onClick={() => setEditando(h)}
-                      className="ml-auto px-3 py-1.5 border border-secondary/20 text-primary/40 text-[10px] tracking-widest uppercase font-body hover:text-secondary hover:border-secondary/40 transition-colors flex items-center gap-1.5">
+                      className="ml-auto px-3 py-1.5 border border-secondary/20 text-primary/75 text-[10px] tracking-widest uppercase font-body hover:text-secondary hover:border-secondary/40 transition-colors flex items-center gap-1.5">
                       <Pencil size={11} /> Editar
                     </button>
                   </div>
@@ -502,7 +504,7 @@ export default function AdminHermanosPage() {
               );
             })}
             {filtrados.length === 0 && (
-              <p className="text-center font-body text-sm text-primary/35 py-10 border border-dashed border-secondary/20">
+              <p className="text-center font-body text-sm text-primary/75 py-10 border border-dashed border-secondary/20">
                 No se encontraron hermanos.
               </p>
             )}
@@ -520,7 +522,7 @@ export default function AdminHermanosPage() {
               { label: 'Puesto', cls: 'col-span-1' },
               { label: 'Acciones', cls: 'col-span-2' },
             ].map(({ label, cls }) => (
-              <p key={label} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/40', cls)}>{label}</p>
+              <p key={label} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/75', cls)}>{label}</p>
             ))}
           </div>
 
@@ -532,27 +534,27 @@ export default function AdminHermanosPage() {
                 <div className="col-span-3">
                   <p className="font-serif text-sm text-primary">{h.apellidos}, {h.nombre}</p>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <p className="font-body text-[10px] text-primary/35">{h.genero}</p>
+                    <p className="font-body text-[10px] text-primary/75">{h.genero}</p>
                     {h.bautizado && (
                       <span className="font-body text-[8px] text-primary/25 uppercase tracking-widest">· Bautizado</span>
                     )}
                   </div>
                 </div>
                 {/* Email */}
-                <p className="col-span-3 font-body text-xs text-primary/55 truncate">{h.email}</p>
+                <p className="col-span-3 font-body text-xs text-primary/75 truncate">{h.email}</p>
                 {/* Teléfono */}
-                <p className="col-span-1 font-body text-xs text-primary/55">{h.telefono}</p>
+                <p className="col-span-1 font-body text-xs text-primary/75">{h.telefono}</p>
                 {/* Estado */}
                 <div className="col-span-2">
                   <span className={cn('inline-block px-2 py-0.5 text-[9px] tracking-widest uppercase border font-body', est.color)}>
                     {est.label}
                   </span>
                   {h.pago_presencial && (
-                    <span className="ml-1 inline-block text-[8px] text-primary/30 uppercase tracking-widest">· Pres.</span>
+                    <span className="ml-1 inline-block text-[8px] text-primary/75 uppercase tracking-widest">· Pres.</span>
                   )}
                 </div>
                 {/* Puesto */}
-                <p className="col-span-1 font-body text-[10px] text-primary/45 truncate">{h.preferencia_paso ?? '—'}</p>
+                <p className="col-span-1 font-body text-[10px] text-primary/75 truncate">{h.preferencia_paso ?? '—'}</p>
                 {/* Acciones */}
                 <div className="col-span-2 flex gap-1.5 items-center">
                   {h.estado !== 'activo' && (
@@ -577,7 +579,7 @@ export default function AdminHermanosPage() {
                     type="button"
                     onClick={() => setEditando(h)}
                     title="Editar hermano"
-                    className="p-1.5 border border-secondary/20 text-primary/40 hover:text-secondary hover:border-secondary/40 transition-colors ml-auto"
+                    className="p-1.5 border border-secondary/20 text-primary/75 hover:text-secondary hover:border-secondary/40 transition-colors ml-auto"
                   >
                     <Pencil size={12} />
                   </button>
@@ -588,7 +590,7 @@ export default function AdminHermanosPage() {
           })}
 
           {filtrados.length === 0 && (
-            <p className="text-center font-body text-sm text-primary/35 py-10">No se encontraron hermanos.</p>
+            <p className="text-center font-body text-sm text-primary/75 py-10">No se encontraron hermanos.</p>
           )}
           </div>{/* fin hidden md:block */}
         </>

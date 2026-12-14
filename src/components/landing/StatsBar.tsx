@@ -7,7 +7,7 @@ const STATS = [
 
 export function StatsBar() {
   return (
-    <div className="bg-primary border-y border-secondary/20 relative overflow-hidden">
+    <div className="oscuro bg-primary border-y border-secondary/20 relative overflow-hidden">
       {/* Textura sutil */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(184,134,11,0.07),transparent_60%)]" />
 
@@ -17,7 +17,7 @@ export function StatsBar() {
             <span className="font-display text-[2rem] md:text-[2.5rem] text-secondary leading-none tracking-tight">
               {s.num}
             </span>
-            <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary-foreground/45 mt-2 block">
+            <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary-foreground/75 mt-2 block">
               {s.label}
             </span>
           </div>

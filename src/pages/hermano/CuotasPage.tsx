@@ -1,5 +1,6 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { refrescarHermano } from '@/hooks/useSincronizarSesion';
 import { useAuthStore } from '@/stores/authStore';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
@@ -12,9 +13,12 @@ import { CONTACTO } from '@/lib/contacto';
 import { COFRADIA } from '@/config/cofradia';
 
 export default function CuotasPage() {
+  useTitulo("Mis cuotas");
   const { sessionHermano } = useAuthStore();
   const hermano = sessionHermano!.hermano;
   const activo = hermano.estado === 'activo';
+  // Sin bautismo no se puede ser hermano cofrade (la Edge Function también lo comprueba)
+  const puedePagar = hermano.bautizado;
   const anioActual = new Date().getFullYear();
   const [loadingStripe, setLoadingStripe] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -59,7 +63,7 @@ export default function CuotasPage() {
     <div className="max-w-2xl mx-auto px-6 py-12">
       <SectionLabel>Gestión económica</SectionLabel>
       <h1 className="font-display text-4xl text-primary mt-1 mb-2">Mis cuotas</h1>
-      <p className="font-body text-sm text-primary/55 mb-2">
+      <p className="font-body text-sm text-primary/75 mb-2">
         La cuota anual de hermandad es de <span className="text-primary font-medium">{COFRADIA.cuotaAnual} €</span>.
         Su pago te activa como Hermano Cofrade durante todo el año litúrgico.
       </p>
@@ -76,7 +80,7 @@ export default function CuotasPage() {
             <p className="font-serif text-sm text-primary font-medium">
               {activo ? `Cuota ${anioActual}: Pagada` : `Cuota ${anioActual}: Pendiente`}
             </p>
-            <p className="font-body text-xs text-primary/50 mt-0.5">
+            <p className="font-body text-xs text-primary/75 mt-0.5">
               {activo
                 ? 'Estás activo como Hermano Cofrade. ¡Gracias!'
                 : 'Abona tu cuota para activarte y participar en la procesión.'}
@@ -86,9 +90,21 @@ export default function CuotasPage() {
       </Card>
 
       {/* Métodos de pago */}
-      {!activo && (
+      {!activo && !puedePagar && (
+        <div className="mt-6 border border-secondary/30 bg-muted/30 px-5 py-4 font-body text-sm text-primary/80 space-y-2">
+          <p className="font-serif text-base text-primary">Para ser hermano cofrade hay que estar bautizado</p>
+          <p>
+            En tus datos consta que no estás bautizado, así que de momento no puedes pagar la cuota.
+            Si lo estás, <Link to="/contacto" className="underline underline-offset-2 text-primary">escríbenos</Link> y
+            la junta actualizará tus datos con tu fe de bautismo.
+          </p>
+          <p>Mientras tanto puedes comprar la palma en la <Link to="/mi/tienda" className="underline underline-offset-2 text-primary">tienda</Link>.</p>
+        </div>
+      )}
+
+      {!activo && puedePagar && (
         <div className="mt-6 space-y-3">
-          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/40">Cómo pagar</p>
+          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75">Cómo pagar</p>
 
           <button
             type="button"
@@ -103,7 +119,7 @@ export default function CuotasPage() {
             }
             <div>
               <p className="font-serif text-sm text-primary">Pago online con tarjeta</p>
-              <p className="font-body text-[11px] text-primary/45">Procesado de forma segura mediante Stripe</p>
+              <p className="font-body text-[11px] text-primary/75">Procesado de forma segura mediante Stripe</p>
             </div>
           </button>
 
@@ -112,7 +128,7 @@ export default function CuotasPage() {
             <Home size={18} className="text-secondary shrink-0" />
             <div>
               <p className="font-serif text-sm text-primary">Pago en domicilio</p>
-              <p className="font-body text-[11px] text-primary/45">Un representante de la hermandad pasará a cobrarte</p>
+              <p className="font-body text-[11px] text-primary/75">Un representante de la hermandad pasará a cobrarte</p>
             </div>
           </button>
         </div>
@@ -120,8 +136,8 @@ export default function CuotasPage() {
 
       {/* Info adicional */}
       <div className="mt-10 pt-6 border-t border-secondary/10">
-        <p className="font-serif text-[10px] tracking-widest uppercase text-primary/30 mb-3">Información</p>
-        <ul className="font-body text-xs text-primary/55 space-y-2 list-none p-0">
+        <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75 mb-3">Información</p>
+        <ul className="font-body text-xs text-primary/75 space-y-2 list-none p-0">
           <li>La cuota anual es de {COFRADIA.cuotaAnual} € por hermano.</li>
           <li>El pago activa tu cuenta como Hermano Cofrade.</li>
           <li>Puedes elegir tu puesto en la procesión una vez activado.</li>

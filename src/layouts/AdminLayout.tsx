@@ -36,7 +36,7 @@ function SidebarContent({ onNavClick, onLogout, nombre, apellidos, isSuperAdmin 
           Hermandad {COFRADIA.siglas}
         </p>
         <div className="flex items-center gap-2 mt-0.5">
-          <p className="font-body text-[10px] text-primary-foreground/50 tracking-widest uppercase">
+          <p className="font-body text-[10px] text-primary-foreground/75 tracking-widest uppercase">
             Panel Admin
           </p>
           {isSuperAdmin && (
@@ -57,7 +57,7 @@ function SidebarContent({ onNavClick, onLogout, nombre, apellidos, isSuperAdmin 
               `flex items-center gap-3 px-3 py-2.5 text-[11px] tracking-widest uppercase font-body transition-colors
                ${isActive
                 ? 'bg-secondary/20 text-secondary'
-                : 'text-primary-foreground/60 hover:text-primary-foreground hover:bg-white/5'}`
+                : 'text-primary-foreground/75 hover:text-primary-foreground hover:bg-white/5'}`
             }
           >
             <Icon size={14} />
@@ -68,14 +68,14 @@ function SidebarContent({ onNavClick, onLogout, nombre, apellidos, isSuperAdmin 
       </nav>
 
       <div className="px-5 py-4 border-t border-white/10">
-        <p className="font-body text-[10px] text-primary-foreground/50 truncate">
+        <p className="font-body text-[10px] text-primary-foreground/75 truncate">
           {nombre} {apellidos}
         </p>
         <Link
           to="/"
           onClick={onNavClick}
           className="mt-2 flex items-center gap-2 text-[10px] tracking-widest uppercase
-                     text-primary-foreground/40 hover:text-secondary transition-colors"
+                     text-primary-foreground/75 hover:text-secondary transition-colors"
         >
           <Home size={12} />
           Ver web
@@ -84,7 +84,7 @@ function SidebarContent({ onNavClick, onLogout, nombre, apellidos, isSuperAdmin 
           type="button"
           onClick={onLogout}
           className="mt-2 flex items-center gap-2 text-[10px] tracking-widest uppercase
-                     text-primary-foreground/40 hover:text-secondary transition-colors"
+                     text-primary-foreground/75 hover:text-secondary transition-colors"
         >
           <LogOut size={12} />
           Cerrar sesión
@@ -114,16 +114,16 @@ export default function AdminLayout() {
     <div className="min-h-screen flex bg-background">
 
       {/* Sidebar desktop */}
-      <aside className="hidden md:flex w-56 border-r border-secondary/15 flex-col bg-primary text-primary-foreground">
+      <aside className="oscuro hidden md:flex w-56 border-r border-secondary/15 flex-col bg-primary text-primary-foreground">
         <SidebarContent onLogout={handleLogout} nombre={nombre} apellidos={apellidos} isSuperAdmin={isSuperAdmin} />
       </aside>
 
       {/* Header móvil */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-primary border-b border-white/10 h-14 flex items-center justify-between px-4">
+      <div className="oscuro md:hidden fixed top-0 left-0 right-0 z-50 bg-primary border-b border-white/10 h-14 flex items-center justify-between px-4">
         <div>
           <p className="font-display text-[11px] tracking-[0.25em] uppercase text-secondary">Hermandad {COFRADIA.siglas}</p>
           <div className="flex items-center gap-2">
-            <p className="font-body text-[9px] text-primary-foreground/50 tracking-widest uppercase">Panel Admin</p>
+            <p className="font-body text-[9px] text-primary-foreground/75 tracking-widest uppercase">Panel Admin</p>
             {isSuperAdmin && (
               <span className="font-body text-[7px] tracking-widest uppercase px-1 py-0.5 border border-secondary/50 text-secondary bg-secondary/10">
                 Super
@@ -158,12 +158,12 @@ export default function AdminLayout() {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.25 }}
-              className="md:hidden fixed top-0 left-0 bottom-0 z-[60] w-48 sm:w-56 bg-primary text-primary-foreground flex flex-col"
+              className="oscuro md:hidden fixed top-0 left-0 bottom-0 z-[60] w-48 sm:w-56 bg-primary text-primary-foreground flex flex-col"
             >
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="absolute top-3 right-3 text-primary-foreground/50 hover:text-secondary transition-colors p-1"
+                className="absolute top-3 right-3 text-primary-foreground/75 hover:text-secondary transition-colors p-1"
                 aria-label="Cerrar menú"
               >
                 <X size={16} />

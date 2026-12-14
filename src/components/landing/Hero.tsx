@@ -49,7 +49,7 @@ export function Hero() {
 
       <div className="relative z-10 flex items-center px-6 sm:px-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-12 pb-16 pt-4 lg:pt-28 lg:pb-20">
         <div className="max-w-xl">
-          <m.p {...fadeUp(0.15)} className="font-body text-base text-primary/70 mb-5">
+          <m.p {...fadeUp(0.15)} className="font-body text-base text-primary/75 mb-5">
             {COFRADIA.localidad} · Domingo de Ramos desde {COFRADIA.anioFundacion}
           </m.p>
 
@@ -62,7 +62,7 @@ export function Hero() {
           <m.blockquote {...fadeUp(0.35)} className="font-display italic text-xl md:text-2xl text-primary/85 leading-snug mb-2">
             «Bendito el que viene en nombre del Señor»
           </m.blockquote>
-          <m.p {...fadeUp(0.38)} className="font-body text-sm text-primary/60 mb-8">Mateo 21, 9</m.p>
+          <m.p {...fadeUp(0.38)} className="font-body text-sm text-primary/75 mb-8">Mateo 21, 9</m.p>
 
           <m.p {...fadeUp(0.45)} className="font-body text-base md:text-lg leading-[1.8] text-primary/75 mb-10">
             Desde {COFRADIA.anioFundacion} la {COFRADIA.apodo ? `«${COFRADIA.apodo}»` : 'cofradía'} abre la Semana Santa de {COFRADIA.localidad}.
@@ -70,7 +70,7 @@ export function Hero() {
           </m.p>
 
           <m.div {...fadeUp(0.55)} className="flex flex-col sm:flex-row gap-3 mb-8">
-            <Link to="/registro">
+            <Link to="/hazte-hermano">
               <Button className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-serif text-sm px-9 py-6 h-auto">
                 Hacerse hermano
               </Button>

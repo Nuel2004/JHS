@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { useAuthStore } from '@/stores/authStore';
@@ -68,11 +69,11 @@ const FILAS: Fila[] = [
 // Color por puesto para el esquema
 const COLOR: Record<string, string> = {
   'Cruz de Guía': 'border-secondary bg-secondary/15 text-secondary',
-  'Báculo':       'border-secondary/50 bg-secondary/5 text-secondary/70',
+  'Báculo':       'border-secondary/50 bg-secondary/5 text-secondary',
   'Palma Chica':  'border-amber-700/40 bg-amber-900/10 text-amber-400/80',
   'Estandarte':   'border-secondary bg-secondary/15 text-secondary',
   'Palma Grande': 'border-amber-600/60 bg-amber-900/20 text-amber-300/90',
-  'Costalero':    'border-primary/40 bg-primary/10 text-primary/70',
+  'Costalero':    'border-primary/40 bg-primary/10 text-primary/75',
 };
 
 const COLOR_SELECTED: Record<string, string> = {
@@ -86,6 +87,7 @@ const COLOR_SELECTED: Record<string, string> = {
 
 // ── Componente ────────────────────────────────────────────────────────────────
 export default function PuestoPage() {
+  useTitulo("Mi puesto en la procesión");
   const { sessionHermano, updateHermano } = useAuthStore();
   const hermano = sessionHermano!.hermano;
   const [seleccion, setSeleccion] = useState(hermano.preferencia_paso ?? '');
@@ -109,7 +111,7 @@ export default function PuestoPage() {
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 md:py-12">
       <SectionLabel>Procesión</SectionLabel>
       <h1 className="font-display text-4xl text-primary mt-1 mb-2">Mi puesto</h1>
-      <p className="font-body text-sm text-primary/55 mb-2">
+      <p className="font-body text-sm text-primary/75 mb-2">
         Selecciona tu preferencia en el esquema del cortejo. La junta directiva confirmará la asignación final.
       </p>
       <GoldenDivider className="justify-start" />
@@ -123,7 +125,7 @@ export default function PuestoPage() {
       >
         {/* Indicador de dirección */}
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-body text-[9px] tracking-[0.4em] uppercase text-secondary/60">Dirección de marcha</span>
+          <span className="font-body text-[9px] tracking-[0.4em] uppercase text-secondary">Dirección de marcha</span>
           <div className="flex-1 h-px bg-secondary/15" />
           <span className="text-secondary/40 text-xs">↓</span>
         </div>
@@ -147,9 +149,9 @@ export default function PuestoPage() {
                     : 'border-primary/20 hover:border-primary/40 bg-primary/5'
                 )}
               >
-                <span className="font-body text-[9px] tracking-[0.35em] uppercase text-primary/40">El Paso</span>
+                <span className="font-body text-[9px] tracking-[0.35em] uppercase text-primary/75">El Paso</span>
                 <div className="w-full h-10 border border-secondary/20 bg-secondary/5 flex items-center justify-center">
-                  <span className="font-display text-secondary/60 text-sm tracking-widest">✦  {COFRADIA.siglas}  ✦</span>
+                  <span className="font-display text-secondary text-sm tracking-widest">✦  {COFRADIA.siglas}  ✦</span>
                 </div>
                 <div className="flex gap-2 flex-wrap justify-center">
                   {Array(6).fill(null).map((_, i) => (
@@ -158,15 +160,15 @@ export default function PuestoPage() {
                       className={cn(
                         'w-6 h-6 border text-[9px] flex items-center justify-center font-body',
                         seleccion === 'Costalero'
-                          ? 'border-primary/60 bg-primary/25 text-primary/70'
-                          : 'border-primary/20 bg-primary/10 text-primary/30'
+                          ? 'border-primary/60 bg-primary/25 text-primary/75'
+                          : 'border-primary/20 bg-primary/10 text-primary/75'
                       )}
                     >
                       C
                     </div>
                   ))}
                 </div>
-                <span className="font-body text-[10px] text-primary/35">Costalero · máx. {PUESTOS['Costalero'].max}</span>
+                <span className="font-body text-[10px] text-primary/75">Costalero · máx. {PUESTOS['Costalero'].max}</span>
               </button>
 
             ) : fila.esVertical ? (
@@ -184,7 +186,7 @@ export default function PuestoPage() {
                         'w-10 h-10 sm:w-9 sm:h-9',
                         isSelected
                           ? (COLOR_SELECTED[el.puesto] ?? 'border-secondary bg-secondary/20 text-secondary ring-1 ring-secondary/40')
-                          : (COLOR[el.puesto] ?? 'border-secondary/20 text-primary/60')
+                          : (COLOR[el.puesto] ?? 'border-secondary/20 text-primary/75')
                       )}
                     >
                       <span className="font-body text-[7px] tracking-[0.05em] uppercase">
@@ -209,7 +211,7 @@ export default function PuestoPage() {
                         el.destacado ? 'px-5 py-3' : '',
                         isSelected
                           ? (COLOR_SELECTED[el.puesto] ?? 'border-secondary bg-secondary/20 text-secondary ring-1 ring-secondary/40')
-                          : (COLOR[el.puesto] ?? 'border-secondary/20 text-primary/60')
+                          : (COLOR[el.puesto] ?? 'border-secondary/20 text-primary/75')
                       )}
                     >
                       <span className={cn(
@@ -246,12 +248,12 @@ export default function PuestoPage() {
         >
           <div>
             <p className="font-serif text-secondary text-sm">{puestoSeleccionado.label}</p>
-            <p className="font-body text-[11px] text-primary/50 mt-0.5">{puestoSeleccionado.desc}</p>
+            <p className="font-body text-[11px] text-primary/75 mt-0.5">{puestoSeleccionado.desc}</p>
           </div>
           <div className="text-right shrink-0">
             {puestoSeleccionado.max !== Infinity && (
-              <p className="font-body text-[10px] text-primary/35">
-                Huecos: <span className="text-secondary/70">{puestoSeleccionado.max}</span>
+              <p className="font-body text-[10px] text-primary/75">
+                Huecos: <span className="text-secondary">{puestoSeleccionado.max}</span>
               </p>
             )}
             <CheckCircle2 size={16} className="text-secondary mt-1 ml-auto" />
@@ -261,7 +263,7 @@ export default function PuestoPage() {
 
       {/* ── Lista alternativa para puestos sin icono en el esquema ───────── */}
       <div className="mt-6 border-t border-secondary/10 pt-6">
-        <p className="font-body text-[9px] tracking-[0.35em] uppercase text-primary/30 mb-3">
+        <p className="font-body text-[9px] tracking-[0.35em] uppercase text-primary/75 mb-3">
           O selecciona de la lista
         </p>
         <div className="space-y-2">
@@ -274,15 +276,15 @@ export default function PuestoPage() {
                 'w-full text-left px-5 py-3 border transition-all flex items-center justify-between gap-4',
                 seleccion === id
                   ? 'border-secondary bg-secondary/5 text-primary'
-                  : 'border-secondary/15 hover:border-secondary/35 text-primary/60'
+                  : 'border-secondary/15 hover:border-secondary/35 text-primary/75'
               )}
             >
               <div>
                 <p className="font-serif text-sm">{p.label}</p>
-                <p className="font-body text-[10px] text-primary/40 mt-0.5">
+                <p className="font-body text-[10px] text-primary/75 mt-0.5">
                   {p.desc}
                   {p.max !== Infinity && (
-                    <span className="ml-2 text-secondary/60">· máx. {p.max}</span>
+                    <span className="ml-2 text-secondary">· máx. {p.max}</span>
                   )}
                 </p>
               </div>
@@ -303,7 +305,7 @@ export default function PuestoPage() {
         </Button>
 
         {hermano.preferencia_paso && (
-          <p className="font-body text-[11px] text-primary/35">
+          <p className="font-body text-[11px] text-primary/75">
             Actual: <span className="text-secondary">{PUESTOS[hermano.preferencia_paso]?.label ?? hermano.preferencia_paso}</span>
           </p>
         )}

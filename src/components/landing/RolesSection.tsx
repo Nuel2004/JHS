@@ -80,7 +80,7 @@ export function RolesSection() {
                                         key={item.label}
                                         className={cn(
                                             "font-body text-[0.9rem] py-[0.4rem] border-b border-secondary/10 flex items-center gap-2",
-                                            item.active ? "text-primary/90" : "text-primary/40 line-through",
+                                            item.active ? "text-primary/90" : "text-primary/75 line-through",
                                         )}
                                     >
                                         <span className="text-secondary text-[0.6rem] opacity-70 shrink-0">✦</span>

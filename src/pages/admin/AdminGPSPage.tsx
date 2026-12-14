@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 // src/pages/admin/AdminGPSPage.tsx
 import { useEffect, useRef, useState } from 'react';
 import { pasoRepository } from '@/database/repositories';
@@ -92,11 +93,11 @@ function PasoCard({ paso, hermanoId }: PasoCardProps) {
             <div>
               <p className="font-serif text-sm text-primary font-medium">{paso.nombre}</p>
               {paso.activa && paso.latitud_actual != null ? (
-                <p className="font-body text-[10px] text-primary/40 mt-0.5">
+                <p className="font-body text-[10px] text-primary/75 mt-0.5">
                   {paso.latitud_actual.toFixed(5)}, {paso.longitud_actual?.toFixed(5)}
                 </p>
               ) : (
-                <p className="font-body text-[10px] text-primary/30 mt-0.5">Sin señal</p>
+                <p className="font-body text-[10px] text-primary/75 mt-0.5">Sin señal</p>
               )}
             </div>
           </div>
@@ -160,6 +161,7 @@ function PasoCard({ paso, hermanoId }: PasoCardProps) {
 }
 
 export default function AdminGPSPage() {
+  useTitulo("GPS · Administración");
   const { sessionHermano } = useAuthStore();
   const { pasos, setPasos, updatePaso } = useProcesionStore();
   const hermano = sessionHermano!.hermano;
@@ -192,7 +194,7 @@ export default function AdminGPSPage() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-secondary/10">
-            <p className="font-body text-xs text-primary/35 italic">
+            <p className="font-body text-xs text-primary/75 italic">
               Cada paso es controlado por su responsable desde este panel. Activa el paso
               y luego el GPS para transmitir la posición en tiempo real.
             </p>

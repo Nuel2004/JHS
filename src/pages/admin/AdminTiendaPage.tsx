@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState, useRef } from 'react';
 import type { PedidoAdmin } from '@/interfaces/Producto';
 import { useAuthStore } from '@/stores/authStore';
@@ -17,7 +18,7 @@ type EstadoPedido = 'pendiente' | 'pagado' | 'entregado';
 const ESTADO_COLOR: Record<EstadoPedido, string> = {
   pendiente: 'text-amber-600 border-amber-400/30 bg-amber-50',
   pagado:    'text-secondary border-secondary/30 bg-secondary/5',
-  entregado: 'text-primary/40 border-secondary/15 bg-muted/40',
+  entregado: 'text-primary/75 border-secondary/15 bg-muted/40',
 };
 
 const ESTADO_SIGUIENTE: Record<EstadoPedido, EstadoPedido> = {
@@ -84,7 +85,7 @@ function ProductoModal({
           <h2 className="font-display text-lg text-primary">
             {inicial.id ? 'Editar producto' : 'Nuevo producto'}
           </h2>
-          <button type="button" onClick={onCerrar} className="text-primary/30 hover:text-primary transition-colors">
+          <button type="button" onClick={onCerrar} className="text-primary/75 hover:text-primary transition-colors">
             <X size={16} />
           </button>
         </div>
@@ -92,7 +93,7 @@ function ProductoModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           <div>
-            <label htmlFor="prod-nombre" className="block font-body text-[10px] tracking-widest uppercase text-primary/40 mb-1">
+            <label htmlFor="prod-nombre" className="block font-body text-[10px] tracking-widest uppercase text-primary/75 mb-1">
               Nombre *
             </label>
             <input
@@ -105,7 +106,7 @@ function ProductoModal({
           </div>
 
           <div>
-            <label htmlFor="prod-descripcion" className="block font-body text-[10px] tracking-widest uppercase text-primary/40 mb-1">
+            <label htmlFor="prod-descripcion" className="block font-body text-[10px] tracking-widest uppercase text-primary/75 mb-1">
               Descripción
             </label>
             <input
@@ -119,7 +120,7 @@ function ProductoModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="prod-precio" className="block font-body text-[10px] tracking-widest uppercase text-primary/40 mb-1">
+              <label htmlFor="prod-precio" className="block font-body text-[10px] tracking-widest uppercase text-primary/75 mb-1">
                 Precio (€) *
               </label>
               <input
@@ -133,7 +134,7 @@ function ProductoModal({
               />
             </div>
             <div>
-              <label htmlFor="prod-stock" className="block font-body text-[10px] tracking-widest uppercase text-primary/40 mb-1">
+              <label htmlFor="prod-stock" className="block font-body text-[10px] tracking-widest uppercase text-primary/75 mb-1">
                 Stock
               </label>
               <input
@@ -148,7 +149,7 @@ function ProductoModal({
           </div>
 
           <div>
-            <label htmlFor="prod-categoria" className="block font-body text-[10px] tracking-widest uppercase text-primary/40 mb-1">
+            <label htmlFor="prod-categoria" className="block font-body text-[10px] tracking-widest uppercase text-primary/75 mb-1">
               Categoría
             </label>
             <select
@@ -166,7 +167,7 @@ function ProductoModal({
 
           {/* Imagen */}
           <div>
-            <label htmlFor="prod-imagen-url" className="block font-body text-[10px] tracking-widest uppercase text-primary/40 mb-1">
+            <label htmlFor="prod-imagen-url" className="block font-body text-[10px] tracking-widest uppercase text-primary/75 mb-1">
               Imagen
             </label>
             <input
@@ -185,7 +186,7 @@ function ProductoModal({
                   <button
                     type="button"
                     onClick={() => set('imagen_url', null)}
-                    className="absolute top-0.5 right-0.5 bg-white/80 rounded-full p-0.5 text-primary/50 hover:text-red-500 transition-colors"
+                    className="absolute top-0.5 right-0.5 bg-white/80 rounded-full p-0.5 text-primary/75 hover:text-red-500 transition-colors"
                   >
                     <X size={10} />
                   </button>
@@ -200,7 +201,7 @@ function ProductoModal({
                   type="button"
                   onClick={() => fileRef.current?.click()}
                   disabled={subiendo}
-                  className="flex items-center gap-1.5 px-3 py-2 border border-secondary/20 font-body text-[10px] tracking-widest uppercase text-primary/50 hover:border-secondary hover:text-secondary transition-colors disabled:opacity-50 w-full justify-center"
+                  className="flex items-center gap-1.5 px-3 py-2 border border-secondary/20 font-body text-[10px] tracking-widest uppercase text-primary/75 hover:border-secondary hover:text-secondary transition-colors disabled:opacity-50 w-full justify-center"
                 >
                   {subiendo
                     ? <><Loader2 size={10} className="animate-spin" /> Subiendo…</>
@@ -211,7 +212,7 @@ function ProductoModal({
                   id="prod-imagen-url"
                   value={form.imagen_url ?? ''}
                   onChange={(e) => set('imagen_url', e.target.value || null)}
-                  className="w-full border border-secondary/15 px-2 py-1.5 font-body text-[11px] text-primary/50 focus:outline-none focus:border-secondary placeholder:text-primary/25"
+                  className="w-full border border-secondary/15 px-2 py-1.5 font-body text-[11px] text-primary/75 focus:outline-none focus:border-secondary placeholder:text-primary/25"
                   placeholder="o pega una URL…"
                 />
               </div>
@@ -225,7 +226,7 @@ function ProductoModal({
               onChange={(e) => set('activo', e.target.checked)}
               className="accent-secondary"
             />
-            <span className="font-body text-sm text-primary/60">Activo (visible en tienda)</span>
+            <span className="font-body text-sm text-primary/75">Activo (visible en tienda)</span>
           </label>
 
           {/* Actions */}
@@ -233,7 +234,7 @@ function ProductoModal({
             <button
               type="button"
               onClick={onCerrar}
-              className="flex-1 border border-secondary/20 py-2 font-body text-xs tracking-widest uppercase text-primary/50 hover:bg-muted/30 transition-colors"
+              className="flex-1 border border-secondary/20 py-2 font-body text-xs tracking-widest uppercase text-primary/75 hover:bg-muted/30 transition-colors"
             >
               Cancelar
             </button>
@@ -273,7 +274,7 @@ function ConfirmDialog({
           <button
             type="button"
             onClick={onCancelar}
-            className="flex-1 border border-secondary/20 py-2 font-body text-xs tracking-widest uppercase text-primary/50 hover:bg-muted/30 transition-colors"
+            className="flex-1 border border-secondary/20 py-2 font-body text-xs tracking-widest uppercase text-primary/75 hover:bg-muted/30 transition-colors"
           >
             Cancelar
           </button>
@@ -292,6 +293,7 @@ function ConfirmDialog({
 
 /* ── Página principal ── */
 export default function AdminTiendaPage() {
+  useTitulo("Tienda · Administración");
   const isSuperAdmin = useAuthStore((s) => s.isSuperAdmin);
   const [tab, setTab]           = useState<Tab>('productos');
   const [productos, setProductos] = useState<Producto[]>([]);
@@ -373,7 +375,7 @@ export default function AdminTiendaPage() {
       <div className="mb-8">
         <SectionLabel>Gestión comercial</SectionLabel>
         <h1 className="font-display text-3xl md:text-4xl text-primary mt-1">Tienda</h1>
-        <p className="font-body text-sm text-primary/50 mt-1">
+        <p className="font-body text-sm text-primary/75 mt-1">
           Gestiona el catálogo de productos y los pedidos de los hermanos
         </p>
       </div>
@@ -381,19 +383,19 @@ export default function AdminTiendaPage() {
       {/* Tarjetas resumen */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
         <div className="border border-secondary/15 p-4">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-2">Productos</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Productos</p>
           <p className="font-display text-3xl text-primary">{productos.filter((p) => p.activo).length}</p>
-          <p className="font-body text-[9px] text-primary/30 mt-0.5">activos</p>
+          <p className="font-body text-[9px] text-primary/75 mt-0.5">activos</p>
         </div>
         <div className="border border-secondary/15 p-4">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-2">Pedidos</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Pedidos</p>
           <p className="font-display text-3xl text-primary">{pedidos.length}</p>
-          <p className="font-body text-[9px] text-primary/30 mt-0.5">totales</p>
+          <p className="font-body text-[9px] text-primary/75 mt-0.5">totales</p>
         </div>
         <div className="border border-secondary/40 bg-secondary/5 p-4 col-span-2 md:col-span-1">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-2">Recaudado</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Recaudado</p>
           <p className="font-display text-3xl text-secondary">{formatEur(totalRecaudado)}€</p>
-          <p className="font-body text-[9px] text-primary/30 mt-0.5">pedidos pagados/entregados</p>
+          <p className="font-body text-[9px] text-primary/75 mt-0.5">pedidos pagados/entregados</p>
         </div>
       </div>
 
@@ -409,7 +411,7 @@ export default function AdminTiendaPage() {
                 'px-5 py-2.5 font-body text-[10px] tracking-widest uppercase border-b-2 -mb-px transition-colors',
                 tab === t
                   ? 'border-secondary text-secondary'
-                  : 'border-transparent text-primary/40 hover:text-primary/70'
+                  : 'border-transparent text-primary/75 hover:text-primary/75'
               )}
             >
               {t === 'productos' ? 'Productos' : 'Pedidos'}
@@ -438,7 +440,7 @@ export default function AdminTiendaPage() {
         /* ── Tab: Productos ── */
         <div className="border border-secondary/10 divide-y divide-secondary/8">
           {productos.length === 0 ? (
-            <p className="px-4 py-8 font-body text-sm text-primary/35 italic text-center">
+            <p className="px-4 py-8 font-body text-sm text-primary/75 italic text-center">
               No hay productos. Crea el primero con el botón "Nuevo".
             </p>
           ) : (
@@ -448,7 +450,7 @@ export default function AdminTiendaPage() {
 
                 <div className="flex-1 min-w-0">
                   <p className="font-serif text-sm text-primary">{p.nombre}</p>
-                  <p className="font-body text-[10px] text-primary/35">
+                  <p className="font-body text-[10px] text-primary/75">
                     {p.categoria ?? '—'} · {formatEur(p.precio)}€
                     {p.descripcion && ` · ${p.descripcion}`}
                   </p>
@@ -457,7 +459,7 @@ export default function AdminTiendaPage() {
                 {/* Stock */}
                 <span className={cn(
                   'font-body text-[11px]',
-                  p.stock === 0 ? 'text-red-500' : p.stock < 5 ? 'text-amber-600' : 'text-primary/50'
+                  p.stock === 0 ? 'text-red-500' : p.stock < 5 ? 'text-amber-600' : 'text-primary/75'
                 )}>
                   {p.stock} ud.
                 </span>
@@ -495,7 +497,7 @@ export default function AdminTiendaPage() {
         /* ── Tab: Pedidos ── */
         <div className="border border-secondary/10 divide-y divide-secondary/8">
           {pedidos.length === 0 ? (
-            <p className="px-4 py-8 font-body text-sm text-primary/35 italic text-center">
+            <p className="px-4 py-8 font-body text-sm text-primary/75 italic text-center">
               No hay pedidos registrados.
             </p>
           ) : (
@@ -505,7 +507,7 @@ export default function AdminTiendaPage() {
                   <p className="font-serif text-sm text-primary">
                     {ped.hermanos?.apellidos}, {ped.hermanos?.nombre}
                   </p>
-                  <p className="font-body text-[10px] text-primary/35">
+                  <p className="font-body text-[10px] text-primary/75">
                     {ped.productos?.nombre} · {ped.cantidad} ud. · {formatEur(Number(ped.total))}€ ·{' '}
                     {new Date(ped.fecha).toLocaleDateString('es-ES')}
                   </p>
@@ -519,7 +521,7 @@ export default function AdminTiendaPage() {
                   title="Avanzar estado"
                   className={cn(
                     'flex items-center gap-1 px-2 py-0.5 border text-[9px] tracking-widest uppercase font-body transition-opacity hover:opacity-70',
-                    ESTADO_COLOR[ped.estado as EstadoPedido] ?? 'text-primary/40 border-secondary/15 bg-muted/40'
+                    ESTADO_COLOR[ped.estado as EstadoPedido] ?? 'text-primary/75 border-secondary/15 bg-muted/40'
                   )}
                 >
                   {cambiandoEstado === ped.id

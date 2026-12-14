@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,6 +9,7 @@ import { CONTACTO } from '@/lib/contacto';
 import { COFRADIA } from '@/config/cofradia';
 
 export default function ContactoPage() {
+  useTitulo("Contacto", "Escribe a la Cofradía Jesús Salvador de los Hombres de Montijo o ven a vernos a la parroquia de San Pedro Apóstol.");
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' });
 
   const handleWhatsApp = () => {
@@ -27,7 +29,7 @@ export default function ContactoPage() {
     <div className="max-w-4xl mx-auto px-6 py-12">
       <SectionLabel>Hermandad de {COFRADIA.localidad}</SectionLabel>
       <h1 className="font-display text-5xl text-primary mt-1 mb-2">Contacto</h1>
-      <p className="font-body text-sm text-primary/50 mb-2">
+      <p className="font-body text-sm text-primary/75 mb-2">
         Estamos aquí para ayudarte. Escríbenos y te responderemos lo antes posible.
       </p>
       <GoldenDivider className="justify-start" />
@@ -35,27 +37,27 @@ export default function ContactoPage() {
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Formulario */}
         <div>
-          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/40 mb-5">
+          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75 mb-5">
             Escríbenos
           </p>
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/60">Tu nombre</Label>
-              <Input className="rounded-none border-secondary/30 bg-background focus-visible:ring-secondary/40"
+              <Label htmlFor="contacto-1" className="text-[10px] uppercase tracking-widest text-primary/75">Tu nombre</Label>
+              <Input id="contacto-1" className="rounded-none border-secondary/30 bg-background focus-visible:ring-secondary/40"
                 value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/60">Tu email</Label>
-              <Input type="email" className="rounded-none border-secondary/30 bg-background focus-visible:ring-secondary/40"
+              <Label htmlFor="contacto-2" className="text-[10px] uppercase tracking-widest text-primary/75">Tu email</Label>
+              <Input id="contacto-2" type="email" className="rounded-none border-secondary/30 bg-background focus-visible:ring-secondary/40"
                 value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[10px] uppercase tracking-widest text-primary/60">Mensaje</Label>
-              <textarea
+              <Label htmlFor="contacto-3" className="text-[10px] uppercase tracking-widest text-primary/75">Mensaje</Label>
+              <textarea id="contacto-3"
                 rows={4}
                 aria-label="Mensaje de contacto"
                 className="w-full px-3 py-2 text-sm font-body bg-background border border-secondary/30
-                           text-primary placeholder:text-primary/30 focus:outline-none focus:ring-1 focus:ring-secondary/40 resize-none"
+                           text-primary placeholder:text-primary/75 focus:outline-none focus:ring-1 focus:ring-secondary/40 resize-none"
                 value={form.mensaje}
                 onChange={(e) => setForm({ ...form, mensaje: e.target.value })}
               />
@@ -75,7 +77,7 @@ export default function ContactoPage() {
 
         {/* Info de contacto */}
         <div className="space-y-8">
-          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/40">Información</p>
+          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75">Información</p>
 
           {[
             { icon: MapPin, label: 'Dirección', value: CONTACTO.direccion },
@@ -87,14 +89,14 @@ export default function ContactoPage() {
                 <Icon size={14} />
               </div>
               <div>
-                <p className="font-serif text-[10px] tracking-widest uppercase text-primary/35 mb-1">{label}</p>
-                <p className="font-body text-sm text-primary/70 whitespace-pre-line">{value}</p>
+                <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75 mb-1">{label}</p>
+                <p className="font-body text-sm text-primary/75 whitespace-pre-line">{value}</p>
               </div>
             </div>
           ))}
 
           <div className="mt-6 pt-6 border-t border-secondary/10">
-            <p className="font-body text-xs text-primary/40 italic">
+            <p className="font-body text-xs text-primary/75 italic">
               También puedes pasarte por la sacristía los domingos tras la misa de 12h.
             </p>
           </div>

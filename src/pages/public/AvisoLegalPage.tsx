@@ -1,7 +1,9 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { SectionLabel } from '@/components/landing/Helpers';
 import { COFRADIA, NOMBRE_COMPLETO } from '@/config/cofradia';
 
 export default function AvisoLegalPage() {
+  useTitulo("Aviso legal");
   return (
     <div className="max-w-3xl mx-auto px-6 md:px-8 py-16">
       <SectionLabel>Legal</SectionLabel>
@@ -9,7 +11,7 @@ export default function AvisoLegalPage() {
         Aviso Legal
       </h1>
 
-      <div className="space-y-8 font-body text-sm text-primary/70 leading-relaxed">
+      <div className="space-y-8 font-body text-sm text-primary/75 leading-relaxed">
 
         <section>
           <h2 className="font-display text-lg text-primary mb-3">1. Titular del sitio web</h2>
@@ -21,7 +23,7 @@ export default function AvisoLegalPage() {
           <ul className="mt-3 space-y-1 pl-4 border-l-2 border-secondary/20">
             <li><span className="text-primary font-serif">Denominación:</span> {NOMBRE_COMPLETO}</li>
             <li><span className="text-primary font-serif">Localidad:</span> {COFRADIA.localidad}, {COFRADIA.provincia} (España)</li>
-            <li><span className="text-primary font-serif">Correo electrónico:</span> contacto disponible en la sección <a href="/contacto" className="text-secondary hover:underline">Contacto</a></li>
+            <li><span className="text-primary font-serif">Correo electrónico:</span> contacto disponible en la sección <a href="/contacto" className="text-secondary underline underline-offset-2">Contacto</a></li>
           </ul>
         </section>
 
@@ -67,7 +69,7 @@ export default function AvisoLegalPage() {
           </p>
         </section>
 
-        <p className="text-xs text-primary/35 pt-4 border-t border-secondary/10">
+        <p className="text-xs text-primary/75 pt-4 border-t border-secondary/10">
           Última actualización: mayo de 2026
         </p>
       </div>

@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useMemo, useState } from 'react';
 import type { PedidoAdmin } from '@/interfaces/Producto';
 import { hermanoRepository, productoRepository } from '@/database/repositories';
@@ -41,7 +42,7 @@ const CATEGORIA_COLORS: Record<CategoriaGasto, string> = {
   Material:      'text-blue-600 bg-blue-50 border-blue-200',
   Mantenimiento: 'text-amber-600 bg-amber-50 border-amber-200',
   Personal:      'text-purple-600 bg-purple-50 border-purple-200',
-  Otros:         'text-primary/60 bg-muted border-secondary/20',
+  Otros:         'text-primary/75 bg-muted border-secondary/20',
 };
 
 // ── Balance types ─────────────────────────────────────────────────────────────
@@ -89,7 +90,7 @@ const ESTADO_CONFIG = {
 const PEDIDO_ESTADO_COLOR: Record<string, string> = {
   pendiente: 'text-amber-600 border-amber-400/30 bg-amber-50',
   pagado:    'text-secondary border-secondary/30 bg-secondary/5',
-  entregado: 'text-primary/40 border-secondary/15 bg-muted/40',
+  entregado: 'text-primary/75 border-secondary/15 bg-muted/40',
 };
 
 // ── Utility components ────────────────────────────────────────────────────────
@@ -103,13 +104,13 @@ function SummaryCard({ icon: Icon, label, value, sub, highlight = false, danger 
       highlight ? 'border-secondary/40 bg-secondary/5' : danger ? 'border-red-300/40 bg-red-50/40' : 'border-secondary/15'
     )}>
       <div className="flex items-center justify-between mb-3">
-        <p className="font-body text-[9px] tracking-widest uppercase text-primary/40">{label}</p>
-        <Icon size={14} className={highlight ? 'text-secondary' : danger ? 'text-red-400' : 'text-primary/30'} />
+        <p className="font-body text-[9px] tracking-widest uppercase text-primary/75">{label}</p>
+        <Icon size={14} className={highlight ? 'text-secondary' : danger ? 'text-red-400' : 'text-primary/75'} />
       </div>
       <p className={cn('font-display text-3xl', highlight ? 'text-secondary' : danger ? 'text-red-500' : 'text-primary')}>
         {value}
       </p>
-      {sub && <p className="font-body text-[10px] text-primary/35 mt-1">{sub}</p>}
+      {sub && <p className="font-body text-[10px] text-primary/75 mt-1">{sub}</p>}
     </div>
   );
 }
@@ -121,7 +122,7 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
       onClick={onClick}
       className={cn(
         'px-5 py-2.5 font-body text-[10px] tracking-widest uppercase transition-colors border-b-2',
-        active ? 'border-secondary text-secondary' : 'border-transparent text-primary/40 hover:text-primary/70'
+        active ? 'border-secondary text-secondary' : 'border-transparent text-primary/75 hover:text-primary/75'
       )}
     >
       {children}
@@ -144,7 +145,7 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
     <div>
       <div className="flex flex-col sm:flex-row gap-3 mb-5">
         <div className="relative flex-1 max-w-sm">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary/30" />
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary/75" />
           <Input
             placeholder="Buscar hermano…"
             className="pl-9 rounded-none border-secondary/30 bg-background text-sm"
@@ -162,7 +163,7 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
                 'px-3 py-1.5 text-[9px] tracking-widest uppercase font-body border transition-colors',
                 estadoFiltro === e
                   ? 'border-secondary bg-secondary/10 text-secondary'
-                  : 'border-secondary/20 text-primary/40 hover:text-primary/70'
+                  : 'border-secondary/20 text-primary/75 hover:text-primary/75'
               )}
             >
               {e === 'todos' ? 'Todos' : e === 'activo' ? 'Activos' : e === 'pendiente_pago' ? 'Pendientes' : 'Baja'}
@@ -180,7 +181,7 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
             { label: 'Cuota',   span: 'col-span-1' },
             { label: 'F. Alta', span: 'col-span-2' },
           ].map(({ label, span }) => (
-            <p key={label} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/40', span)}>
+            <p key={label} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/75', span)}>
               {label}
             </p>
           ))}
@@ -196,7 +197,7 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="font-serif text-sm text-primary">{h.apellidos}, {h.nombre}</p>
-                    <p className="font-body text-[10px] text-primary/35 truncate">{h.email}</p>
+                    <p className="font-body text-[10px] text-primary/75 truncate">{h.email}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className={cn('inline-block px-2 py-0.5 text-[9px] tracking-widest uppercase border font-body', est.color)}>
@@ -204,12 +205,12 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
                     </span>
                     {pagado
                       ? <span className="font-body text-xs text-secondary font-medium">{CUOTA_ANUAL} €</span>
-                      : <span className="font-body text-xs text-primary/30">-</span>
+                      : <span className="font-body text-xs text-primary/75">-</span>
                     }
                   </div>
                 </div>
                 {h.pago_presencial && (
-                  <p className="font-body text-[8px] text-primary/30 uppercase tracking-widest mt-0.5">Pago presencial</p>
+                  <p className="font-body text-[8px] text-primary/75 uppercase tracking-widest mt-0.5">Pago presencial</p>
                 )}
               </div>
               {/* Desktop row */}
@@ -217,22 +218,22 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
                 <div className="col-span-4">
                   <p className="font-serif text-sm text-primary">{h.apellidos}, {h.nombre}</p>
                 </div>
-                <p className="col-span-3 font-body text-xs text-primary/55 truncate">{h.email}</p>
+                <p className="col-span-3 font-body text-xs text-primary/75 truncate">{h.email}</p>
                 <div className="col-span-2">
                   <span className={cn('inline-block px-2 py-0.5 text-[9px] tracking-widest uppercase border font-body', est.color)}>
                     {est.label}
                   </span>
                   {h.pago_presencial && (
-                    <span className="ml-1 text-[8px] text-primary/30 uppercase tracking-widest">· Pres.</span>
+                    <span className="ml-1 text-[8px] text-primary/75 uppercase tracking-widest">· Pres.</span>
                   )}
                 </div>
                 <div className="col-span-1">
                   {pagado
                     ? <span className="font-body text-xs text-secondary font-medium">{CUOTA_ANUAL} €</span>
-                    : <span className="font-body text-xs text-primary/30">-</span>
+                    : <span className="font-body text-xs text-primary/75">-</span>
                   }
                 </div>
-                <p className="col-span-2 font-body text-[10px] text-primary/40">
+                <p className="col-span-2 font-body text-[10px] text-primary/75">
                   {h.fecha_alta ? new Date(h.fecha_alta).toLocaleDateString('es-ES') : '-'}
                 </p>
               </div>
@@ -241,11 +242,11 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
         })}
 
         {filtrados.length === 0 && (
-          <p className="text-center font-body text-sm text-primary/35 py-10">No se encontraron hermanos.</p>
+          <p className="text-center font-body text-sm text-primary/75 py-10">No se encontraron hermanos.</p>
         )}
       </div>
 
-      <p className="font-body text-[10px] text-primary/30 mt-3 text-right">
+      <p className="font-body text-[10px] text-primary/75 mt-3 text-right">
         {filtrados.length} hermano{filtrados.length !== 1 ? 's' : ''} mostrado{filtrados.length !== 1 ? 's' : ''}
       </p>
     </div>
@@ -274,7 +275,7 @@ function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
               'px-3 py-1.5 text-[9px] tracking-widest uppercase font-body border transition-colors',
               filtroEstado === e
                 ? 'border-secondary bg-secondary/10 text-secondary'
-                : 'border-secondary/20 text-primary/40 hover:text-primary/70'
+                : 'border-secondary/20 text-primary/75 hover:text-primary/75'
             )}
           >
             {e === 'todos' ? 'Todos' : e.charAt(0).toUpperCase() + e.slice(1)}
@@ -291,14 +292,14 @@ function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
             { label: 'Importe',  span: 'col-span-2' },
             { label: 'Estado',   span: 'col-span-1' },
           ].map(({ label, span }) => (
-            <p key={label} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/40', span)}>
+            <p key={label} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/75', span)}>
               {label}
             </p>
           ))}
         </div>
 
         {filtrados.length === 0 ? (
-          <p className="text-center font-body text-sm text-primary/35 py-10">Sin pedidos en esta categoría.</p>
+          <p className="text-center font-body text-sm text-primary/75 py-10">Sin pedidos en esta categoría.</p>
         ) : (
           filtrados.map((ped: PedidoAdmin) => {
             const badge = PEDIDO_ESTADO_COLOR[ped.estado] ?? PEDIDO_ESTADO_COLOR.pendiente;
@@ -311,7 +312,7 @@ function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
                       <p className="font-serif text-sm text-primary">
                         {ped.hermanos?.apellidos}, {ped.hermanos?.nombre}
                       </p>
-                      <p className="font-body text-[10px] text-primary/55 truncate mt-0.5">
+                      <p className="font-body text-[10px] text-primary/75 truncate mt-0.5">
                         {ped.productos?.nombre} × {ped.cantidad}
                       </p>
                     </div>
@@ -330,10 +331,10 @@ function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
                       {ped.hermanos?.apellidos}, {ped.hermanos?.nombre}
                     </p>
                   </div>
-                  <p className="col-span-3 font-body text-xs text-primary/55 truncate">
+                  <p className="col-span-3 font-body text-xs text-primary/75 truncate">
                     {ped.productos?.nombre} × {ped.cantidad}
                   </p>
-                  <p className="col-span-2 font-body text-[10px] text-primary/40">
+                  <p className="col-span-2 font-body text-[10px] text-primary/75">
                     {new Date(ped.fecha).toLocaleDateString('es-ES')}
                   </p>
                   <p className="col-span-2 font-display text-base text-secondary">
@@ -352,7 +353,7 @@ function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
 
         {filtrados.length > 0 && (
           <div className="grid grid-cols-12 gap-3 px-4 py-3 bg-muted/30">
-            <p className="col-span-9 font-body text-[9px] tracking-widest uppercase text-primary/40">
+            <p className="col-span-9 font-body text-[9px] tracking-widest uppercase text-primary/75">
               Total mostrado
             </p>
             <p className="col-span-3 font-display text-lg text-secondary">+{formatEur(totalFiltrados)} €</p>
@@ -421,7 +422,7 @@ function GastosTiendaTab({
   return (
     <div>
       <div className="border border-secondary/15 p-5 mb-6">
-        <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-4">Registrar nuevo gasto</p>
+        <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-4">Registrar nuevo gasto</p>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <Input
             placeholder="Concepto"
@@ -457,7 +458,7 @@ function GastosTiendaTab({
                   'px-3 py-1.5 text-[9px] tracking-widest uppercase font-body border transition-colors',
                   categoria === cat
                     ? 'border-secondary bg-secondary/10 text-secondary'
-                    : 'border-secondary/20 text-primary/40 hover:text-primary/70'
+                    : 'border-secondary/20 text-primary/75 hover:text-primary/75'
                 )}
               >
                 {cat}
@@ -476,7 +477,7 @@ function GastosTiendaTab({
       </div>
 
       {(gastos.length === 0 && palmasPedidos.length === 0 && otrosPedidos.length === 0) ? (
-        <p className="text-center font-body text-sm text-primary/30 py-10 border border-dashed border-secondary/20">
+        <p className="text-center font-body text-sm text-primary/75 py-10 border border-dashed border-secondary/20">
           No hay gastos registrados aún.
         </p>
       ) : (
@@ -490,7 +491,7 @@ function GastosTiendaTab({
               { label: '',          span: 'col-span-1' },
             ].map(({ label, span }, i) => (
               // index key acceptable: static list
-              <p key={i} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/40', span)}>
+              <p key={i} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/75', span)}>
                 {label}
               </p>
             ))}
@@ -504,7 +505,7 @@ function GastosTiendaTab({
                   {g.categoria}
                 </span>
               </div>
-              <p className="hidden md:block col-span-2 font-body text-xs text-primary/50">
+              <p className="hidden md:block col-span-2 font-body text-xs text-primary/75">
                 {new Date(g.fecha + 'T00:00:00').toLocaleDateString('es-ES')}
               </p>
               <p className="col-span-3 font-display text-base text-red-500">
@@ -542,7 +543,7 @@ function GastosTiendaTab({
                       Palmas
                     </span>
                   </div>
-                  <p className="hidden md:block col-span-2 font-body text-xs text-primary/50">
+                  <p className="hidden md:block col-span-2 font-body text-xs text-primary/75">
                     {new Date(p.fecha).toLocaleDateString('es-ES')}
                   </p>
                   <p className="col-span-3 font-display text-base text-red-500">
@@ -573,7 +574,7 @@ function GastosTiendaTab({
                       Coste producto
                     </span>
                   </div>
-                  <p className="hidden md:block col-span-2 font-body text-xs text-primary/50">
+                  <p className="hidden md:block col-span-2 font-body text-xs text-primary/75">
                     {new Date(p.fecha).toLocaleDateString('es-ES')}
                   </p>
                   <p className="col-span-3 font-display text-base text-red-500">
@@ -586,7 +587,7 @@ function GastosTiendaTab({
           )}
 
           <div className="grid grid-cols-12 gap-3 px-4 py-3 bg-muted/30">
-            <p className="col-span-8 font-body text-[9px] tracking-widest uppercase text-primary/40">Total gastos</p>
+            <p className="col-span-8 font-body text-[9px] tracking-widest uppercase text-primary/75">Total gastos</p>
             <p className="col-span-4 font-display text-lg text-red-500">-{formatEur(totalCombinado)} €</p>
           </div>
         </div>
@@ -786,15 +787,15 @@ function BalanceTab({
       {/* Totals row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
         <div className="border border-secondary/15 p-4">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-2">Total ingresos</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Total ingresos</p>
           <p className="font-display text-2xl text-secondary">+{formatEur(totalIngresos)} €</p>
         </div>
         <div className="border border-red-200/40 bg-red-50/20 p-4">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-2">Total gastos</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Total gastos</p>
           <p className="font-display text-2xl text-red-500">-{formatEur(totalGastos)} €</p>
         </div>
         <div className={cn('border p-4', saldoFinal >= 0 ? 'border-secondary/40 bg-secondary/5' : 'border-red-300/40 bg-red-50/40')}>
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-2">Saldo final</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-2">Saldo final</p>
           <p className={cn('font-display text-2xl', saldoFinal >= 0 ? 'text-secondary' : 'text-red-500')}>
             {saldoFinal >= 0 ? '+' : ''}{formatEur(saldoFinal)} €
           </p>
@@ -803,7 +804,7 @@ function BalanceTab({
 
       {/* Form: add movement */}
       <div className="border border-secondary/15 p-5 mb-6">
-        <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-4">Registrar movimiento</p>
+        <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-4">Registrar movimiento</p>
 
         {/* Tipo toggle */}
         <div className="flex gap-1 mb-4">
@@ -821,7 +822,7 @@ function BalanceTab({
                   ? t === 'ingreso'
                     ? 'border-secondary bg-secondary/10 text-secondary'
                     : 'border-red-400 bg-red-50 text-red-600'
-                  : 'border-secondary/20 text-primary/40 hover:text-primary/70'
+                  : 'border-secondary/20 text-primary/75 hover:text-primary/75'
               )}
             >
               {t === 'ingreso' ? '+ Ingreso' : '− Gasto'}
@@ -873,7 +874,7 @@ function BalanceTab({
                     ? tipo === 'ingreso'
                       ? 'border-secondary bg-secondary/10 text-secondary'
                       : 'border-red-400 bg-red-50 text-red-600'
-                    : 'border-secondary/20 text-primary/40 hover:text-primary/70'
+                    : 'border-secondary/20 text-primary/75 hover:text-primary/75'
                 )}
               >
                 {cat}
@@ -897,7 +898,7 @@ function BalanceTab({
 
       {/* Ledger table */}
       {filasConSaldo.length === 0 ? (
-        <p className="text-center font-body text-sm text-primary/30 py-10 border border-dashed border-secondary/20">
+        <p className="text-center font-body text-sm text-primary/75 py-10 border border-dashed border-secondary/20">
           Sin movimientos registrados.
         </p>
       ) : (
@@ -915,7 +916,7 @@ function BalanceTab({
               { label: '',          span: 'col-span-1' },
             ].map(({ label, span }, i) => (
               // index key acceptable: static list
-              <p key={i} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/40', span)}>
+              <p key={i} className={cn('font-body text-[9px] tracking-widest uppercase text-primary/75', span)}>
                 {label}
               </p>
             ))}
@@ -928,7 +929,7 @@ function BalanceTab({
                 className="grid grid-cols-12 gap-2 px-4 py-3 items-start lg:items-center hover:bg-muted/20 transition-colors"
               >
                 {/* Fecha */}
-                <p className="col-span-3 lg:col-span-1 font-body text-[10px] text-primary/50 mt-0.5">
+                <p className="col-span-3 lg:col-span-1 font-body text-[10px] text-primary/75 mt-0.5">
                   {formatFecha(fila.fecha)}
                 </p>
 
@@ -1029,7 +1030,7 @@ function BalanceTab({
 
           {/* Footer totals */}
           <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-muted/30 border-t border-secondary/10">
-            <p className="col-span-8 lg:col-span-6 font-body text-[9px] tracking-widest uppercase text-primary/40">
+            <p className="col-span-8 lg:col-span-6 font-body text-[9px] tracking-widest uppercase text-primary/75">
               {filasConSaldo.length} movimiento{filasConSaldo.length !== 1 ? 's' : ''}
             </p>
             <p className="hidden lg:block col-span-1 font-display text-sm text-secondary">
@@ -1065,7 +1066,7 @@ function AntiguedadTab({ hermanos }: { hermanos: Hermano[] }) {
     .sort((a, b) => b.anios - a.anios);
 
   if (filas.length === 0) {
-    return <p className="font-body text-sm text-primary/35 italic py-10 text-center">No hay hermanos activos con fecha de alta registrada.</p>;
+    return <p className="font-body text-sm text-primary/75 italic py-10 text-center">No hay hermanos activos con fecha de alta registrada.</p>;
   }
 
   return (
@@ -1078,7 +1079,7 @@ function AntiguedadTab({ hermanos }: { hermanos: Hermano[] }) {
             { label: 'Años en hermandad', span: 'col-span-3' },
             { label: 'Cuotas est.',      span: 'col-span-3' },
           ].map(({ label, span }) => (
-            <p key={label} className={`font-body text-[9px] tracking-widest uppercase text-primary/40 ${span}`}>{label}</p>
+            <p key={label} className={`font-body text-[9px] tracking-widest uppercase text-primary/75 ${span}`}>{label}</p>
           ))}
         </div>
 
@@ -1089,7 +1090,7 @@ function AntiguedadTab({ hermanos }: { hermanos: Hermano[] }) {
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-serif text-sm text-primary">{h.apellidos}, {h.nombre}</p>
-                  <p className="font-body text-[10px] text-primary/35 mt-0.5">
+                  <p className="font-body text-[10px] text-primary/75 mt-0.5">
                     Alta: {new Date(h.fecha_alta + 'T00:00:00').toLocaleDateString('es-ES')}
                   </p>
                 </div>
@@ -1098,16 +1099,16 @@ function AntiguedadTab({ hermanos }: { hermanos: Hermano[] }) {
                     <span className={`font-display text-lg ${h.anios >= 10 ? 'text-secondary' : 'text-primary'}`}>
                       {h.anios}
                     </span>
-                    <span className="font-body text-[10px] text-primary/40">
+                    <span className="font-body text-[10px] text-primary/75">
                       año{h.anios !== 1 ? 's' : ''}
                     </span>
                     {h.anios >= 10 && (
                       <span className="px-1.5 py-0.5 bg-secondary/10 text-secondary text-[8px] tracking-widest uppercase border border-secondary/20">Veterano</span>
                     )}
                   </div>
-                  <p className="font-body text-xs text-primary/70">
+                  <p className="font-body text-xs text-primary/75">
                     ~{h.cuotasEst} €
-                    <span className="ml-1 text-[9px] text-primary/35">{h.anios} × {CUOTA_ANUAL} €/año</span>
+                    <span className="ml-1 text-[9px] text-primary/75">{h.anios} × {CUOTA_ANUAL} €/año</span>
                   </p>
                 </div>
               </div>
@@ -1117,27 +1118,27 @@ function AntiguedadTab({ hermanos }: { hermanos: Hermano[] }) {
               <div className="col-span-4">
                 <p className="font-serif text-sm text-primary">{h.apellidos}, {h.nombre}</p>
               </div>
-              <p className="col-span-2 font-body text-xs text-primary/55">
+              <p className="col-span-2 font-body text-xs text-primary/75">
                 {new Date(h.fecha_alta + 'T00:00:00').toLocaleDateString('es-ES')}
               </p>
               <div className="col-span-3 flex items-center gap-2">
                 <span className={`font-display text-lg ${h.anios >= 10 ? 'text-secondary' : 'text-primary'}`}>
                   {h.anios}
                 </span>
-                <span className="font-body text-[10px] text-primary/40">
+                <span className="font-body text-[10px] text-primary/75">
                   año{h.anios !== 1 ? 's' : ''}
                   {h.anios >= 10 && <span className="ml-1.5 px-1.5 py-0.5 bg-secondary/10 text-secondary text-[8px] tracking-widest uppercase border border-secondary/20">Veterano</span>}
                 </span>
               </div>
-              <p className="col-span-3 font-body text-xs text-primary/70">
+              <p className="col-span-3 font-body text-xs text-primary/75">
                 ~{h.cuotasEst} €
-                <span className="block text-[9px] text-primary/35">{h.anios} × {CUOTA_ANUAL} €/año</span>
+                <span className="block text-[9px] text-primary/75">{h.anios} × {CUOTA_ANUAL} €/año</span>
               </p>
             </div>
           </div>
         ))}
       </div>
-      <p className="font-body text-[10px] text-primary/30 mt-3 text-right">
+      <p className="font-body text-[10px] text-primary/75 mt-3 text-right">
         {filas.length} hermano{filas.length !== 1 ? 's' : ''} activo{filas.length !== 1 ? 's' : ''} · cuotas estimadas (un pago por año)
       </p>
     </div>
@@ -1217,7 +1218,7 @@ function EstadisticasTab({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Desglose financiero */}
         <div className="border border-secondary/15 p-5">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-4">Desglose financiero (€)</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-4">Desglose financiero (€)</p>
           <div className="h-48 md:h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={barData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
@@ -1238,10 +1239,10 @@ function EstadisticasTab({
             </ResponsiveContainer>
           </div>
           <div className="flex gap-4 mt-2 justify-center">
-            <span className="flex items-center gap-1.5 font-body text-[9px] text-primary/50">
+            <span className="flex items-center gap-1.5 font-body text-[9px] text-primary/75">
               <span className="size-2.5 bg-[#4a7c59] inline-block" /> Ingreso
             </span>
-            <span className="flex items-center gap-1.5 font-body text-[9px] text-primary/50">
+            <span className="flex items-center gap-1.5 font-body text-[9px] text-primary/75">
               <span className="size-2.5 bg-[#dc2626] inline-block" /> Gasto
             </span>
           </div>
@@ -1249,9 +1250,9 @@ function EstadisticasTab({
 
         {/* Distribución de hermanos */}
         <div className="border border-secondary/15 p-5">
-          <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-4">Distribución de hermanos</p>
+          <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-4">Distribución de hermanos</p>
           {hermanos.length === 0 ? (
-            <p className="text-center font-body text-sm text-primary/30 py-16">Sin datos</p>
+            <p className="text-center font-body text-sm text-primary/75 py-16">Sin datos</p>
           ) : (
             <div className="h-48 md:h-56">
               <ResponsiveContainer width="100%" height="100%">
@@ -1291,6 +1292,7 @@ function EstadisticasTab({
 
 // ── Página principal ──────────────────────────────────────────────────────────
 export default function AdminCuentasPage() {
+  useTitulo("Cuentas · Administración");
   const [hermanos, setHermanos] = useState<Hermano[]>([]);
   const [pedidos, setPedidos]   = useState<PedidoAdmin[]>([]);
   const [loading, setLoading]   = useState(true);
@@ -1340,7 +1342,7 @@ export default function AdminCuentasPage() {
       <div className="mb-8">
         <SectionLabel>Administración</SectionLabel>
         <h1 className="font-display text-3xl md:text-4xl text-primary mt-1">Cuentas</h1>
-        <p className="font-body text-sm text-primary/50 mt-1">
+        <p className="font-body text-sm text-primary/75 mt-1">
           Gestión financiera de la cofradía: cuotas, tienda y gastos
         </p>
       </div>
@@ -1385,11 +1387,11 @@ export default function AdminCuentasPage() {
             balance >= 0 ? 'border-secondary/40 bg-secondary/5' : 'border-red-300/40 bg-red-50/40'
           )}>
             <div>
-              <p className="font-body text-[9px] tracking-widest uppercase text-primary/40 mb-1">Balance neto</p>
+              <p className="font-body text-[9px] tracking-widest uppercase text-primary/75 mb-1">Balance neto</p>
               <p className={cn('font-display text-4xl', balance >= 0 ? 'text-secondary' : 'text-red-500')}>
                 {balance >= 0 ? '+' : ''}{formatEur(balance)} €
               </p>
-              <p className="font-body text-[10px] text-primary/35 mt-1">
+              <p className="font-body text-[10px] text-primary/75 mt-1">
                 {balance >= 0 ? 'Superávit' : 'Déficit'} · {formatEur(totalIngresos)} € ingresos − {formatEur(totalGastosConPalmas)} € gastos
               </p>
             </div>

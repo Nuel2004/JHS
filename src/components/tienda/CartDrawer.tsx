@@ -60,7 +60,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
             type="button"
             onClick={onClose}
             aria-label="Cerrar carrito"
-            className="text-primary/40 hover:text-primary/70 transition-colors"
+            className="text-primary/75 hover:text-primary/75 transition-colors"
           >
             <X size={16} />
           </button>
@@ -69,7 +69,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
         {/* Items */}
         <div className="flex-1 overflow-y-auto divide-y divide-secondary/8">
           {items.length === 0 ? (
-            <p className="font-body text-sm text-primary/35 italic text-center py-12 px-5">
+            <p className="font-body text-sm text-primary/75 italic text-center py-12 px-5">
               El carrito está vacío
             </p>
           ) : (
@@ -77,7 +77,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
               <div key={item.producto.id} className="flex items-center gap-3 px-4 py-3">
                 <div className="flex-1 min-w-0">
                   <p className="font-serif text-xs text-primary leading-snug truncate">{item.producto.nombre}</p>
-                  <p className="font-body text-[10px] text-primary/45 mt-0.5">
+                  <p className="font-body text-[10px] text-primary/75 mt-0.5">
                     {formatEur(item.producto.precio)} € / ud.
                   </p>
                 </div>
@@ -88,7 +88,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
                     type="button"
                     onClick={() => actualizarCantidad(item.producto.id, item.cantidad - 1)}
                     aria-label={`Reducir cantidad de ${item.producto.nombre}`}
-                    className="size-5 flex items-center justify-center border border-secondary/20 text-primary/50 hover:border-secondary/50 text-xs"
+                    className="size-5 flex items-center justify-center border border-secondary/20 text-primary/75 hover:border-secondary/50 text-xs"
                   >
                     −
                   </button>
@@ -99,7 +99,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
                     type="button"
                     onClick={() => actualizarCantidad(item.producto.id, Math.min(item.cantidad + 1, item.producto.stock))}
                     aria-label={`Aumentar cantidad de ${item.producto.nombre}`}
-                    className="size-5 flex items-center justify-center border border-secondary/20 text-primary/50 hover:border-secondary/50 text-xs"
+                    className="size-5 flex items-center justify-center border border-secondary/20 text-primary/75 hover:border-secondary/50 text-xs"
                   >
                     +
                   </button>
@@ -125,7 +125,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
         {/* Footer */}
         <div className="px-5 py-4 border-t border-secondary/10 space-y-3">
           <div className="flex items-center justify-between">
-            <p className="font-serif text-xs text-primary/50">Total</p>
+            <p className="font-serif text-xs text-primary/75">Total</p>
             <p className="font-display text-xl text-secondary">{formatEur(total)}€</p>
           </div>
 
@@ -152,7 +152,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
                 <button
                   type="button"
                   onClick={() => setConfirmarVaciar(false)}
-                  className="flex-1 py-1.5 text-[9px] tracking-widest uppercase font-body text-primary/30 hover:text-primary/50 transition-colors"
+                  className="flex-1 py-1.5 text-[9px] tracking-widest uppercase font-body text-primary/75 hover:text-primary/75 transition-colors"
                 >
                   Cancelar
                 </button>
@@ -161,7 +161,7 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
               <button
                 type="button"
                 onClick={() => setConfirmarVaciar(true)}
-                className="w-full py-1.5 text-[9px] tracking-widest uppercase font-body text-primary/30 hover:text-primary/50 transition-colors"
+                className="w-full py-1.5 text-[9px] tracking-widest uppercase font-body text-primary/75 hover:text-primary/75 transition-colors"
               >
                 Vaciar carrito
               </button>

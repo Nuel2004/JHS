@@ -49,7 +49,7 @@ export function Navbar() {
             <li key={l.label}>
               <a
                 href={l.href}
-                className="font-body text-[10px] tracking-[0.2em] uppercase text-primary/55 hover:text-secondary transition-colors no-underline"
+                className="font-body text-[10px] tracking-[0.2em] uppercase text-primary/75 hover:text-secondary transition-colors no-underline"
               >
                 {l.label}
               </a>
@@ -67,7 +67,7 @@ export function Navbar() {
             className={`font-body text-[10px] tracking-widest uppercase transition-colors flex items-center px-2 py-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary
               ${isReadingMode
                 ? 'text-secondary font-semibold'
-                : 'text-primary/35 hover:text-secondary'}`}
+                : 'text-primary/75 hover:text-secondary'}`}
           >
             Aa
           </button>
@@ -89,7 +89,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="font-body text-[10px] tracking-widest uppercase text-primary/60 hover:text-secondary hover:bg-secondary/5 gap-1.5 rounded-none"
+                  className="font-body text-[10px] tracking-widest uppercase text-primary/75 hover:text-secondary hover:bg-secondary/5 gap-1.5 rounded-none"
                 >
                   <ShoppingBag size={11} />
                   Tienda
@@ -99,7 +99,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="font-body text-[10px] tracking-widest uppercase text-primary/60 hover:text-secondary hover:bg-secondary/5 gap-1.5 rounded-none"
+                  className="font-body text-[10px] tracking-widest uppercase text-primary/75 hover:text-secondary hover:bg-secondary/5 gap-1.5 rounded-none"
                 >
                   <Package size={11} />
                   Pedidos
@@ -109,7 +109,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="font-body text-[10px] tracking-widest uppercase text-primary/60 hover:text-primary hover:bg-primary/5 gap-1.5 rounded-none"
+                  className="font-body text-[10px] tracking-widest uppercase text-primary/75 hover:text-primary hover:bg-primary/5 gap-1.5 rounded-none"
                 >
                   <User size={11} />
                   {sessionHermano?.hermano.nombre}
@@ -118,7 +118,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="font-body text-[10px] tracking-widest uppercase text-primary/30 hover:text-secondary transition-colors flex items-center gap-1.5 px-2 py-1"
+                className="font-body text-[10px] tracking-widest uppercase text-primary/75 hover:text-secondary transition-colors flex items-center gap-1.5 px-2 py-1"
               >
                 <LogOut size={11} />
                 Salir
@@ -130,12 +130,12 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="font-body text-[10px] tracking-widest uppercase text-primary/55 hover:text-primary rounded-none"
+                  className="font-body text-[10px] tracking-widest uppercase text-primary/75 hover:text-primary rounded-none"
                 >
                   Acceder
                 </Button>
               </Link>
-              <Link to="/registro">
+              <Link to="/hazte-hermano">
                 <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-body text-[10px] tracking-widest uppercase px-5 h-9">
                   Hacerse Hermano
                 </Button>
@@ -184,7 +184,7 @@ export function Navbar() {
                   initial={{ x: -12, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.05, duration: 0.2 }}
-                  className="flex items-center justify-between py-2.5 border-b border-secondary/8 font-body text-[11px] tracking-[0.2em] uppercase text-primary/60 hover:text-secondary transition-colors no-underline group"
+                  className="flex items-center justify-between py-2.5 border-b border-secondary/8 font-body text-[11px] tracking-[0.2em] uppercase text-primary/75 hover:text-secondary transition-colors no-underline group"
                 >
                   {l.label}
                   <ChevronRight size={11} className="text-primary/20 group-hover:text-secondary transition-colors" />
@@ -200,11 +200,11 @@ export function Navbar() {
                 aria-pressed={isReadingMode}
                 className={`w-full text-left flex items-center justify-between py-2.5 border-b border-secondary/8
                             font-body text-[11px] tracking-[0.2em] uppercase transition-colors
-                            ${isReadingMode ? 'text-secondary' : 'text-primary/60 hover:text-secondary'}`}
+                            ${isReadingMode ? 'text-secondary' : 'text-primary/75 hover:text-secondary'}`}
               >
                 Modo Lectura
                 <span aria-hidden="true" className={`text-[9px] px-1.5 py-0.5 font-bold
-                  ${isReadingMode ? 'bg-secondary text-secondary-foreground' : 'bg-primary/10 text-primary/40'}`}>
+                  ${isReadingMode ? 'bg-secondary text-secondary-foreground' : 'bg-primary/10 text-primary/75'}`}>
                   Aa
                 </span>
               </m.button>
@@ -225,7 +225,7 @@ export function Navbar() {
                     <Link
                       to="/mi/tienda"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between py-2 font-body text-[11px] tracking-widest uppercase text-primary/60 no-underline"
+                      className="flex items-center justify-between py-2 font-body text-[11px] tracking-widest uppercase text-primary/75 no-underline"
                     >
                       <span className="flex items-center gap-2"><ShoppingBag size={12} /> Tienda</span>
                       <ChevronRight size={11} className="text-primary/20" />
@@ -233,7 +233,7 @@ export function Navbar() {
                     <Link
                       to="/mi/pedidos"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between py-2 font-body text-[11px] tracking-widest uppercase text-primary/60 no-underline"
+                      className="flex items-center justify-between py-2 font-body text-[11px] tracking-widest uppercase text-primary/75 no-underline"
                     >
                       <span className="flex items-center gap-2"><Package size={12} /> Pedidos</span>
                       <ChevronRight size={11} className="text-primary/20" />
@@ -241,7 +241,7 @@ export function Navbar() {
                     <Link
                       to="/dashboard"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between py-2 font-body text-[11px] tracking-widest uppercase text-primary/60 no-underline"
+                      className="flex items-center justify-between py-2 font-body text-[11px] tracking-widest uppercase text-primary/75 no-underline"
                     >
                       <span className="flex items-center gap-2"><User size={12} /> Mi área</span>
                       <ChevronRight size={11} className="text-primary/20" />
@@ -249,7 +249,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full text-left flex items-center gap-2 py-2 font-body text-[11px] tracking-widest uppercase text-primary/30 hover:text-secondary transition-colors"
+                      className="w-full text-left flex items-center gap-2 py-2 font-body text-[11px] tracking-widest uppercase text-primary/75 hover:text-secondary transition-colors"
                     >
                       <LogOut size={12} /> Cerrar sesión
                     </button>
@@ -259,12 +259,12 @@ export function Navbar() {
                     <Link
                       to="/login"
                       onClick={() => setMenuOpen(false)}
-                      className="block py-2 font-body text-[11px] tracking-widest uppercase text-primary/60 no-underline"
+                      className="block py-2 font-body text-[11px] tracking-widest uppercase text-primary/75 no-underline"
                     >
                       Acceder
                     </Link>
                     <Link
-                      to="/registro"
+                      to="/hazte-hermano"
                       onClick={() => setMenuOpen(false)}
                       className="block"
                     >

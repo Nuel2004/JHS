@@ -30,6 +30,7 @@ import AvisoLegalPage from './pages/public/AvisoLegalPage';
 import PrivacidadPage from './pages/public/PrivacidadPage';
 import CookiesPage from './pages/public/CookiesPage';
 import PalabraPage from './pages/public/PalabraPage';
+import HazteHermanoPage from './pages/public/HazteHermanoPage';
 
 // Auth
 import LoginPage from './pages/auth/LoginPage';
@@ -71,6 +72,7 @@ const router = createBrowserRouter([
         children: [
           { path: '/noticias', element: <NoticiasPage /> },
           { path: '/palabra', element: <PalabraPage /> },
+          { path: '/hazte-hermano', element: <HazteHermanoPage /> },
           { path: '/contacto', element: <ContactoPage /> },
           { path: '/redes-sociales', element: <RedesSocialesPage /> },
           { path: '/aviso-legal', element: <AvisoLegalPage /> },

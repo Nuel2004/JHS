@@ -103,7 +103,7 @@ export function GpsSection() {
     const algunActivo = pasos.some((p) => p.activa);
 
     return (
-        <section id="procesion" className="py-20 border-y border-secondary/20 bg-primary">
+        <section id="procesion" className="oscuro py-20 border-y border-secondary/20 bg-primary">
             <style>{`@keyframes jhs-ping{75%,100%{transform:scale(2.2);opacity:0}}`}</style>
 
             <div className="max-w-5xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -126,7 +126,7 @@ export function GpsSection() {
                     {/* Indicador de estado general */}
                     <div className="flex items-center gap-2 mb-8">
                         <div className={`size-2 rounded-full flex-shrink-0 ${algunActivo ? "bg-secondary animate-pulse" : "bg-primary-foreground/25"}`} />
-                        <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-primary-foreground/50">
+                        <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-primary-foreground/75">
                             {algunActivo ? "Procesión en marcha" : "Procesión no iniciada"}
                         </span>
                     </div>
@@ -140,7 +140,7 @@ export function GpsSection() {
                         ].map(({ color, label }) => (
                             <div key={label} className="flex items-center gap-2.5">
                                 <div style={{ background: color }} className="size-2.5 rounded-full flex-shrink-0" />
-                                <span className="font-body text-xs text-primary-foreground/50">{label}</span>
+                                <span className="font-body text-xs text-primary-foreground/75">{label}</span>
                             </div>
                         ))}
                     </div>
@@ -159,7 +159,7 @@ export function GpsSection() {
                                             {paso.nombre}
                                         </span>
                                         {paso.activa
-                                            ? <span className="text-primary-foreground/50"> (en marcha)</span>
+                                            ? <span className="text-primary-foreground/75"> (en marcha)</span>
                                             : <span className="text-primary-foreground/25"> (sin señal)</span>
                                         }
                                     </span>
@@ -190,7 +190,7 @@ export function GpsSection() {
 
                         {/* Marcadores de paradas */}
                         {RECORRIDO.map((punto) => (
-                            <Marker key={punto.nombre} position={[punto.lat, punto.lng]} icon={ICON_MAP[punto.tipo]}>
+                            <Marker key={punto.nombre} position={[punto.lat, punto.lng]} icon={ICON_MAP[punto.tipo]} title={punto.nombre} alt={punto.nombre}>
                                 <Popup>
                                     <span style={{ fontWeight: 600, fontSize: 13 }}>{punto.nombre}</span>
                                 </Popup>
@@ -203,6 +203,8 @@ export function GpsSection() {
                                 key={paso.id}
                                 position={[paso.latitud_actual!, paso.longitud_actual!]}
                                 icon={pasoIcon(paso.color)}
+                                title={paso.nombre}
+                                alt={`${paso.nombre}, posición en tiempo real`}
                             >
                                 <Popup>
                                     <span style={{ fontWeight: 600, fontSize: 13 }}>{paso.nombre}</span>

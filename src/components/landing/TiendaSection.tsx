@@ -35,7 +35,7 @@ export function TiendaSection() {
                 Materiales y<br />
                 <span className="text-secondary">productos oficiales</span>
             </h2>
-            <p className="font-body text-lg leading-[1.9] text-primary/70 max-w-xl mb-12">
+            <p className="font-body text-lg leading-[1.9] text-primary/75 max-w-xl mb-12">
                 Adquiere los materiales de la hermandad de forma segura. Los usuarios
                 registrados pueden comprar palmas; los hermanos cofrades tienen acceso
                 completo a la tienda.
@@ -46,7 +46,7 @@ export function TiendaSection() {
                     <Loader2 size={24} className="animate-spin text-secondary" />
                 </div>
             ) : productos.length === 0 ? (
-                <p className="text-center font-body text-sm text-primary/35 py-16 border border-dashed border-secondary/20">
+                <p className="text-center font-body text-sm text-primary/75 py-16 border border-dashed border-secondary/20">
                     No hay productos disponibles actualmente.
                 </p>
             ) : (
@@ -68,7 +68,7 @@ export function TiendaSection() {
                                 <CardContent className="p-5 flex-1">
                                     <p className="font-serif text-[0.85rem] tracking-wide text-primary mb-1">{p.nombre}</p>
                                     {p.descripcion && (
-                                        <p className="font-body text-[0.85rem] text-primary/60 italic leading-relaxed">{p.descripcion}</p>
+                                        <p className="font-body text-[0.85rem] text-primary/75 italic leading-relaxed">{p.descripcion}</p>
                                     )}
                                 </CardContent>
                                 <CardFooter className="px-5 pb-5 pt-0 flex items-center justify-between">
@@ -88,7 +88,7 @@ export function TiendaSection() {
                     <div className="mt-10 flex justify-center">
                         <Link
                             to="/mi/tienda"
-                            className="font-body text-[10px] tracking-widest uppercase text-secondary/70 hover:text-secondary transition-colors border-b border-secondary/30 pb-0.5"
+                            className="font-body text-[10px] tracking-widest uppercase text-secondary hover:text-secondary transition-colors border-b border-secondary/30 pb-0.5"
                         >
                             Ver toda la tienda →
                         </Link>

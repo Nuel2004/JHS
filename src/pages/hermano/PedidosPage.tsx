@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
@@ -20,7 +21,7 @@ const BADGE: Record<string, { label: string; className: string }> = {
   },
   pagado: {
     label: 'Pagado',
-    className: 'text-secondary/60 border-secondary/20 bg-secondary/4',
+    className: 'text-secondary border-secondary/20 bg-secondary/4',
   },
   entregado: {
     label: 'Entregado',
@@ -29,6 +30,7 @@ const BADGE: Record<string, { label: string; className: string }> = {
 };
 
 export default function PedidosPage() {
+  useTitulo("Mis pedidos");
   const { sessionHermano } = useAuthStore();
   const { vaciarCarrito } = useCarritoStore();
 
@@ -88,7 +90,7 @@ export default function PedidosPage() {
     <div className="max-w-2xl mx-auto px-6 py-12">
       <SectionLabel>Área personal</SectionLabel>
       <h1 className="font-display text-4xl text-primary mt-1 mb-2">Mis pedidos</h1>
-      <p className="font-body text-sm text-primary/55 mb-2">
+      <p className="font-body text-sm text-primary/75 mb-2">
         Historial de compras en la tienda oficial
       </p>
       <GoldenDivider className="justify-start" />
@@ -98,13 +100,13 @@ export default function PedidosPage() {
           <span className="text-secondary text-sm font-body">✓</span>
           <div>
             <p className="font-body text-[11px] text-secondary">Pago completado</p>
-            <p className="font-body text-[9px] text-primary/35">Tus pedidos han sido actualizados</p>
+            <p className="font-body text-[9px] text-primary/75">Tus pedidos han sido actualizados</p>
           </div>
         </div>
       )}
 
       {pedidos.length === 0 ? (
-        <p className="mt-10 font-body text-sm text-primary/35 italic text-center py-12 border border-dashed border-secondary/15">
+        <p className="mt-10 font-body text-sm text-primary/75 italic text-center py-12 border border-dashed border-secondary/15">
           Aún no has realizado ningún pedido.{' '}
           <Link to="/mi/tienda" className="text-secondary underline underline-offset-2">
             Visita la tienda
@@ -145,7 +147,7 @@ export default function PedidosPage() {
                   >
                     <Package
                       size={20}
-                      className={cn(isPendiente ? 'text-secondary/50' : 'text-white/20')}
+                      className={cn(isPendiente ? 'text-secondary' : 'text-white/20')}
                     />
                   </div>
 
@@ -154,7 +156,7 @@ export default function PedidosPage() {
                       <p
                         className={cn(
                           'font-serif text-sm leading-snug',
-                          isPendiente ? 'text-primary' : 'text-primary/60',
+                          isPendiente ? 'text-primary' : 'text-primary/75',
                         )}
                       >
                         {nombre}

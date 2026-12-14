@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
@@ -14,6 +15,7 @@ import { Loader2, Paperclip, X } from "lucide-react";
 import { COFRADIA } from '@/config/cofradia';
 
 export default function RegisterPage() {
+  useTitulo("Crear cuenta");
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
 
@@ -95,7 +97,7 @@ export default function RegisterPage() {
                     <div className="flex justify-center">
                         <SectionLabel>Nuevo Miembro</SectionLabel>
                     </div>
-                    <CardTitle className="font-display text-3xl text-primary mt-2">
+                    <CardTitle role="heading" aria-level={1} className="font-display text-3xl text-primary mt-2">
                         Crea tu cuenta
                     </CardTitle>
                 </CardHeader>
@@ -106,17 +108,17 @@ export default function RegisterPage() {
                         {/* Datos personales */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label className="text-[10px] uppercase tracking-widest text-primary/70">Nombre *</Label>
-                                <Input required className="bg-background border-secondary/30 rounded-none" value={formData.nombre} onChange={set("nombre")} />
+                                <Label htmlFor="registro-1" className="text-[10px] uppercase tracking-widest text-primary/75">Nombre *</Label>
+                                <Input id="registro-1" required className="bg-background border-secondary/30 rounded-none" value={formData.nombre} onChange={set("nombre")} />
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-[10px] uppercase tracking-widest text-primary/70">Apellidos *</Label>
-                                <Input required className="bg-background border-secondary/30 rounded-none" value={formData.apellidos} onChange={set("apellidos")} />
+                                <Label htmlFor="registro-2" className="text-[10px] uppercase tracking-widest text-primary/75">Apellidos *</Label>
+                                <Input id="registro-2" required className="bg-background border-secondary/30 rounded-none" value={formData.apellidos} onChange={set("apellidos")} />
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-[10px] uppercase tracking-widest text-primary/70">Género *</Label>
+                                <Label htmlFor="registro-3" className="text-[10px] uppercase tracking-widest text-primary/75">Género *</Label>
                                 <Select onValueChange={v => setFormData(prev => ({ ...prev, genero: v as Genero }))}>
-                                    <SelectTrigger className="w-full bg-white border-secondary/30 rounded-none h-10">
+                                    <SelectTrigger id="registro-3" className="w-full bg-white border-secondary/30 rounded-none h-10">
                                         <SelectValue placeholder="Seleccionar..." />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -127,27 +129,27 @@ export default function RegisterPage() {
                                 </Select>
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-[10px] uppercase tracking-widest text-primary/70">Fecha de nacimiento *</Label>
-                                <Input required type="date" className="bg-background border-secondary/30 rounded-none" value={formData.fecha_nacimiento} onChange={set("fecha_nacimiento")} />
+                                <Label htmlFor="registro-4" className="text-[10px] uppercase tracking-widest text-primary/75">Fecha de nacimiento *</Label>
+                                <Input id="registro-4" required type="date" className="bg-background border-secondary/30 rounded-none" value={formData.fecha_nacimiento} onChange={set("fecha_nacimiento")} />
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-[10px] uppercase tracking-widest text-primary/70">Email *</Label>
-                                <Input required type="email" autoComplete="email" className="bg-background border-secondary/30 rounded-none" value={formData.email} onChange={set("email")} />
+                                <Label htmlFor="registro-5" className="text-[10px] uppercase tracking-widest text-primary/75">Email *</Label>
+                                <Input id="registro-5" required type="email" autoComplete="email" className="bg-background border-secondary/30 rounded-none" value={formData.email} onChange={set("email")} />
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-[10px] uppercase tracking-widest text-primary/70">Teléfono *</Label>
-                                <Input required type="tel" className="bg-background border-secondary/30 rounded-none" value={formData.telefono} onChange={set("telefono")} />
+                                <Label htmlFor="registro-6" className="text-[10px] uppercase tracking-widest text-primary/75">Teléfono *</Label>
+                                <Input id="registro-6" required type="tel" className="bg-background border-secondary/30 rounded-none" value={formData.telefono} onChange={set("telefono")} />
                             </div>
                         </div>
 
                         <div className="space-y-2">
-                            <Label className="text-[10px] uppercase tracking-widest text-primary/70">Dirección *</Label>
-                            <Input required className="bg-background border-secondary/30 rounded-none" placeholder={`Calle, número, ${COFRADIA.localidad}...`} value={formData.direccion} onChange={set("direccion")} />
+                            <Label htmlFor="registro-7" className="text-[10px] uppercase tracking-widest text-primary/75">Dirección *</Label>
+                            <Input id="registro-7" required className="bg-background border-secondary/30 rounded-none" placeholder={`Calle, número, ${COFRADIA.localidad}...`} value={formData.direccion} onChange={set("direccion")} />
                         </div>
 
                         {/* Bautizado */}
                         <div className="space-y-2">
-                            <Label className="text-[10px] uppercase tracking-widest text-primary/70">¿Estás bautizado? *</Label>
+                            <Label className="text-[10px] uppercase tracking-widest text-primary/75">¿Estás bautizado? *</Label>
                             <div className="grid grid-cols-2 gap-3">
                                 {([true, false] as const).map((val) => (
                                     <button
@@ -165,14 +167,20 @@ export default function RegisterPage() {
                                     </button>
                                 ))}
                             </div>
+                            {bautizado === false && (
+                                <p className="font-body text-sm text-primary/80 border-l-2 border-secondary pl-3">
+                                    Puedes crear la cuenta igualmente y comprar la palma en la tienda. Para hacerte
+                                    hermano cofrade y pagar la cuota hace falta estar bautizado.
+                                </p>
+                            )}
 
                             {/* Input foto bautismo — solo visible si bautizado = true */}
                             {bautizado === true && (
                                 <div className="mt-3 border border-dashed border-secondary/30 p-4 bg-secondary/3">
-                                    <p className="font-body text-[10px] uppercase tracking-widest text-primary/50 mb-2">
+                                    <p className="font-body text-[10px] uppercase tracking-widest text-primary/75 mb-2">
                                         Fe de bautismo *
                                     </p>
-                                    <p className="font-body text-[11px] text-primary/40 mb-3">
+                                    <p className="font-body text-[11px] text-primary/75 mb-3">
                                         Adjunta una fotografía o escaneo de tu fe de bautismo para que podamos verificarla.
                                     </p>
 
@@ -188,13 +196,13 @@ export default function RegisterPage() {
                                     {fotoBautismo ? (
                                         <div className="flex items-center gap-2">
                                             <Paperclip size={12} className="text-secondary shrink-0" />
-                                            <span className="font-body text-xs text-primary/70 truncate flex-1">
+                                            <span className="font-body text-xs text-primary/75 truncate flex-1">
                                                 {fotoBautismo.name}
                                             </span>
                                             <button
                                                 type="button"
                                                 onClick={() => { setFotoBautismo(null); if (fileInputRef.current) fileInputRef.current.value = ''; }}
-                                                className="text-primary/30 hover:text-red-500 transition-colors"
+                                                className="text-primary/75 hover:text-red-500 transition-colors"
                                             >
                                                 <X size={12} />
                                             </button>
@@ -214,12 +222,12 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label className="text-[10px] uppercase tracking-widest text-primary/70">Contraseña *</Label>
-                            <Input required type="password" autoComplete="new-password" minLength={8} className="bg-background border-secondary/30 rounded-none" value={formData.password} onChange={set("password")} />
-                            <p className="text-[10px] text-primary/40">Mínimo 8 caracteres</p>
+                            <Label htmlFor="registro-8" className="text-[10px] uppercase tracking-widest text-primary/75">Contraseña *</Label>
+                            <Input id="registro-8" required type="password" autoComplete="new-password" minLength={8} className="bg-background border-secondary/30 rounded-none" value={formData.password} onChange={set("password")} />
+                            <p className="text-[10px] text-primary/75">Mínimo 8 caracteres</p>
                         </div>
 
-                        <label className="flex items-start gap-3 cursor-pointer font-body text-[11px] leading-relaxed text-primary/70">
+                        <label className="flex items-start gap-3 cursor-pointer font-body text-[11px] leading-relaxed text-primary/75">
                             <input
                                 type="checkbox"
                                 required
@@ -229,7 +237,7 @@ export default function RegisterPage() {
                             />
                             <span>
                                 He leído y acepto la{" "}
-                                <Link to="/privacidad" target="_blank" className="text-secondary hover:underline">política de privacidad</Link>.
+                                <Link to="/privacidad" target="_blank" className="text-secondary underline underline-offset-2">política de privacidad</Link>.
                                 Entiendo que mis datos de hermano y la fe de bautismo revelan creencias religiosas y
                                 que la Cofradía solo los usará para gestionar mi pertenencia a ella.
                             </span>
@@ -243,9 +251,9 @@ export default function RegisterPage() {
                             {loading ? <Loader2 size={14} className="animate-spin" /> : "Finalizar Registro"}
                         </Button>
 
-                        <p className="text-center font-body text-[11px] text-primary/50">
+                        <p className="text-center font-body text-[11px] text-primary/75">
                             ¿Ya tienes cuenta?{" "}
-                            <Link to="/login" className="text-secondary hover:underline">Inicia sesión</Link>
+                            <Link to="/login" className="text-secondary underline underline-offset-2">Inicia sesión</Link>
                         </p>
                     </form>
                 </CardContent>

@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { productoRepository } from '@/database/repositories';
@@ -23,6 +24,7 @@ function localImage(p: Producto): string | null {
 }
 
 export default function TiendaPage() {
+  useTitulo("Tienda");
   const { sessionHermano } = useAuthStore();
   const hermanoId = sessionHermano!.hermano.id;
   const { items, agregarItem, actualizarCantidad } = useCarritoStore();
@@ -112,7 +114,7 @@ export default function TiendaPage() {
         <h1 className="font-display text-4xl text-primary mt-1 mb-2">
           Materiales y Productos Oficiales
         </h1>
-        <p className="font-body text-sm text-primary/55 mb-8 max-w-lg">
+        <p className="font-body text-sm text-primary/75 mb-8 max-w-lg">
           Adquiere los materiales de la hermandad. Los pedidos quedan registrados
           y se tramitarán en los próximos días.
         </p>
@@ -134,7 +136,7 @@ export default function TiendaPage() {
 
         {/* Grid de productos */}
         {productos.length === 0 ? (
-          <p className="text-center font-body text-sm text-primary/35 py-16 border border-dashed border-secondary/20">
+          <p className="text-center font-body text-sm text-primary/75 py-16 border border-dashed border-secondary/20">
             No hay productos disponibles actualmente.
           </p>
         ) : (
@@ -165,7 +167,7 @@ export default function TiendaPage() {
                     <p className="font-serif text-sm text-primary leading-snug mb-1">{p.nombre}</p>
 
                     {p.descripcion && (
-                      <p className="font-body text-[11px] text-primary/50 italic leading-relaxed mb-3">
+                      <p className="font-body text-[11px] text-primary/75 italic leading-relaxed mb-3">
                         {p.descripcion}
                       </p>
                     )}
@@ -186,7 +188,7 @@ export default function TiendaPage() {
                             type="button"
                             aria-label={`Reducir cantidad de ${p.nombre}`}
                             onClick={() => actualizarCantidad(p.id, enCarrito - 1)}
-                            className="size-7 flex items-center justify-center border border-secondary/30 text-primary/60 hover:border-secondary text-sm"
+                            className="size-7 flex items-center justify-center border border-secondary/30 text-primary/75 hover:border-secondary text-sm"
                           >
                             −
                           </button>
@@ -197,7 +199,7 @@ export default function TiendaPage() {
                             type="button"
                             aria-label={`Aumentar cantidad de ${p.nombre}`}
                             onClick={() => actualizarCantidad(p.id, Math.min(enCarrito + 1, p.stock))}
-                            className="size-7 flex items-center justify-center border border-secondary/30 text-primary/60 hover:border-secondary text-sm"
+                            className="size-7 flex items-center justify-center border border-secondary/30 text-primary/75 hover:border-secondary text-sm"
                           >
                             +
                           </button>
@@ -222,12 +224,12 @@ export default function TiendaPage() {
 
         {/* Enlace a pedidos */}
         <div className="border-t border-secondary/10 pt-6 flex items-center justify-between">
-          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/40">
+          <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75">
             Mis pedidos
           </p>
           <Link
             to="/mi/pedidos"
-            className="font-body text-[9px] tracking-widest uppercase text-secondary/70 hover:text-secondary transition-colors"
+            className="font-body text-[9px] tracking-widest uppercase text-secondary hover:text-secondary transition-colors"
           >
             Ver historial →
           </Link>

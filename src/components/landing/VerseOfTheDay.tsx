@@ -11,7 +11,7 @@ export function VerseOfTheDay() {
   if (!v) return null;
 
   return (
-    <section className="bg-primary py-16 md:py-20 px-4 sm:px-6">
+    <section className="oscuro bg-primary py-16 md:py-20 px-4 sm:px-6">
       <div className="libro max-w-3xl mx-auto">
         <div className="libro-hoja rounded-sm !min-h-0 !px-7 !py-10 md:!px-14 md:!py-12 shadow-[0_30px_60px_-24px_#000a]">
           <p className="libro-rubrica"><span>Versículo de hoy</span><span>{v.referencia}</span></p>

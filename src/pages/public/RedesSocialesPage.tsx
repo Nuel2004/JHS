@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTitulo } from '@/hooks/useTitulo';
 import { ExternalLink } from 'lucide-react';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { COFRADIA } from '@/config/cofradia';
@@ -20,7 +22,13 @@ function IconInstagram({ className }: { className?: string }) {
 }
 
 export default function RedesSocialesPage() {
+  useTitulo('Redes sociales');
+  // El SDK de Facebook pone cookies de terceros: solo se carga si la persona lo pide
+  // (la política de cookies dice que la web no instala ninguna por su cuenta).
+  const [verFacebook, setVerFacebook] = useState(false);
+
   useEffect(() => {
+    if (!verFacebook) return;
     if (!document.getElementById('facebook-jssdk')) {
       const s = document.createElement('script');
       s.id = 'facebook-jssdk';
@@ -32,13 +40,13 @@ export default function RedesSocialesPage() {
     } else {
       (window as Window & { FB?: { XFBML?: { parse: () => void } } }).FB?.XFBML?.parse();
     }
-  }, []);
+  }, [verFacebook]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12">
       <SectionLabel>{COFRADIA.tipo} {COFRADIA.siglas}</SectionLabel>
       <h1 className="font-display text-4xl sm:text-5xl text-primary mt-1 mb-2">Redes Sociales</h1>
-      <p className="font-body text-sm text-primary/50 mb-2">
+      <p className="font-body text-sm text-primary/75 mb-2">
         Síguenos en nuestras redes para estar al tanto de toda la actividad de la hermandad.
       </p>
       <GoldenDivider className="justify-start" />
@@ -49,23 +57,37 @@ export default function RedesSocialesPage() {
         <div>
           <div className="flex items-center gap-2 mb-4">
             <IconFacebook className="size-4 text-secondary" />
-            <p className="font-body text-[10px] tracking-widest uppercase text-primary/40">Facebook</p>
+            <p className="font-body text-[10px] tracking-widest uppercase text-primary/75">Facebook</p>
           </div>
 
           <div id="fb-root" />
 
           <div className="overflow-hidden border border-secondary/15">
-            <div
-              className="fb-page"
-              data-href={COFRADIA.redes.facebook ?? undefined}
-              data-tabs="timeline"
-              data-width=""
-              data-height="600"
-              data-small-header="true"
-              data-adapt-container-width="true"
-              data-hide-cover="false"
-              data-show-facepile="false"
-            />
+            {verFacebook ? (
+              <div
+                className="fb-page"
+                data-href={COFRADIA.redes.facebook ?? undefined}
+                data-tabs="timeline"
+                data-width=""
+                data-height="600"
+                data-small-header="true"
+                data-adapt-container-width="true"
+                data-hide-cover="false"
+                data-show-facepile="false"
+              />
+            ) : (
+              <div className="px-6 py-14 text-center bg-muted/20">
+                <p className="font-body text-base text-primary/80 mb-2">Últimas publicaciones de nuestra página de Facebook</p>
+                <p className="font-body text-sm text-primary/75 max-w-sm mx-auto mb-6">
+                  Al cargarlas, Facebook puede guardar cookies en tu navegador. Más información en la{' '}
+                  <Link to="/cookies" className="underline underline-offset-2 text-primary">política de cookies</Link>.
+                </p>
+                <button type="button" onClick={() => setVerFacebook(true)}
+                  className="min-h-11 px-6 bg-primary text-primary-foreground font-body text-sm hover:bg-primary/90">
+                  Cargar publicaciones
+                </button>
+              </div>
+            )}
           </div>
 
           <a
@@ -83,20 +105,20 @@ export default function RedesSocialesPage() {
         <div>
           <div className="flex items-center gap-2 mb-4">
             <IconInstagram className="size-4 text-secondary" />
-            <p className="font-body text-[10px] tracking-widest uppercase text-primary/40">Instagram</p>
+            <p className="font-body text-[10px] tracking-widest uppercase text-primary/75">Instagram</p>
           </div>
 
           <div className="border border-secondary/15 flex flex-col items-center justify-center text-center gap-6 py-16 px-8 bg-gradient-to-br from-secondary/3 to-transparent">
             <div className="size-16 rounded-full border-2 border-secondary/30 flex items-center justify-center">
-              <IconInstagram className="size-7 text-secondary/50" />
+              <IconInstagram className="size-7 text-secondary" />
             </div>
             <div>
               <p className="font-display text-2xl text-primary">@cofradiajhs</p>
-              <p className="font-body text-[11px] text-primary/40 mt-1 tracking-wide">
+              <p className="font-body text-[11px] text-primary/75 mt-1 tracking-wide">
                 Hermandad {COFRADIA.nombreCorto} · {COFRADIA.localidad}
               </p>
             </div>
-            <p className="font-body text-sm text-primary/50 max-w-xs leading-relaxed">
+            <p className="font-body text-sm text-primary/75 max-w-xs leading-relaxed">
               Fotografías de la procesión, actos y momentos de la hermandad. Síguenos para no perderte nada.
             </p>
             <a

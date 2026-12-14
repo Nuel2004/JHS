@@ -1,3 +1,4 @@
+import { useTitulo } from '@/hooks/useTitulo';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabaseClient } from '@/database/supabase/Client';
@@ -31,18 +32,19 @@ function StatCard({ icon: Icon, label, value, sub }: {
   return (
     <Card className="border-secondary/15 rounded-none shadow-none">
       <CardHeader className="pb-2 flex flex-row items-center justify-between">
-        <p className="font-body text-[10px] tracking-widest uppercase text-primary/40">{label}</p>
+        <p className="font-body text-[10px] tracking-widest uppercase text-primary/75">{label}</p>
         <Icon size={14} className="text-secondary" />
       </CardHeader>
       <CardContent>
         <p className="font-display text-3xl text-primary">{value}</p>
-        {sub && <p className="font-body text-[11px] text-primary/40 mt-1">{sub}</p>}
+        {sub && <p className="font-body text-[11px] text-primary/75 mt-1">{sub}</p>}
       </CardContent>
     </Card>
   );
 }
 
 export default function AdminDashboardPage() {
+  useTitulo("Panel de administración");
   const [stats, setStats]                         = useState<StatsAdmin | null>(null);
   const [loading, setLoading]                     = useState(true);
   const [fotosPendientes, setFotosPendientes]     = useState<HermanoBautismo[]>([]);
@@ -80,7 +82,7 @@ export default function AdminDashboardPage() {
       <div className="mb-6 md:mb-8">
         <SectionLabel>Panel de Control</SectionLabel>
         <h1 className="font-display text-4xl text-primary mt-1">Dashboard</h1>
-        <p className="font-body text-sm text-primary/50 mt-1" suppressHydrationWarning>
+        <p className="font-body text-sm text-primary/75 mt-1" suppressHydrationWarning>
           {fechaHoy}
         </p>
       </div>
@@ -107,7 +109,7 @@ export default function AdminDashboardPage() {
           {/* Verificación de bautismo */}
           <div className="mt-8 pt-6 border-t border-secondary/10">
             <div className="flex items-baseline gap-3 mb-4">
-              <p className="font-serif text-[10px] tracking-widest uppercase text-primary/35">
+              <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75">
                 Verificación de bautismo
               </p>
               {fotosPendientes.length > 0 && (
@@ -118,7 +120,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {fotosPendientes.length === 0 ? (
-              <p className="font-body text-sm text-primary/35 italic">
+              <p className="font-body text-sm text-primary/75 italic">
                 No hay documentación de bautismo pendiente de revisar.
               </p>
             ) : (
@@ -135,7 +137,7 @@ export default function AdminDashboardPage() {
                       {/* Miniatura */}
                       <div className="relative aspect-[4/3] bg-muted/30 flex items-center justify-center overflow-hidden">
                         {esPDF ? (
-                          <div className="flex flex-col items-center gap-1 text-primary/30">
+                          <div className="flex flex-col items-center gap-1 text-primary/75">
                             <FileText size={28} />
                             <span className="font-body text-[9px] uppercase tracking-widest">PDF</span>
                           </div>
@@ -173,7 +175,7 @@ export default function AdminDashboardPage() {
 
           {/* Accesos rápidos */}
           <div className="mt-8 pt-6 border-t border-secondary/10">
-            <p className="font-serif text-[10px] tracking-widest uppercase text-primary/35 mb-4">Accesos rápidos</p>
+            <p className="font-serif text-[10px] tracking-widest uppercase text-primary/75 mb-4">Accesos rápidos</p>
             <div className="flex flex-wrap gap-3">
               {[
                 { label: 'Ver hermanos', href: '/admin/hermanos' },
@@ -210,7 +212,7 @@ export default function AdminDashboardPage() {
                     <p className="font-serif text-sm text-primary">
                       {fotoAmpliada.apellidos}, {fotoAmpliada.nombre}
                     </p>
-                    <p className="font-body text-[10px] text-primary/40 uppercase tracking-widest">
+                    <p className="font-body text-[10px] text-primary/75 uppercase tracking-widest">
                       Fe de bautismo
                     </p>
                   </div>
@@ -227,7 +229,7 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setFotoAmpliada(null)}
-                      className="text-primary/30 hover:text-primary transition-colors"
+                      className="text-primary/75 hover:text-primary transition-colors"
                     >
                       <X size={16} />
                     </button>
@@ -258,7 +260,7 @@ export default function AdminDashboardPage() {
 
                 {/* Imagen o PDF */}
                 {fotoAmpliada.foto_bautismo_url.toLowerCase().split('?')[0].endsWith('.pdf') ? (
-                  <div className="flex flex-col items-center gap-3 py-12 text-primary/30">
+                  <div className="flex flex-col items-center gap-3 py-12 text-primary/75">
                     <FileText size={40} />
                     <p className="font-body text-sm">Archivo PDF, usa "Abrir original" para verlo</p>
                   </div>

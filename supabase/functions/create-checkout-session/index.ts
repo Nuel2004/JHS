@@ -25,6 +25,13 @@ Deno.serve(async (req) => {
 
     if (body.type === 'cuota') {
       if (llamante.estado === 'activo') return json(req, { error: 'Tu cuota ya está pagada' }, 400);
+      // Para ser hermano cofrade hay que estar bautizado (decisión de la junta, dic 2026).
+      // Sin bautismo se puede tener cuenta y comprar palmas, pero no pagar la cuota.
+      const { data: datosHermano } = await admin
+        .from('hermanos').select('bautizado').eq('id', llamante.hermanoId).single();
+      if (!datosHermano?.bautizado) {
+        return json(req, { error: 'Para ser hermano cofrade hay que estar bautizado. Si lo estás, escríbenos y actualizamos tus datos.' }, 403);
+      }
       metadata.type = 'cuota';
       line_items = [{
         price_data: {

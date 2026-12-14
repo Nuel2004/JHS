@@ -26,12 +26,12 @@ export function ChatbotWidget() {
             <div className="flex items-center justify-between px-5 py-4 bg-primary">
               <div>
                 <p className="font-display text-secondary text-sm tracking-wide">Asistente {COFRADIA.siglas}</p>
-                <p className="font-body text-[10px] text-primary-foreground/60 tracking-[0.2em] uppercase mt-0.5">{NOMBRE_COMPLETO}</p>
+                <p className="font-body text-[10px] text-primary-foreground/75 tracking-[0.2em] uppercase mt-0.5">{NOMBRE_COMPLETO}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="text-primary-foreground/50 hover:text-primary-foreground transition-colors"
+                className="text-primary-foreground/75 hover:text-primary-foreground transition-colors"
               >
                 <X size={16} />
               </button>
@@ -43,7 +43,7 @@ export function ChatbotWidget() {
               <p className="font-display text-secondary text-base tracking-wide text-center">
                 Próximamente
               </p>
-              <p className="font-body text-xs text-primary/50 text-center leading-relaxed">
+              <p className="font-body text-xs text-primary/75 text-center leading-relaxed">
                 El asistente de la {COFRADIA.tipo} {COFRADIA.siglas} se implementará próximamente. Podrás consultarnos sobre nuestra historia, patrimonio y actividades.
               </p>
             </div>
