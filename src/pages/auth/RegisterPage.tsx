@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionLabel } from "@/components/landing/Helpers";
 import { cn } from "@/lib/utils";
 import { Loader2, Paperclip, X } from "lucide-react";
+import { COFRADIA } from '@/config/cofradia';
 
 export default function RegisterPage() {
     const navigate = useNavigate();
@@ -141,7 +142,7 @@ export default function RegisterPage() {
 
                         <div className="space-y-2">
                             <Label className="text-[10px] uppercase tracking-widest text-primary/70">Dirección *</Label>
-                            <Input required className="bg-background border-secondary/30 rounded-none" placeholder="Calle, número, Montijo..." value={formData.direccion} onChange={set("direccion")} />
+                            <Input required className="bg-background border-secondary/30 rounded-none" placeholder={`Calle, número, ${COFRADIA.localidad}...`} value={formData.direccion} onChange={set("direccion")} />
                         </div>
 
                         {/* Bautizado */}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
+import { COFRADIA } from '@/config/cofradia';
 
 function IconFacebook({ className }: { className?: string }) {
   return (
@@ -35,7 +36,7 @@ export default function RedesSocialesPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12">
-      <SectionLabel>Cofradía JHS</SectionLabel>
+      <SectionLabel>{COFRADIA.tipo} {COFRADIA.siglas}</SectionLabel>
       <h1 className="font-display text-4xl sm:text-5xl text-primary mt-1 mb-2">Redes Sociales</h1>
       <p className="font-body text-sm text-primary/50 mb-2">
         Síguenos en nuestras redes para estar al tanto de toda la actividad de la hermandad.
@@ -56,7 +57,7 @@ export default function RedesSocialesPage() {
           <div className="overflow-hidden border border-secondary/15">
             <div
               className="fb-page"
-              data-href="https://www.facebook.com/cofradiajhs"
+              data-href={COFRADIA.redes.facebook ?? undefined}
               data-tabs="timeline"
               data-width=""
               data-height="600"
@@ -68,7 +69,7 @@ export default function RedesSocialesPage() {
           </div>
 
           <a
-            href="https://www.facebook.com/cofradiajhs"
+            href={COFRADIA.redes.facebook ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-1.5 font-body text-[10px] tracking-widest uppercase text-secondary hover:text-secondary/70 transition-colors"
@@ -92,14 +93,14 @@ export default function RedesSocialesPage() {
             <div>
               <p className="font-display text-2xl text-primary">@cofradiajhs</p>
               <p className="font-body text-[11px] text-primary/40 mt-1 tracking-wide">
-                Hermandad Jesús Salvador · Montijo
+                Hermandad {COFRADIA.nombreCorto} · {COFRADIA.localidad}
               </p>
             </div>
             <p className="font-body text-sm text-primary/50 max-w-xs leading-relaxed">
               Fotografías de la procesión, actos y momentos de la hermandad. Síguenos para no perderte nada.
             </p>
             <a
-              href="https://www.instagram.com/cofradiajhs/"
+              href={COFRADIA.redes.instagram ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-secondary/40 px-6 py-3 font-body text-[10px] tracking-widest uppercase text-secondary hover:bg-secondary/5 transition-colors"
@@ -110,7 +111,7 @@ export default function RedesSocialesPage() {
           </div>
 
           <a
-            href="https://www.instagram.com/cofradiajhs/"
+            href={COFRADIA.redes.instagram ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-1.5 font-body text-[10px] tracking-widest uppercase text-secondary hover:text-secondary/70 transition-colors"

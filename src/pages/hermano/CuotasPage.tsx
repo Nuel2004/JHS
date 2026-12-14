@@ -9,6 +9,7 @@ import { toast } from 'react-hot-toast';
 import { invocarFuncion } from '@/database/supabase/Client';
 import { mensajeDe } from '@/lib/utils';
 import { CONTACTO } from '@/lib/contacto';
+import { COFRADIA } from '@/config/cofradia';
 
 export default function CuotasPage() {
   const { sessionHermano } = useAuthStore();
@@ -59,7 +60,7 @@ export default function CuotasPage() {
       <SectionLabel>Gestión económica</SectionLabel>
       <h1 className="font-display text-4xl text-primary mt-1 mb-2">Mis cuotas</h1>
       <p className="font-body text-sm text-primary/55 mb-2">
-        La cuota anual de hermandad es de <span className="text-primary font-medium">10 €</span>.
+        La cuota anual de hermandad es de <span className="text-primary font-medium">{COFRADIA.cuotaAnual} €</span>.
         Su pago te activa como Hermano Cofrade durante todo el año litúrgico.
       </p>
       <GoldenDivider className="justify-start" />
@@ -121,7 +122,7 @@ export default function CuotasPage() {
       <div className="mt-10 pt-6 border-t border-secondary/10">
         <p className="font-serif text-[10px] tracking-widest uppercase text-primary/30 mb-3">Información</p>
         <ul className="font-body text-xs text-primary/55 space-y-2 list-none p-0">
-          <li>La cuota anual es de 10 € por hermano.</li>
+          <li>La cuota anual es de {COFRADIA.cuotaAnual} € por hermano.</li>
           <li>El pago activa tu cuenta como Hermano Cofrade.</li>
           <li>Puedes elegir tu puesto en la procesión una vez activado.</li>
           {CONTACTO.email && <li>Para dudas: <a href={`mailto:${CONTACTO.email}`} className="text-secondary">{CONTACTO.email}</a></li>}

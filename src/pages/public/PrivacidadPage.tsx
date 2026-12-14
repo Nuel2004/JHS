@@ -1,4 +1,5 @@
 import { SectionLabel } from '@/components/landing/Helpers';
+import { COFRADIA, NOMBRE_COMPLETO } from '@/config/cofradia';
 
 export default function PrivacidadPage() {
   return (
@@ -13,8 +14,8 @@ export default function PrivacidadPage() {
         <section>
           <h2 className="font-display text-lg text-primary mb-3">1. Responsable del tratamiento</h2>
           <ul className="space-y-1 pl-4 border-l-2 border-secondary/20">
-            <li><span className="text-primary font-serif">Identidad:</span> Cofradía Jesús Salvador de los Hombres</li>
-            <li><span className="text-primary font-serif">Localidad:</span> Montijo, Badajoz (España)</li>
+            <li><span className="text-primary font-serif">Identidad:</span> {NOMBRE_COMPLETO}</li>
+            <li><span className="text-primary font-serif">Localidad:</span> {COFRADIA.localidad}, {COFRADIA.provincia} (España)</li>
             <li><span className="text-primary font-serif">Contacto:</span> disponible en <a href="/contacto" className="text-secondary hover:underline">la sección Contacto</a></li>
           </ul>
         </section>

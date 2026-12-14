@@ -3,6 +3,7 @@ import { noticiaRepository } from '@/database/repositories';
 import type { Noticia } from '@/interfaces/Noticia';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { Loader2, FileText } from 'lucide-react';
+import { COFRADIA } from '@/config/cofradia';
 
 function NoticiaCard({ noticia }: { noticia: Noticia }) {
   const fecha = new Date(noticia.fecha_publicacion).toLocaleDateString('es-ES', {
@@ -59,7 +60,7 @@ export default function NoticiasPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-12">
-      <SectionLabel>Hermandad Jesús Salvador</SectionLabel>
+      <SectionLabel>Hermandad {COFRADIA.nombreCorto}</SectionLabel>
       <h1 className="font-display text-5xl text-primary mt-1 mb-2">Noticias</h1>
       <p className="font-body text-sm text-primary/50 mb-2">
         Novedades, eventos y comunicados de la hermandad.

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { PedidoAdmin } from '@/interfaces/Producto';
 import { hermanoRepository, productoRepository } from '@/database/repositories';
+import { contabilidad } from '@/database/supabase/contabilidad';
 import type { Hermano } from '@/interfaces/Hermano';
 import { SectionLabel } from '@/components/landing/Helpers';
 import { Input } from '@/components/ui/input';
@@ -16,10 +17,9 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, Legend,
 } from 'recharts';
+import { COFRADIA } from '@/config/cofradia';
 
-const CUOTA_ANUAL = 10;
-const GASTOS_KEY = 'jhs_gastos_tienda';
-const MOVIMIENTOS_KEY = 'jhs_movimientos';
+const CUOTA_ANUAL = COFRADIA.cuotaAnual;
 const MARGEN_TIENDA = 0.30;
 const COSTE_TIENDA  = 1 - MARGEN_TIENDA; // 0.70
 
@@ -364,37 +364,38 @@ function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
 }
 
 // ── Tab 3: Gastos de tienda ───────────────────────────────────────────────────
-function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: PedidoAdmin[] }) {
-  const [gastos, setGastos] = useState<GastoTienda[]>(() => {
-    try {
-      const stored = localStorage.getItem(GASTOS_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch { return []; }
-  });
+function GastosTiendaTab({
+  pedidosVendidos,
+  gastos,
+  setGastos,
+}: {
+  pedidosVendidos: PedidoAdmin[];
+  gastos: GastoTienda[];
+  setGastos: React.Dispatch<React.SetStateAction<GastoTienda[]>>;
+}) {
   const [concepto, setConcepto] = useState('');
   const [importe, setImporte] = useState('');
   const [fecha, setFecha] = useState(() => new Date().toISOString().slice(0, 10));
   const [categoria, setCategoria] = useState<CategoriaGasto>('Material');
   const [enviando, setEnviando] = useState(false);
 
-  const persistir = (nuevos: GastoTienda[]) => {
-    setGastos(nuevos);
-    localStorage.setItem(GASTOS_KEY, JSON.stringify(nuevos));
-  };
-
-  const agregarGasto = () => {
+  const agregarGasto = async () => {
     if (!concepto.trim()) { toast.error('Escribe un concepto'); return; }
     const valor = parseFloat(importe.replace(',', '.'));
     if (isNaN(valor) || valor <= 0) { toast.error('Importe no válido'); return; }
     setEnviando(true);
-    const nuevo: GastoTienda = {
-      id: crypto.randomUUID(),
+    const { data, error } = await contabilidad.crearGasto({
       concepto: concepto.trim(),
       importe: valor,
       fecha,
       categoria,
-    };
-    persistir([nuevo, ...gastos]);
+    });
+    if (error || !data) {
+      toast.error('No se pudo guardar el gasto');
+      setEnviando(false);
+      return;
+    }
+    setGastos((prev) => [data as GastoTienda, ...prev]);
     setConcepto('');
     setImporte('');
     setFecha(new Date().toISOString().slice(0, 10));
@@ -402,8 +403,10 @@ function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: PedidoAdmin[] }
     setEnviando(false);
   };
 
-  const eliminarGasto = (id: string) => {
-    persistir(gastos.filter((g) => g.id !== id));
+  const eliminarGasto = async (id: string) => {
+    const { error } = await contabilidad.borrarGasto(id);
+    if (error) { toast.error('No se pudo eliminar'); return; }
+    setGastos((prev) => prev.filter((g) => g.id !== id));
     toast.success('Gasto eliminado');
   };
 
@@ -596,22 +599,16 @@ function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: PedidoAdmin[] }
 function BalanceTab({
   hermanos,
   pedidos,
+  movimientos,
+  setMovimientos,
+  gastosLegacy,
 }: {
   hermanos: Hermano[];
   pedidos: PedidoAdmin[];
+  movimientos: MovimientoManual[];
+  setMovimientos: React.Dispatch<React.SetStateAction<MovimientoManual[]>>;
+  gastosLegacy: GastoTienda[];
 }) {
-  const [movimientos, setMovimientos] = useState<MovimientoManual[]>(() => {
-    try {
-      const stored = localStorage.getItem(MOVIMIENTOS_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch { return []; }
-  });
-  const [gastosLegacy] = useState<GastoTienda[]>(() => {
-    try {
-      const stored = localStorage.getItem(GASTOS_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch { return []; }
-  });
   const [tipo, setTipo]           = useState<TipoMovimiento>('ingreso');
   const [concepto, setConcepto]   = useState('');
   const [persona, setPersona]     = useState('');
@@ -619,25 +616,20 @@ function BalanceTab({
   const [fecha, setFecha]         = useState(() => new Date().toISOString().slice(0, 10));
   const [categoria, setCategoria] = useState<CategoriaMovimiento>('Donativo Particular');
 
-  const persistir = (nuevos: MovimientoManual[]) => {
-    setMovimientos(nuevos);
-    localStorage.setItem(MOVIMIENTOS_KEY, JSON.stringify(nuevos));
-  };
-
-  const agregar = () => {
+  const agregar = async () => {
     if (!concepto.trim()) { toast.error('Escribe un concepto'); return; }
     const valor = parseFloat(importe.replace(',', '.'));
     if (isNaN(valor) || valor <= 0) { toast.error('Importe no válido'); return; }
-    const nuevo: MovimientoManual = {
-      id: crypto.randomUUID(),
+    const { data, error } = await contabilidad.crearMovimiento({
       tipo,
       concepto: concepto.trim(),
       persona: persona.trim(),
       importe: valor,
       fecha,
       categoria,
-    };
-    persistir([...movimientos, nuevo]);
+    });
+    if (error || !data) { toast.error('No se pudo guardar el movimiento'); return; }
+    setMovimientos((prev) => [...prev, data as MovimientoManual]);
     setConcepto('');
     setPersona('');
     setImporte('');
@@ -645,8 +637,10 @@ function BalanceTab({
     toast.success(tipo === 'ingreso' ? 'Ingreso registrado' : 'Gasto registrado');
   };
 
-  const eliminar = (id: string) => {
-    persistir(movimientos.filter((m) => m.id !== id));
+  const eliminar = async (id: string) => {
+    const { error } = await contabilidad.borrarMovimiento(id);
+    if (error) { toast.error('No se pudo eliminar'); return; }
+    setMovimientos((prev) => prev.filter((m) => m.id !== id));
     toast.success('Movimiento eliminado');
   };
 
@@ -1301,26 +1295,24 @@ export default function AdminCuentasPage() {
   const [pedidos, setPedidos]   = useState<PedidoAdmin[]>([]);
   const [loading, setLoading]   = useState(true);
   const [tab, setTab]           = useState<'cuotas' | 'tienda' | 'gastos' | 'balance' | 'antiguedad' | 'estadisticas'>('cuotas');
-  // Se vuelve a leer al cambiar de pestaña, por si se han añadido gastos en "Gastos"
-  const gastosTotales = useMemo(() => {
-    void tab;
-    try {
-      const stored = localStorage.getItem(GASTOS_KEY);
-      if (stored) {
-        const parsed: GastoTienda[] = JSON.parse(stored);
-        return parsed.reduce((acc: number, g: GastoTienda) => acc + g.importe, 0);
-      }
-    } catch { /* noop */ }
-    return 0;
-  }, [tab]);
+  const [gastos, setGastos]           = useState<GastoTienda[]>([]);
+  const [movimientos, setMovimientos] = useState<MovimientoManual[]>([]);
+  const gastosTotales = useMemo(
+    () => gastos.reduce((acc, g) => acc + g.importe, 0),
+    [gastos],
+  );
 
   useEffect(() => {
     Promise.all([
       hermanoRepository.obtenerTodos(),
       productoRepository.obtenerTodosPedidos(),
-    ]).then(([herm, peds]) => {
+      contabilidad.cargar(),
+    ]).then(([herm, peds, conta]) => {
       setHermanos(herm.data ?? []);
       setPedidos(peds.data ?? []);
+      setGastos(conta.gastos as GastoTienda[]);
+      setMovimientos(conta.movimientos as MovimientoManual[]);
+      if (conta.error) toast.error('No se pudo cargar la contabilidad');
       setLoading(false);
     });
   }, []);
@@ -1428,8 +1420,8 @@ export default function AdminCuentasPage() {
 
           {tab === 'cuotas'       && <CuentasHermanosTab hermanos={hermanos} />}
           {tab === 'tienda'       && <IngresostiendaTab pedidos={pedidos} />}
-          {tab === 'gastos'       && <GastosTiendaTab pedidosVendidos={pedidosVendidos} />}
-          {tab === 'balance'      && <BalanceTab hermanos={hermanos} pedidos={pedidos} />}
+          {tab === 'gastos'       && <GastosTiendaTab pedidosVendidos={pedidosVendidos} gastos={gastos} setGastos={setGastos} />}
+          {tab === 'balance'      && <BalanceTab hermanos={hermanos} pedidos={pedidos} movimientos={movimientos} setMovimientos={setMovimientos} gastosLegacy={gastos} />}
           {tab === 'antiguedad'   && <AntiguedadTab hermanos={hermanos} />}
           {tab === 'estadisticas' && <EstadisticasTab hermanos={hermanos} pedidos={pedidos} gastosTotales={gastosTotales} />}
         </>

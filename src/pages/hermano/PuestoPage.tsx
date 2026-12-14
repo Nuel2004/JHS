@@ -7,6 +7,7 @@ import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { cn } from '@/lib/utils';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { m } from 'framer-motion';
+import { COFRADIA } from '@/config/cofradia';
 
 // ── Definición de puestos con límite de huecos ──────────────────────────────
 const PUESTOS: Record<string, { label: string; desc: string; max: number }> = {
@@ -148,7 +149,7 @@ export default function PuestoPage() {
               >
                 <span className="font-body text-[9px] tracking-[0.35em] uppercase text-primary/40">El Paso</span>
                 <div className="w-full h-10 border border-secondary/20 bg-secondary/5 flex items-center justify-center">
-                  <span className="font-display text-secondary/60 text-sm tracking-widest">✦  JHS  ✦</span>
+                  <span className="font-display text-secondary/60 text-sm tracking-widest">✦  {COFRADIA.siglas}  ✦</span>
                 </div>
                 <div className="flex gap-2 flex-wrap justify-center">
                   {Array(6).fill(null).map((_, i) => (

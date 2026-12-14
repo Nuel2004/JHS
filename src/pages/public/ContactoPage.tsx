@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { CONTACTO } from '@/lib/contacto';
+import { COFRADIA } from '@/config/cofradia';
 
 export default function ContactoPage() {
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' });
@@ -17,14 +18,14 @@ export default function ContactoPage() {
   };
 
   const handleEmail = () => {
-    const asunto = encodeURIComponent('Contacto desde la web — Hermandad JHS');
+    const asunto = encodeURIComponent(`Contacto desde la web — Hermandad ${COFRADIA.siglas}`);
     const cuerpo = encodeURIComponent(`Nombre: ${form.nombre}\nEmail: ${form.email}\n\n${form.mensaje}`);
     window.location.href = `mailto:${CONTACTO.email}?subject=${asunto}&body=${cuerpo}`;
   };
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
-      <SectionLabel>Hermandad de Montijo</SectionLabel>
+      <SectionLabel>Hermandad de {COFRADIA.localidad}</SectionLabel>
       <h1 className="font-display text-5xl text-primary mt-1 mb-2">Contacto</h1>
       <p className="font-body text-sm text-primary/50 mb-2">
         Estamos aquí para ayudarte. Escríbenos y te responderemos lo antes posible.

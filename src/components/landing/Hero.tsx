@@ -3,6 +3,7 @@ import { GoldenDivider } from "./Helpers";
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { COFRADIA } from '@/config/cofradia';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -23,7 +24,7 @@ export function Hero() {
         {/* Líneas decorativas laterales */}
         <div className="absolute left-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-2 opacity-20">
           <div className="h-24 w-px bg-secondary" />
-          <span className="font-body text-[9px] tracking-[0.4em] uppercase text-secondary rotate-90 my-6 whitespace-nowrap">Fundada en Montijo</span>
+          <span className="font-body text-[9px] tracking-[0.4em] uppercase text-secondary rotate-90 my-6 whitespace-nowrap">Fundada en {COFRADIA.localidad}</span>
           <div className="h-24 w-px bg-secondary" />
         </div>
         <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-2 opacity-20">
@@ -40,7 +41,7 @@ export function Hero() {
           className="font-body text-[10px] tracking-[0.5em] uppercase text-secondary mb-8 flex items-center justify-center gap-4"
         >
           <span className="inline-block h-px w-12 bg-secondary/40" />
-          Fundada en 1981 · Montijo · Badajoz
+          Fundada en {COFRADIA.anioFundacion} · {COFRADIA.localidad} · {COFRADIA.provincia}
           <span className="inline-block h-px w-12 bg-secondary/40" />
         </m.p>
 

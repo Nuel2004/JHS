@@ -1,4 +1,5 @@
 import { SectionLabel } from '@/components/landing/Helpers';
+import { COFRADIA, NOMBRE_COMPLETO } from '@/config/cofradia';
 
 export default function AvisoLegalPage() {
   return (
@@ -18,8 +19,8 @@ export default function AvisoLegalPage() {
             siguientes datos identificativos:
           </p>
           <ul className="mt-3 space-y-1 pl-4 border-l-2 border-secondary/20">
-            <li><span className="text-primary font-serif">Denominación:</span> Cofradía Jesús Salvador de los Hombres</li>
-            <li><span className="text-primary font-serif">Localidad:</span> Montijo, Badajoz (España)</li>
+            <li><span className="text-primary font-serif">Denominación:</span> {NOMBRE_COMPLETO}</li>
+            <li><span className="text-primary font-serif">Localidad:</span> {COFRADIA.localidad}, {COFRADIA.provincia} (España)</li>
             <li><span className="text-primary font-serif">Correo electrónico:</span> contacto disponible en la sección <a href="/contacto" className="text-secondary hover:underline">Contacto</a></li>
           </ul>
         </section>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { X, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { COFRADIA, NOMBRE_COMPLETO } from '@/config/cofradia';
 
 
 export function ChatbotWidget() {
@@ -24,8 +25,8 @@ export function ChatbotWidget() {
             {/* Header — verde oscuro con texto crema */}
             <div className="flex items-center justify-between px-5 py-4 bg-primary">
               <div>
-                <p className="font-display text-secondary text-sm tracking-wide">Asistente JHS</p>
-                <p className="font-body text-[10px] text-primary-foreground/60 tracking-[0.2em] uppercase mt-0.5">Cofradía Jesús Salvador de los Hombres</p>
+                <p className="font-display text-secondary text-sm tracking-wide">Asistente {COFRADIA.siglas}</p>
+                <p className="font-body text-[10px] text-primary-foreground/60 tracking-[0.2em] uppercase mt-0.5">{NOMBRE_COMPLETO}</p>
               </div>
               <button
                 type="button"
@@ -43,7 +44,7 @@ export function ChatbotWidget() {
                 Próximamente
               </p>
               <p className="font-body text-xs text-primary/50 text-center leading-relaxed">
-                El asistente de la Cofradía JHS se implementará próximamente. Podrás consultarnos sobre nuestra historia, patrimonio y actividades.
+                El asistente de la {COFRADIA.tipo} {COFRADIA.siglas} se implementará próximamente. Podrás consultarnos sobre nuestra historia, patrimonio y actividades.
               </p>
             </div>
           </m.div>

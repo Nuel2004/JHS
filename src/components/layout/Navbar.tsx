@@ -7,6 +7,7 @@ import { LogOut, User, ShieldCheck, Menu, X, ChevronRight, ShoppingBag, Package 
 import { useState } from 'react';
 import { useReadingModeStore } from '@/stores/readingModeStore';
 import { AnimatePresence, m } from 'framer-motion';
+import { COFRADIA } from '@/config/cofradia';
 
 const PUBLIC_LINKS = [
   { href: '/#historia', label: 'Historia' },
@@ -38,7 +39,7 @@ export function Navbar() {
           to="/"
           className="font-display text-[12px] tracking-[0.22em] uppercase text-primary no-underline shrink-0 hover:text-secondary transition-colors"
         >
-          Hermandad · JHS
+          Hermandad · {COFRADIA.siglas}
         </Link>
 
         {/* Nav central — desktop */}

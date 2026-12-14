@@ -8,6 +8,7 @@ import {
   LayoutDashboard, Users, Newspaper, MapPin, ShoppingBag,
   LogOut, ChevronRight, Landmark, ListOrdered, Menu, X, Home, ShieldAlert,
 } from 'lucide-react';
+import { COFRADIA } from '@/config/cofradia';
 
 const NAV_ITEMS = [
   { to: '/admin/dashboard',   icon: LayoutDashboard, label: 'Dashboard' },
@@ -31,7 +32,7 @@ function SidebarContent({ onNavClick, onLogout, nombre, apellidos, isSuperAdmin 
     <>
       <div className="px-5 py-6 border-b border-white/10">
         <p className="font-display text-[11px] tracking-[0.25em] uppercase text-secondary">
-          Hermandad JHS
+          Hermandad {COFRADIA.siglas}
         </p>
         <div className="flex items-center gap-2 mt-0.5">
           <p className="font-body text-[10px] text-primary-foreground/50 tracking-widest uppercase">
@@ -119,7 +120,7 @@ export default function AdminLayout() {
       {/* Header móvil */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-primary border-b border-white/10 h-14 flex items-center justify-between px-4">
         <div>
-          <p className="font-display text-[11px] tracking-[0.25em] uppercase text-secondary">Hermandad JHS</p>
+          <p className="font-display text-[11px] tracking-[0.25em] uppercase text-secondary">Hermandad {COFRADIA.siglas}</p>
           <div className="flex items-center gap-2">
             <p className="font-body text-[9px] text-primary-foreground/50 tracking-widest uppercase">Panel Admin</p>
             {isSuperAdmin && (
