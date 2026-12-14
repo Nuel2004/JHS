@@ -2,7 +2,7 @@
 // Recibe multipart/form-data: campos del formulario + "foto_bautismo" opcional.
 // Desplegar con: supabase functions deploy registrar-hermano --no-verify-jwt
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { clienteServicio, cors, json, mensajeError } from '../_shared/comun.ts';
+import { CLAVE_PUBLICA, clienteServicio, cors, json, mensajeError } from '../_shared/comun.ts';
 
 const GENEROS = ['Mujer', 'Hombre', 'Otro'];
 const TIPOS_FOTO: Record<string, string> = {
@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
       const { data: existente } = await admin.from('hermanos').select('id').eq('email', email).maybeSingle();
       if (existente) return json(req, { error: 'Ya existe una cuenta con este email' }, 409);
 
-      const publico = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      const publico = createClient(Deno.env.get('SUPABASE_URL')!, CLAVE_PUBLICA, {
         auth: { persistSession: false, autoRefreshToken: false },
       });
       const { data: login } = await publico.auth.signInWithPassword({ email, password });

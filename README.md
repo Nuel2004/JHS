@@ -327,13 +327,13 @@ npm run build
 - [ ] `VITE_SUPABASE_ANON_KEY` en Vercel = clave **anon/publishable**
 - [ ] Realtime habilitado en `procesion_estado` y `pasos_gps`
 - [ ] Secretos de las funciones configurados (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SITE_URL`)
-- [ ] Funciones desplegadas:
+- [ ] Funciones desplegadas (todas con `--no-verify-jwt`: cada una comprueba el usuario por dentro y así funcionan con las claves nuevas):
   ```bash
   supabase functions deploy registrar-hermano --no-verify-jwt
   supabase functions deploy stripe-webhook --no-verify-jwt
-  supabase functions deploy admin-usuarios
-  supabase functions deploy create-checkout-session
-  supabase functions deploy upload-image-from-url
+  supabase functions deploy admin-usuarios --no-verify-jwt
+  supabase functions deploy create-checkout-session --no-verify-jwt
+  supabase functions deploy upload-image-from-url --no-verify-jwt
   ```
 - [ ] Webhook de Stripe apuntando a `…/functions/v1/stripe-webhook` con los eventos `checkout.session.completed` y `checkout.session.async_payment_succeeded`
 - [ ] Sin cuentas de prueba con contraseñas conocidas en producción

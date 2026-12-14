@@ -30,11 +30,22 @@ export function json(req: Request, body: unknown, status = 200): Response {
   });
 }
 
-/** Cliente con service_role: solo existe en el servidor. */
+// Claves nuevas (sb_secret_ / sb_publishable_) si existen; si no, las legacy.
+function claveNueva(variable: string): string | undefined {
+  try {
+    return (JSON.parse(Deno.env.get(variable) ?? '{}') as Record<string, string>)['default'];
+  } catch {
+    return undefined;
+  }
+}
+export const CLAVE_SECRETA = claveNueva('SUPABASE_SECRET_KEYS') ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+export const CLAVE_PUBLICA = claveNueva('SUPABASE_PUBLISHABLE_KEYS') ?? Deno.env.get('SUPABASE_ANON_KEY')!;
+
+/** Cliente con privilegios de servicio: solo existe en el servidor. */
 export function clienteServicio(): SupabaseClient {
   return createClient(
     Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    CLAVE_SECRETA,
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
 }
