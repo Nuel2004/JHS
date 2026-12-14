@@ -11,9 +11,8 @@
     "doctor": "npx react-doctor@latest"
   },
   "dependencies": {
-"@base-ui/react": "^1.4.0",
+    "@base-ui/react": "^1.4.0",
     "@fontsource-variable/geist": "^5.2.8",
-    "@google/generative-ai": "^0.24.1",
     "@stripe/stripe-js": "^9.4.0",
     "@supabase/supabase-js": "^2.103.1",
     "@tailwindcss/vite": "^4.2.2",

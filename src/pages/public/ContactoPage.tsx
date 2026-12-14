@@ -4,8 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
-
-const WHATSAPP_NUMBER = '34600000000'; // TODO: cambiar al número real
+import { CONTACTO } from '@/lib/contacto';
 
 export default function ContactoPage() {
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' });
@@ -14,13 +13,13 @@ export default function ContactoPage() {
     const texto = encodeURIComponent(
       `Hola, soy ${form.nombre || 'un interesado'}. ${form.mensaje || 'Me gustaría obtener más información sobre la hermandad.'}`
     );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${texto}`, '_blank');
+    window.open(`https://wa.me/${CONTACTO.whatsapp}?text=${texto}`, '_blank', 'noopener');
   };
 
   const handleEmail = () => {
     const asunto = encodeURIComponent('Contacto desde la web — Hermandad JHS');
     const cuerpo = encodeURIComponent(`Nombre: ${form.nombre}\nEmail: ${form.email}\n\n${form.mensaje}`);
-    window.open(`mailto:hermandad@jhsmontijo.es?subject=${asunto}&body=${cuerpo}`, '_blank');
+    window.location.href = `mailto:${CONTACTO.email}?subject=${asunto}&body=${cuerpo}`;
   };
 
   return (
@@ -28,7 +27,7 @@ export default function ContactoPage() {
       <SectionLabel>Hermandad de Montijo</SectionLabel>
       <h1 className="font-display text-5xl text-primary mt-1 mb-2">Contacto</h1>
       <p className="font-body text-sm text-primary/50 mb-2">
-        Estamos aquí para ayudarte. Puedes escribirnos o llamarnos.
+        Estamos aquí para ayudarte. Escríbenos y te responderemos lo antes posible.
       </p>
       <GoldenDivider className="justify-start" />
 
@@ -61,14 +60,14 @@ export default function ContactoPage() {
               />
             </div>
             <div className="flex gap-3 pt-2">
-              <Button onClick={handleEmail}
+              {CONTACTO.email && <Button onClick={handleEmail}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-serif text-[10px] tracking-widest uppercase px-6 py-5 gap-2">
                 <Mail size={12} /> Enviar email
-              </Button>
-              <Button onClick={handleWhatsApp} variant="outline"
+              </Button>}
+              {CONTACTO.whatsapp && <Button onClick={handleWhatsApp} variant="outline"
                 className="border-secondary/40 text-secondary hover:bg-secondary/10 rounded-none font-serif text-[10px] tracking-widest uppercase px-6 py-5 gap-2">
                 <MessageCircle size={12} /> WhatsApp
-              </Button>
+              </Button>}
             </div>
           </div>
         </div>
@@ -78,10 +77,10 @@ export default function ContactoPage() {
           <p className="font-serif text-[10px] tracking-widest uppercase text-primary/40">Información</p>
 
           {[
-            { icon: MapPin, label: 'Dirección', value: 'Iglesia de Santiago Apóstol\nMontijo, Badajoz' },
-            { icon: Mail, label: 'Email', value: 'hermandad@jhsmontijo.es' },
-            { icon: Phone, label: 'Teléfono', value: '+34 600 000 000' },
-          ].map(({ icon: Icon, label, value }) => (
+            { icon: MapPin, label: 'Dirección', value: CONTACTO.direccion },
+            { icon: Mail, label: 'Email', value: CONTACTO.email },
+            { icon: Phone, label: 'Teléfono', value: CONTACTO.telefono },
+          ].filter((d): d is typeof d & { value: string } => !!d.value).map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex gap-4">
               <div className="size-8 border border-secondary/30 flex items-center justify-center text-secondary shrink-0 mt-0.5">
                 <Icon size={14} />

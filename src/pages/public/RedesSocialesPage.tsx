@@ -29,7 +29,7 @@ export default function RedesSocialesPage() {
       s.src = 'https://connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v21.0';
       document.body.appendChild(s);
     } else {
-      (window as any).FB?.XFBML?.parse();
+      (window as Window & { FB?: { XFBML?: { parse: () => void } } }).FB?.XFBML?.parse();
     }
   }, []);
 

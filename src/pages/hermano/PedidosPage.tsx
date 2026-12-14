@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useCarritoStore } from '@/stores/carritoStore';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
-import { supabaseClient } from '@/database/supabase/Client';
+import { supabaseClient, invocarFuncion } from '@/database/supabase/Client';
 import { toast } from 'react-hot-toast';
 import { Loader2, Package } from 'lucide-react';
-import { cn, formatEur } from '@/lib/utils';
+import { cn, formatEur, mensajeDe } from '@/lib/utils';
 import type { Pedido } from '@/interfaces/Producto';
 
 type PedidoConProducto = Pedido & {
@@ -35,57 +35,42 @@ export default function PedidosPage() {
   const [pedidos, setPedidos] = useState<PedidoConProducto[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingPago, setLoadingPago] = useState<number | null>(null);
-  const [mostrarBanner, setMostrarBanner] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
+  const [mostrarBanner] = useState(() => searchParams.get('pagado') === '1');
 
   const hermanoId = sessionHermano?.hermano.id;
 
-  const fetchPedidos = useCallback(async () => {
+  useEffect(() => {
+    // Vuelta desde Stripe con ?pagado=1: el banner ya se muestra desde el estado inicial
+    if (searchParams.get('pagado') === '1') {
+      vaciarCarrito();
+      setSearchParams({}, { replace: true });
+    }
     if (!hermanoId) return;
-    const { data, error } = await supabaseClient
+    supabaseClient
       .from('pedidos')
       .select('*, productos(nombre, imagen_url)')
       .eq('hermano_id', hermanoId)
-      .order('fecha', { ascending: false });
-    if (!error && data) setPedidos(data as PedidoConProducto[]);
-  }, [hermanoId]);
-
-  useEffect(() => {
-    fetchPedidos().finally(() => setLoading(false));
-  }, [fetchPedidos]);
-
-  useEffect(() => {
-    if (searchParams.get('pagado') !== '1') return;
-    vaciarCarrito();
-    setMostrarBanner(true);
-    setSearchParams({});
-    fetchPedidos();
-  }, [searchParams, fetchPedidos, vaciarCarrito, setSearchParams]);
+      .order('fecha', { ascending: false })
+      .then(({ data, error }) => {
+        if (!error && data) setPedidos(data as PedidoConProducto[]);
+        setLoading(false);
+      });
+  }, [hermanoId, searchParams, vaciarCarrito, setSearchParams]);
 
   if (!sessionHermano) return null;
 
   const pagarPedido = async (pedido: PedidoConProducto) => {
     setLoadingPago(pedido.id);
     try {
-      const { data, error } = await supabaseClient.functions.invoke('create-checkout-session', {
-        body: {
-          type: 'pedido',
-          hermano_id: sessionHermano.hermano.id,
-          pedido_id: pedido.id,
-          nombre: pedido.productos?.nombre ?? 'Pedido',
-          total: pedido.total,
-          origin: window.location.origin,
-        },
+      const { url } = await invocarFuncion<{ url?: string }>('create-checkout-session', {
+        type: 'pedidos',
+        pedido_ids: [pedido.id],
       });
-      if (error) throw error;
-      if (data?.url) {
-        setLoadingPago(null);
-        window.location.href = data.url;
-        return;
-      }
-      throw new Error('No URL');
-    } catch (err: any) {
-      toast.error(`Error al iniciar el pago: ${err?.message ?? String(err)}`);
+      if (!url) throw new Error('No se recibió URL de pago');
+      window.location.assign(url);
+    } catch (err) {
+      toast.error(`Error al iniciar el pago: ${mensajeDe(err)}`);
     } finally {
       setLoadingPago(null);
     }

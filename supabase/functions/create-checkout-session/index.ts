@@ -1,76 +1,80 @@
+// Crea la sesión de pago de Stripe. Los importes SIEMPRE salen de la base de datos,
+// nunca del navegador, y el hermano sale del token de sesión.
+// body: { type: 'cuota' } | { type: 'pedidos', pedido_ids: number[] }
 import Stripe from 'npm:stripe@17';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+import { clienteServicio, cors, json, mensajeError, obtenerLlamante, origenPermitido } from '../_shared/comun.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!);
+const CUOTA_CENTIMOS = Number(Deno.env.get('CUOTA_ANUAL_CENTIMOS') ?? '1000');
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
-  }
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors(req) });
+  if (req.method !== 'POST') return json(req, { error: 'Método no permitido' }, 405);
 
+  const admin = clienteServicio();
   try {
-    const body = await req.json();
-    const { type, hermano_id } = body;
-    const origin = body.origin ?? req.headers.get('origin') ?? 'http://localhost:5173';
+    const llamante = await obtenerLlamante(req, admin);
+    if (!llamante) return json(req, { error: 'Inicia sesión para pagar' }, 401);
 
+    const body = await req.json();
+    const origin = origenPermitido(req);
+    const metadata: Record<string, string> = { hermano_id: String(llamante.hermanoId) };
     let line_items: Stripe.Checkout.SessionCreateParams.LineItem[];
     let success_url: string;
     let cancel_url: string;
-    const metadata: Record<string, string> = { type, hermano_id: String(hermano_id) };
 
-    if (type === 'cuota') {
+    if (body.type === 'cuota') {
+      if (llamante.estado === 'activo') return json(req, { error: 'Tu cuota ya está pagada' }, 400);
+      metadata.type = 'cuota';
       line_items = [{
         price_data: {
           currency: 'eur',
           product_data: { name: 'Cuota anual · Cofradía JHS Montijo' },
-          unit_amount: 1000,
+          unit_amount: CUOTA_CENTIMOS,
         },
         quantity: 1,
       }];
       success_url = `${origin}/mi/cuotas?pagado=1`;
-      cancel_url  = `${origin}/mi/cuotas`;
-    } else if (type === 'carrito') {
-      const items = body.items as Array<{
-        pedido_id: number;
-        nombre: string;
-        precio: number;
-        cantidad: number;
-      }>;
-      if (!Array.isArray(items) || items.length === 0) {
-        return new Response(JSON.stringify({ error: 'items must be a non-empty array' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      cancel_url = `${origin}/mi/cuotas`;
+    } else if (body.type === 'pedidos' || body.type === 'carrito' || body.type === 'pedido') {
+      // 'carrito' y 'pedido' se aceptan por compatibilidad con versiones anteriores del front
+      const ids: number[] = (Array.isArray(body.pedido_ids)
+        ? body.pedido_ids
+        : body.pedido_id != null ? [body.pedido_id]
+        : Array.isArray(body.items) ? body.items.map((i: { pedido_id: number }) => i.pedido_id) : []
+      ).map(Number).filter(Number.isInteger);
+      if (ids.length === 0 || ids.length > 50) return json(req, { error: 'Pedidos no válidos' }, 400);
+
+      const { data: pedidos, error } = await admin
+        .from('pedidos')
+        .select('id, hermano_id, cantidad, estado, productos(nombre, precio)')
+        .in('id', ids);
+      if (error) throw error;
+      if (!pedidos || pedidos.length !== new Set(ids).size) return json(req, { error: 'Pedido no encontrado' }, 404);
+
+      for (const p of pedidos) {
+        if (p.hermano_id !== llamante.hermanoId) return json(req, { error: 'Pedido no encontrado' }, 404);
+        if (p.estado !== 'pendiente') return json(req, { error: 'Ese pedido ya está pagado' }, 400);
       }
-      line_items = items.map((item) => ({
-        price_data: {
-          currency: 'eur',
-          product_data: { name: item.nombre },
-          unit_amount: Math.round(item.precio * 100),
-        },
-        quantity: item.cantidad,
-      }));
-      metadata.pedido_ids = JSON.stringify(items.map((i) => i.pedido_id));
+
+      line_items = pedidos.map((p) => {
+        const producto = Array.isArray(p.productos) ? p.productos[0] : p.productos;
+        if (!producto) throw new Error('Producto del pedido no encontrado');
+        return {
+          price_data: {
+            currency: 'eur',
+            product_data: { name: producto.nombre },
+            unit_amount: Math.round(Number(producto.precio) * 100),
+          },
+          quantity: p.cantidad,
+        };
+      });
+      metadata.type = 'pedidos';
+      metadata.pedido_ids = JSON.stringify(pedidos.map((p) => p.id));
       success_url = `${origin}/mi/pedidos?pagado=1`;
-      cancel_url  = `${origin}/mi/tienda`;
+      cancel_url = `${origin}/mi/tienda`;
     } else {
-      // Caso legacy: type === 'pedido' (un solo producto)
-      const { pedido_id, total, nombre } = body;
-      line_items = [{
-        price_data: {
-          currency: 'eur',
-          product_data: { name: nombre ?? 'Pedido · Cofradía JHS Montijo' },
-          unit_amount: Math.round(total * 100),
-        },
-        quantity: 1,
-      }];
-      metadata.pedido_id = String(pedido_id);
-      success_url = `${origin}/mi/pedidos?pagado=1`;
-      cancel_url  = `${origin}/mi/tienda`;
+      return json(req, { error: 'Tipo de pago no válido' }, 400);
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -78,24 +82,14 @@ Deno.serve(async (req) => {
       line_items,
       success_url,
       cancel_url,
-      automatic_payment_methods: { enabled: true },
       locale: 'es',
       metadata,
     });
 
-    if (!session.url) {
-      return new Response(JSON.stringify({ error: 'Stripe did not return a checkout URL' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-    return new Response(JSON.stringify({ url: session.url }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    if (!session.url) return json(req, { error: 'Stripe no devolvió la URL de pago' }, 502);
+    return json(req, { url: session.url });
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err) }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    console.error('create-checkout-session:', mensajeError(err));
+    return json(req, { error: 'No se pudo iniciar el pago. Inténtalo de nuevo.' }, 500);
   }
 });

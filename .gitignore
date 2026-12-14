@@ -14,6 +14,7 @@ dist-ssr
 .claude
 .env
 .env.*
+!.env.example
 .superpowers
 jhs.txt
 supabase.txt
@@ -49,3 +50,10 @@ scripts/
 Thumbs.db
 desktop.ini
 errores.txt
+
+# Notas personales y material que no va en el repositorio público
+eva.md
+historia.md
+docs/superpowers/
+Documentacion/Usuarios_de_prueba*.pdf
+supabase/.temp/

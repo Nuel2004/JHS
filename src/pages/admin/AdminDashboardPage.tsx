@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabaseClient, supabaseAdmin } from '@/database/supabase/Client';
+import { supabaseClient } from '@/database/supabase/Client';
 import { hermanoRepository } from '@/database/repositories';
 import { SectionLabel } from '@/components/landing/Helpers';
 import { toast } from 'react-hot-toast';
@@ -53,7 +53,7 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     Promise.all([
       supabaseClient.rpc('stats_admin'),
-      supabaseAdmin
+      supabaseClient
         .from('hermanos')
         .select('id, nombre, apellidos, estado, foto_bautismo_url, bautismo_verificado')
         .eq('bautizado', true)
@@ -62,8 +62,16 @@ export default function AdminDashboardPage() {
         .order('fecha_alta', { ascending: false }),
     ]).then(([statsRes, fotosRes]) => {
       if (!statsRes.error && statsRes.data) setStats(statsRes.data);
-      if (!fotosRes.error && fotosRes.data)  setFotosPendientes(fotosRes.data as HermanoBautismo[]);
-      setLoading(false);
+      if (statsRes.error) toast.error('No se pudieron cargar las estadísticas');
+      if (fotosRes.error || !fotosRes.data) { setLoading(false); return; }
+      // Bucket privado: cada fe de bautismo se ve con una URL firmada temporal
+      Promise.all((fotosRes.data as HermanoBautismo[]).map(async (h) => ({
+        ...h,
+        foto_bautismo_url: (await hermanoRepository.urlFirmadaBautismo(h.foto_bautismo_url)) ?? '',
+      }))).then((conUrl) => {
+        setFotosPendientes(conUrl.filter((h) => h.foto_bautismo_url));
+        setLoading(false);
+      });
     });
   }, []);
 
@@ -116,7 +124,7 @@ export default function AdminDashboardPage() {
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {fotosPendientes.map((h) => {
-                  const esPDF = h.foto_bautismo_url.toLowerCase().endsWith('.pdf');
+                  const esPDF = h.foto_bautismo_url.toLowerCase().split('?')[0].endsWith('.pdf');
                   return (
                     <button
                       type="button"
@@ -249,7 +257,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Imagen o PDF */}
-                {fotoAmpliada.foto_bautismo_url.toLowerCase().endsWith('.pdf') ? (
+                {fotoAmpliada.foto_bautismo_url.toLowerCase().split('?')[0].endsWith('.pdf') ? (
                   <div className="flex flex-col items-center gap-3 py-12 text-primary/30">
                     <FileText size={40} />
                     <p className="font-body text-sm">Archivo PDF, usa "Abrir original" para verlo</p>

@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { refrescarHermano } from '@/hooks/useSincronizarSesion';
 import { useAuthStore } from '@/stores/authStore';
 import { SectionLabel, GoldenDivider } from '@/components/landing/Helpers';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle2, Clock, CreditCard, Home, Loader2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
-import { supabaseClient } from '@/database/supabase/Client';
+import { invocarFuncion } from '@/database/supabase/Client';
+import { mensajeDe } from '@/lib/utils';
+import { CONTACTO } from '@/lib/contacto';
 
 export default function CuotasPage() {
   const { sessionHermano } = useAuthStore();
@@ -12,17 +16,39 @@ export default function CuotasPage() {
   const activo = hermano.estado === 'activo';
   const anioActual = new Date().getFullYear();
   const [loadingStripe, setLoadingStripe] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const vieneDePago = searchParams.get('pagado') === '1';
+
+  // Al volver de Stripe el webhook puede tardar unos segundos: se consulta hasta ver la cuota activa
+  useEffect(() => {
+    if (!vieneDePago) return;
+    let intentos = 0;
+    let cancelado = false;
+    const comprobar = async () => {
+      const h = await refrescarHermano();
+      if (cancelado) return;
+      if (h?.estado === 'activo') {
+        toast.success('¡Cuota pagada! Ya eres Hermano Cofrade.');
+        setSearchParams({}, { replace: true });
+      } else if (++intentos < 8) {
+        setTimeout(comprobar, 2000);
+      } else {
+        toast('Pago recibido. Tu cuota se activará en unos minutos.', { icon: '⏳' });
+        setSearchParams({}, { replace: true });
+      }
+    };
+    comprobar();
+    return () => { cancelado = true; };
+  }, [vieneDePago, setSearchParams]);
 
   const handlePagarStripe = async () => {
     setLoadingStripe(true);
     try {
-      const { data, error } = await supabaseClient.functions.invoke('create-checkout-session', {
-        body: { type: 'cuota', hermano_id: hermano.id, origin: window.location.origin },
-      });
-      if (error) throw error;
-      if (data?.url) window.location.href = data.url;
-    } catch (err: any) {
-      toast.error(`Error al iniciar el pago: ${err?.message ?? String(err)}`);
+      const { url } = await invocarFuncion<{ url?: string }>('create-checkout-session', { type: 'cuota' });
+      if (!url) throw new Error('No se recibió URL de pago');
+      window.location.assign(url);
+    } catch (err) {
+      toast.error(`Error al iniciar el pago: ${mensajeDe(err)}`);
     } finally {
       setLoadingStripe(false);
     }
@@ -98,7 +124,7 @@ export default function CuotasPage() {
           <li>La cuota anual es de 10 € por hermano.</li>
           <li>El pago activa tu cuenta como Hermano Cofrade.</li>
           <li>Puedes elegir tu puesto en la procesión una vez activado.</li>
-          <li>Para dudas: <a href="mailto:hermandad@jhsmontijo.es" className="text-secondary">hermandad@jhsmontijo.es</a></li>
+          {CONTACTO.email && <li>Para dudas: <a href={`mailto:${CONTACTO.email}`} className="text-secondary">{CONTACTO.email}</a></li>}
         </ul>
       </div>
     </div>

@@ -87,7 +87,7 @@ function EditPanel({ hermano, onClose, onSaved, onDeleted }: EditPanelProps) {
 
   const eliminar = async () => {
     setEliminando(true);
-    const { error } = await hermanoRepository.eliminar(hermano.id, hermano.auth_id);
+    const { error } = await hermanoRepository.eliminar(hermano.id);
     if (error) { toast.error(error); setEliminando(false); return; }
     toast.success(`${hermano.nombre} eliminado`);
     onDeleted(hermano.id);
@@ -368,7 +368,7 @@ function CreatePanel({ onClose, onCreated }: CreatePanelProps) {
 
           <div className="space-y-1.5">
             <Label className="text-[9px] uppercase tracking-widest text-primary/50">Contraseña temporal</Label>
-            <Input className="rounded-none border-secondary/30 bg-background text-sm" type="password"
+            <Input className="rounded-none border-secondary/30 bg-background text-sm" type="password" minLength={8}
               value={form.password} onChange={(e) => set('password', e.target.value)} />
           </div>
 
@@ -485,7 +485,12 @@ export default function AdminSuperadminPage() {
     });
   };
 
-  useEffect(() => { cargar(); }, []);
+  useEffect(() => {
+    hermanoRepository.obtenerTodos().then(({ data }) => {
+      setHermanos(data ?? []);
+      setLoading(false);
+    });
+  }, []);
 
   const filtrados = hermanos.filter((h) =>
     `${h.nombre} ${h.apellidos} ${h.email} ${h.rol}`.toLowerCase().includes(filtro.toLowerCase())

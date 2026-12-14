@@ -3,11 +3,13 @@ import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useReadingModeStore } from '../stores/readingModeStore';
+import { useSincronizarSesion } from '../hooks/useSincronizarSesion';
 
 export default function GlobalLayout() {
   const [showTop, setShowTop] = useState(false);
   const { isReadingMode } = useReadingModeStore();
   const location = useLocation();
+  useSincronizarSesion();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 400);

@@ -37,3 +37,10 @@ export function traducirError(msg: string | undefined): string {
                                                            return 'Error de conexión. Comprueba tu internet';
   return msg;
 }
+
+/** Mensaje legible de cualquier error capturado en un catch. */
+export function mensajeDe(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === 'object' && error && 'message' in error) return String((error as { message: unknown }).message);
+  return String(error);
+}

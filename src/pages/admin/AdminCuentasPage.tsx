@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { PedidoAdmin } from '@/interfaces/Producto';
 import { hermanoRepository, productoRepository } from '@/database/repositories';
 import type { Hermano } from '@/interfaces/Hermano';
 import { SectionLabel } from '@/components/landing/Helpers';
@@ -23,7 +24,7 @@ const MARGEN_TIENDA = 0.30;
 const COSTE_TIENDA  = 1 - MARGEN_TIENDA; // 0.70
 
 // Las palmas se compran para los cofrades: coste 100%, sin margen
-const esPalma = (p: any) => String(p.productos?.nombre ?? '').toLowerCase().includes('palma');
+const esPalma = (p: PedidoAdmin) => String(p.productos?.nombre ?? '').toLowerCase().includes('palma');
 
 // ── Legacy Gastos tab ─────────────────────────────────────────────────────────
 type CategoriaGasto = 'Material' | 'Mantenimiento' | 'Personal' | 'Otros';
@@ -252,7 +253,7 @@ function CuentasHermanosTab({ hermanos }: { hermanos: Hermano[] }) {
 }
 
 // ── Tab 2: Ingresos de tienda ─────────────────────────────────────────────────
-function IngresostiendaTab({ pedidos }: { pedidos: any[] }) {
+function IngresostiendaTab({ pedidos }: { pedidos: PedidoAdmin[] }) {
   const [filtroEstado, setFiltroEstado] = useState<'todos' | 'pendiente' | 'pagado' | 'entregado'>('todos');
 
   const filtrados = filtroEstado === 'todos'
@@ -299,7 +300,7 @@ function IngresostiendaTab({ pedidos }: { pedidos: any[] }) {
         {filtrados.length === 0 ? (
           <p className="text-center font-body text-sm text-primary/35 py-10">Sin pedidos en esta categoría.</p>
         ) : (
-          filtrados.map((ped: any) => {
+          filtrados.map((ped: PedidoAdmin) => {
             const badge = PEDIDO_ESTADO_COLOR[ped.estado] ?? PEDIDO_ESTADO_COLOR.pendiente;
             return (
               <div key={ped.id}>
@@ -363,7 +364,7 @@ function IngresostiendaTab({ pedidos }: { pedidos: any[] }) {
 }
 
 // ── Tab 3: Gastos de tienda ───────────────────────────────────────────────────
-function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: any[] }) {
+function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: PedidoAdmin[] }) {
   const [gastos, setGastos] = useState<GastoTienda[]>(() => {
     try {
       const stored = localStorage.getItem(GASTOS_KEY);
@@ -407,11 +408,11 @@ function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: any[] }) {
   };
 
   const palmasPedidos  = pedidosVendidos.filter(esPalma);
-  const otrosPedidos   = pedidosVendidos.filter((p: any) => !esPalma(p));
+  const otrosPedidos   = pedidosVendidos.filter((p: PedidoAdmin) => !esPalma(p));
 
   const totalGastos        = gastos.reduce((acc, g) => acc + g.importe, 0);
-  const totalPalmas        = palmasPedidos.reduce((acc: number, p: any) => acc + Number(p.total), 0);
-  const totalOtros         = otrosPedidos.reduce((acc: number, p: any) => acc + Number(p.total) * COSTE_TIENDA, 0);
+  const totalPalmas        = palmasPedidos.reduce((acc: number, p: PedidoAdmin) => acc + Number(p.total), 0);
+  const totalOtros         = otrosPedidos.reduce((acc: number, p: PedidoAdmin) => acc + Number(p.total) * COSTE_TIENDA, 0);
   const totalCombinado     = totalGastos + totalPalmas + totalOtros;
 
   return (
@@ -526,7 +527,7 @@ function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: any[] }) {
                   Palmas: coste completo · automático ({palmasPedidos.length})
                 </p>
               </div>
-              {palmasPedidos.map((p: any) => (
+              {palmasPedidos.map((p: PedidoAdmin) => (
                 <div key={`palma-${p.id}`} className="grid grid-cols-12 gap-3 px-4 py-3 items-center bg-amber-50/30 hover:bg-amber-50/50 transition-colors">
                   <div className="col-span-8 md:col-span-4">
                     <p className="font-serif text-sm text-primary">
@@ -557,7 +558,7 @@ function GastosTiendaTab({ pedidosVendidos }: { pedidosVendidos: any[] }) {
                   Coste otros productos, automático ({otrosPedidos.length}) · margen {Math.round(MARGEN_TIENDA * 100)}%
                 </p>
               </div>
-              {otrosPedidos.map((p: any) => (
+              {otrosPedidos.map((p: PedidoAdmin) => (
                 <div key={`coste-${p.id}`} className="grid grid-cols-12 gap-3 px-4 py-3 items-center bg-blue-50/20 hover:bg-blue-50/40 transition-colors">
                   <div className="col-span-8 md:col-span-4">
                     <p className="font-serif text-sm text-primary">
@@ -597,7 +598,7 @@ function BalanceTab({
   pedidos,
 }: {
   hermanos: Hermano[];
-  pedidos: any[];
+  pedidos: PedidoAdmin[];
 }) {
   const [movimientos, setMovimientos] = useState<MovimientoManual[]>(() => {
     try {
@@ -1156,7 +1157,7 @@ function EstadisticasTab({
   gastosTotales,
 }: {
   hermanos: Hermano[];
-  pedidos: any[];
+  pedidos: PedidoAdmin[];
   gastosTotales: number;
 }) {
   const hoy = new Date();
@@ -1172,12 +1173,12 @@ function EstadisticasTab({
   const pedidosVendidos    = pedidos.filter((p) => p.estado === 'pagado' || p.estado === 'entregado');
   const pedidosPendientesArr = pedidos.filter((p) => p.estado === 'pendiente');
   const recaudadoCuotas    = activos * CUOTA_ANUAL;
-  const recaudadoTienda    = pedidosVendidos.reduce((acc: number, p: any) => acc + Number(p.total), 0);
-  const costosProductos    = pedidosVendidos.reduce((acc: number, p: any) => acc + (esPalma(p) ? Number(p.total) : Number(p.total) * COSTE_TIENDA), 0);
+  const recaudadoTienda    = pedidosVendidos.reduce((acc: number, p: PedidoAdmin) => acc + Number(p.total), 0);
+  const costosProductos    = pedidosVendidos.reduce((acc: number, p: PedidoAdmin) => acc + (esPalma(p) ? Number(p.total) : Number(p.total) * COSTE_TIENDA), 0);
   const tasaCobro          = hermanos.length > 0 ? Math.round((activos / hermanos.length) * 100) : 0;
   const cuotaNoRecaudada   = pendientes * CUOTA_ANUAL;
   const pedidosPendientesCount = pedidosPendientesArr.length;
-  const pedidosPendientesTotal = pedidosPendientesArr.reduce((acc: number, p: any) => acc + Number(p.total), 0);
+  const pedidosPendientesTotal = pedidosPendientesArr.reduce((acc: number, p: PedidoAdmin) => acc + Number(p.total), 0);
   const ticketMedio        = pedidosVendidos.length > 0 ? recaudadoTienda / pedidosVendidos.length : 0;
   const activosConFecha    = hermanos.filter((h) => h.estado === 'activo' && h.fecha_alta);
   const veteranos10        = activosConFecha.filter((h) => calcAnios(h.fecha_alta) >= 10).length;
@@ -1297,10 +1298,12 @@ function EstadisticasTab({
 // ── Página principal ──────────────────────────────────────────────────────────
 export default function AdminCuentasPage() {
   const [hermanos, setHermanos] = useState<Hermano[]>([]);
-  const [pedidos, setPedidos]   = useState<any[]>([]);
+  const [pedidos, setPedidos]   = useState<PedidoAdmin[]>([]);
   const [loading, setLoading]   = useState(true);
   const [tab, setTab]           = useState<'cuotas' | 'tienda' | 'gastos' | 'balance' | 'antiguedad' | 'estadisticas'>('cuotas');
-  const [gastosTotales, setGastosTotales] = useState(() => {
+  // Se vuelve a leer al cambiar de pestaña, por si se han añadido gastos en "Gastos"
+  const gastosTotales = useMemo(() => {
+    void tab;
     try {
       const stored = localStorage.getItem(GASTOS_KEY);
       if (stored) {
@@ -1309,7 +1312,7 @@ export default function AdminCuentasPage() {
       }
     } catch { /* noop */ }
     return 0;
-  });
+  }, [tab]);
 
   useEffect(() => {
     Promise.all([
@@ -1322,17 +1325,6 @@ export default function AdminCuentasPage() {
     });
   }, []);
 
-  useEffect(() => {
-    if (tab === 'cuotas') {
-      try {
-        const stored = localStorage.getItem(GASTOS_KEY);
-        if (stored) {
-          const parsed: GastoTienda[] = JSON.parse(stored);
-          setGastosTotales(parsed.reduce((acc, g) => acc + g.importe, 0));
-        }
-      } catch { /* noop */ }
-    }
-  }, [tab]);
 
   const activos = hermanos.filter((h) => h.estado === 'activo').length;
 

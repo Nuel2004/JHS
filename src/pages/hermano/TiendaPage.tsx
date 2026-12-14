@@ -5,10 +5,10 @@ import { useAuthStore } from '@/stores/authStore';
 import { useCarritoStore } from '@/stores/carritoStore';
 import type { Producto } from '@/interfaces/Producto';
 import { SectionLabel } from '@/components/landing/Helpers';
-import { supabaseClient, supabaseAdmin } from '@/database/supabase/Client';
+import { supabaseClient, invocarFuncion } from '@/database/supabase/Client';
 import { toast } from 'react-hot-toast';
 import { Loader2, Package, ShoppingCart } from 'lucide-react';
-import { formatEur } from '@/lib/utils';
+import { formatEur, mensajeDe } from '@/lib/utils';
 import CartDrawer from '@/components/tienda/CartDrawer';
 
 function localImage(p: Producto): string | null {
@@ -65,41 +65,26 @@ export default function TiendaPage() {
         .slice(0, failedIndex)
         .map((r) => r.data!.id);
       if (successIds.length > 0) {
-        await supabaseAdmin.from('pedidos').delete().in('id', successIds);
+        await supabaseClient.from('pedidos').delete().in('id', successIds);
       }
       toast.error('Error al registrar el pedido. Inténtalo de nuevo.');
       setLoadingCheckout(false);
       return;
     }
 
-    const pedidosCreados = resultados.map((r, i) => ({
-      pedido_id: r.data!.id,
-      nombre: items[i].producto.nombre,
-      precio: items[i].producto.precio,
-      cantidad: items[i].cantidad,
-    }));
+    // Solo se mandan los ids: el servidor calcula los importes desde la base de datos
+    const pedidoIds = resultados.map((r) => r.data!.id);
 
     try {
-      const { data: stripeData, error: stripeError } = await supabaseClient.functions.invoke(
-        'create-checkout-session',
-        {
-          body: {
-            type: 'carrito',
-            hermano_id: hermanoId,
-            items: pedidosCreados,
-            origin: window.location.origin,
-          },
-        },
-      );
-      if (stripeError) throw stripeError;
-      if (stripeData?.url) {
-        window.location.href = stripeData.url;
-        return;
-      }
-      throw new Error('No se recibió URL de pago');
-    } catch (err: any) {
-      const msg = err?.message ?? String(err);
-      toast.error(`Error al iniciar el pago: ${msg}`);
+      const { url } = await invocarFuncion<{ url?: string }>('create-checkout-session', {
+        type: 'pedidos',
+        pedido_ids: pedidoIds,
+      });
+      if (!url) throw new Error('No se recibió URL de pago');
+      window.location.assign(url);
+      return;
+    } catch (err) {
+      toast.error(`Error al iniciar el pago: ${mensajeDe(err)}`);
     }
     setLoadingCheckout(false);
   };

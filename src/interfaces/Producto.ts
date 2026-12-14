@@ -36,3 +36,9 @@ export interface ProductoCreate {
   imagen_url?: string | null;
   activo?: boolean;
 }
+
+/** Pedido con los datos relacionados que trae el panel de admin */
+export interface PedidoAdmin extends Pedido {
+  hermanos?: { nombre: string; apellidos: string } | null;
+  productos?: { nombre: string } | null;
+}

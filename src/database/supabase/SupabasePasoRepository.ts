@@ -1,6 +1,6 @@
 // src/database/supabase/SupabasePasoRepository.ts
-import { supabaseClient, supabaseAdmin } from './Client';
-import { traducirError } from '@/lib/utils';
+import { supabaseClient } from './Client';
+import { traducirError, mensajeDe } from '@/lib/utils';
 import type { PasoRepository } from '../repositories/PasoRepository';
 import type { Paso } from '../../interfaces/Paso';
 
@@ -12,13 +12,13 @@ export class SupabasePasoRepository implements PasoRepository {
         .from('pasos_gps').select('*').order('id');
       if (error) throw error;
       return { data };
-    } catch (error: any) {
-      return { error: traducirError(error.message) };
+    } catch (error) {
+      return { error: traducirError(mensajeDe(error)) };
     }
   }
 
   async activar(id: number, adminId: number): Promise<{ error?: string }> {
-    const { error } = await supabaseAdmin
+    const { error } = await supabaseClient
       .from('pasos_gps')
       .update({ activa: true, admin_id: adminId, ultima_actualizacion: new Date().toISOString() })
       .eq('id', id);
@@ -26,7 +26,7 @@ export class SupabasePasoRepository implements PasoRepository {
   }
 
   async desactivar(id: number): Promise<{ error?: string }> {
-    const { error } = await supabaseAdmin
+    const { error } = await supabaseClient
       .from('pasos_gps')
       .update({ activa: false, latitud_actual: null, longitud_actual: null })
       .eq('id', id);
@@ -34,7 +34,7 @@ export class SupabasePasoRepository implements PasoRepository {
   }
 
   async actualizarGPS(id: number, lat: number, lng: number): Promise<{ error?: string }> {
-    const { error } = await supabaseAdmin
+    const { error } = await supabaseClient
       .from('pasos_gps')
       .update({
         latitud_actual: lat,
@@ -46,7 +46,7 @@ export class SupabasePasoRepository implements PasoRepository {
   }
 
   suscribirRealtime(onCambio: (paso: Paso) => void): () => void {
-    const channel = supabaseAdmin
+    const channel = supabaseClient
       .channel('pasos-gps')
       .on(
         'postgres_changes',
@@ -55,6 +55,6 @@ export class SupabasePasoRepository implements PasoRepository {
       )
       .subscribe();
 
-    return () => { supabaseAdmin.removeChannel(channel); };
+    return () => { supabaseClient.removeChannel(channel); };
   }
 }

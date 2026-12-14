@@ -15,15 +15,15 @@ export default function CartDrawer({ open, onClose, onCheckout, loadingCheckout 
   const [confirmarVaciar, setConfirmarVaciar] = useState(false);
 
   useEffect(() => {
-    if (!open) {
-      setConfirmarVaciar(false);
-      return;
-    }
+    if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      setConfirmarVaciar(false); // al cerrar el carrito se olvida la confirmación
+    };
   }, [open, onClose]);
 
   return (

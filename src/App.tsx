@@ -1,5 +1,16 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { lazy, Suspense, type ComponentType } from 'react';
+import { Loader2 } from 'lucide-react';
+
+// El panel de admin (con gráficas) se descarga solo cuando entra un admin
+function Diferida({ C }: { C: ComponentType }) {
+  return (
+    <Suspense fallback={<div className="flex justify-center py-24"><Loader2 size={24} className="animate-spin text-secondary" /></div>}>
+      <C />
+    </Suspense>
+  );
+}
 
 // Guards
 import { PublicRoute, ProtectedRoute, AdminRoute, CofradeRoute, SuperadminRoute } from './router/guards';
@@ -31,14 +42,14 @@ import PuestoPage from './pages/hermano/PuestoPage';
 import CuotasPage from './pages/hermano/CuotasPage';
 
 // Admin
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
-import AdminHermanosPage from './pages/admin/AdminHermanosPage';
-import AdminNoticiasPage from './pages/admin/AdminNoticiasPage';
-import AdminGPSPage from './pages/admin/AdminGPSPage';
-import AdminCuentasPage from './pages/admin/AdminCuentasPage';
-import AdminProcesionPage from './pages/admin/AdminProcesionPage';
-import AdminTiendaPage from './pages/admin/AdminTiendaPage';
-import AdminSuperadminPage from './pages/admin/AdminSuperadminPage';
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'));
+const AdminHermanosPage = lazy(() => import('./pages/admin/AdminHermanosPage'));
+const AdminNoticiasPage = lazy(() => import('./pages/admin/AdminNoticiasPage'));
+const AdminGPSPage = lazy(() => import('./pages/admin/AdminGPSPage'));
+const AdminCuentasPage = lazy(() => import('./pages/admin/AdminCuentasPage'));
+const AdminProcesionPage = lazy(() => import('./pages/admin/AdminProcesionPage'));
+const AdminTiendaPage = lazy(() => import('./pages/admin/AdminTiendaPage'));
+const AdminSuperadminPage = lazy(() => import('./pages/admin/AdminSuperadminPage'));
 
 // Hermano — tienda
 import TiendaPage from './pages/hermano/TiendaPage';
@@ -116,13 +127,13 @@ const router = createBrowserRouter([
           {
             element: <AdminLayout />,
             children: [
-              { path: '/admin/dashboard', element: <AdminDashboardPage /> },
-              { path: '/admin/hermanos', element: <AdminHermanosPage /> },
-              { path: '/admin/noticias', element: <AdminNoticiasPage /> },
-              { path: '/admin/gps', element: <AdminGPSPage /> },
-              { path: '/admin/cuentas', element: <AdminCuentasPage /> },
-              { path: '/admin/procesion', element: <AdminProcesionPage /> },
-              { path: '/admin/tienda', element: <AdminTiendaPage /> },
+              { path: '/admin/dashboard', element: <Diferida C={AdminDashboardPage} /> },
+              { path: '/admin/hermanos', element: <Diferida C={AdminHermanosPage} /> },
+              { path: '/admin/noticias', element: <Diferida C={AdminNoticiasPage} /> },
+              { path: '/admin/gps', element: <Diferida C={AdminGPSPage} /> },
+              { path: '/admin/cuentas', element: <Diferida C={AdminCuentasPage} /> },
+              { path: '/admin/procesion', element: <Diferida C={AdminProcesionPage} /> },
+              { path: '/admin/tienda', element: <Diferida C={AdminTiendaPage} /> },
             ],
           },
           // Rutas exclusivas de superadmin
@@ -132,7 +143,7 @@ const router = createBrowserRouter([
               {
                 element: <AdminLayout />,
                 children: [
-                  { path: '/admin/superadmin', element: <AdminSuperadminPage /> },
+                  { path: '/admin/superadmin', element: <Diferida C={AdminSuperadminPage} /> },
                 ],
               },
             ],

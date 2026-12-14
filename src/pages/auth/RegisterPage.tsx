@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { hermanoRepository } from "@/database/repositories";
+import type { Genero } from "@/interfaces/Hermano";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,7 @@ export default function RegisterPage() {
     const [bautizado, setBautizado] = useState<boolean | null>(null);
     const [fotoBautismo, setFotoBautismo] = useState<File | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const [aceptaPrivacidad, setAceptaPrivacidad] = useState(false);
 
     const [formData, setFormData] = useState({
         nombre: "",
@@ -44,6 +46,7 @@ export default function RegisterPage() {
         if (!formData.genero) { toast.error("Selecciona un género"); return; }
         if (bautizado === null) { toast.error("Indica si estás bautizado"); return; }
         if (bautizado && !fotoBautismo) { toast.error("Adjunta una fotografía de tu fe de bautismo"); return; }
+        if (!aceptaPrivacidad) { toast.error("Debes aceptar la política de privacidad"); return; }
 
         const camposTexto = [
             [formData.nombre.trim(), 'El nombre es obligatorio'],
@@ -111,7 +114,7 @@ export default function RegisterPage() {
                             </div>
                             <div className="space-y-2">
                                 <Label className="text-[10px] uppercase tracking-widest text-primary/70">Género *</Label>
-                                <Select onValueChange={v => setFormData(prev => ({ ...prev, genero: v as any }))}>
+                                <Select onValueChange={v => setFormData(prev => ({ ...prev, genero: v as Genero }))}>
                                     <SelectTrigger className="w-full bg-white border-secondary/30 rounded-none h-10">
                                         <SelectValue placeholder="Seleccionar..." />
                                     </SelectTrigger>
@@ -214,6 +217,22 @@ export default function RegisterPage() {
                             <Input required type="password" autoComplete="new-password" minLength={8} className="bg-background border-secondary/30 rounded-none" value={formData.password} onChange={set("password")} />
                             <p className="text-[10px] text-primary/40">Mínimo 8 caracteres</p>
                         </div>
+
+                        <label className="flex items-start gap-3 cursor-pointer font-body text-[11px] leading-relaxed text-primary/70">
+                            <input
+                                type="checkbox"
+                                required
+                                checked={aceptaPrivacidad}
+                                onChange={(e) => setAceptaPrivacidad(e.target.checked)}
+                                className="mt-0.5 size-4 accent-[var(--color-secondary)] shrink-0"
+                            />
+                            <span>
+                                He leído y acepto la{" "}
+                                <Link to="/privacidad" target="_blank" className="text-secondary hover:underline">política de privacidad</Link>.
+                                Entiendo que mis datos de hermano y la fe de bautismo revelan creencias religiosas y
+                                que la Cofradía solo los usará para gestionar mi pertenencia a ella.
+                            </span>
+                        </label>
 
                         <Button
                             type="submit"

@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'react-hot-toast';
 import { Plus, Pencil, Trash2, EyeOff, Star, Loader2, Paperclip, X, FileText } from 'lucide-react';
-import { supabaseAdmin } from '@/database/supabase/Client';
+import { supabaseClient } from '@/database/supabase/Client';
 
 const VACIA: NoticiaCreate = { titulo: '', cuerpo: '', imagen_url: '', destacada: false, publicada: true };
 
@@ -62,7 +62,7 @@ export default function AdminNoticiasPage() {
       imagenUrl = url;
     } else if (imagenUrl && imagenUrl.startsWith('http') && !imagenUrl.includes('supabase.co')) {
       // URL externa: re-subir a Supabase Storage para que sea persistente
-      const { data, error } = await supabaseAdmin.functions.invoke('upload-image-from-url', {
+      const { data, error } = await supabaseClient.functions.invoke('upload-image-from-url', {
         body: { url: imagenUrl, bucket: 'noticias' },
       });
       if (error || !data?.url) {

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 // ── Constantes ────────────────────────────────────────────────────────────────
 
-export const PUESTOS = [
+const PUESTOS = [
   { id: 'Cruz de Guía',  label: 'Cruz de Guía',  desc: 'Abre el cortejo',                  color: 'text-amber-700  border-amber-400/40  bg-amber-50'  },
   { id: 'Estandarte',    label: 'Estandarte',     desc: 'Portador del estandarte',          color: 'text-primary    border-primary/30    bg-primary/5' },
   { id: 'Ciriales',      label: 'Ciriales',       desc: 'Portador de cirios procesionales', color: 'text-yellow-700 border-yellow-400/40 bg-yellow-50' },

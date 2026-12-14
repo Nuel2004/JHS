@@ -47,8 +47,8 @@ export default function ResetPasswordPage() {
       toast.error('Las contraseñas no coinciden.');
       return;
     }
-    if (form.password.length < 6) {
-      toast.error('La contraseña debe tener al menos 6 caracteres.');
+    if (form.password.length < 8) {
+      toast.error('La contraseña debe tener al menos 8 caracteres.');
       return;
     }
     setLoading(true);

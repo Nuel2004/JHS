@@ -2,7 +2,7 @@
 
 Plataforma digital oficial de la Cofradía **"Jesús Salvador de los Hombres"** de Montijo, Badajoz. Gestión de hermanos, seguimiento GPS en tiempo real de la procesión, tienda oficial y panel de administración completo.
 
-> **Estado:** En desarrollo activo · Mayo 2026
+> **Estado:** En producción · revisión de seguridad en diciembre de 2026 · [jhs-woad.vercel.app](https://jhs-woad.vercel.app)
 
 ---
 
@@ -71,7 +71,6 @@ Plataforma digital oficial de la Cofradía **"Jesús Salvador de los Hombres"** 
 | Iconos | lucide-react | 1.8.0 |
 | Notificaciones | react-hot-toast | 2.6.0 |
 | i18n | i18next + react-i18next | 26.0.4 / 17.0.3 |
-| IA (chatbot) | @google/generative-ai (Gemini) | 0.24.1 |
 
 ---
 
@@ -112,15 +111,23 @@ La aplicación estará disponible en `http://localhost:5173`.
 Crea un archivo `.env` en la raíz del proyecto con las siguientes variables:
 
 ```env
-# Supabase
+# Supabase (Project Settings → API Keys)
 VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
-VITE_SUPABASE_ANON_KEY=tu_service_role_key
-
-# Google Gemini (chatbot, opcional)
-VITE_GEMINI_API_KEY=tu_gemini_api_key
+VITE_SUPABASE_ANON_KEY=tu_clave_anon_o_publishable
 ```
 
-> **Importante:** `VITE_SUPABASE_ANON_KEY` debe contener la **service_role key** de Supabase (no la anon key), para que las operaciones de administración puedan bypassear Row Level Security de forma controlada.
+> **Importante:** en el front va **solo la clave pública** (`anon` / `sb_publishable_…`). La clave `service_role` / `sb_secret_…` da acceso total a la base de datos y **nunca** debe llevar el prefijo `VITE_`: Vite la metería en el JavaScript que descarga cualquier visitante. La app se niega a arrancar si detecta una clave secreta en el front.
+
+Secretos de las Edge Functions (`supabase secrets set …`, nunca en el front):
+
+| Secreto | Uso |
+|---------|-----|
+| `STRIPE_SECRET_KEY` | Crear sesiones de pago |
+| `STRIPE_WEBHOOK_SECRET` | Verificar la firma de los webhooks |
+| `SITE_URL` | Orígenes permitidos (CORS y vuelta de Stripe), separados por comas |
+| `CUOTA_ANUAL_CENTIMOS` | Opcional, importe de la cuota (por defecto 1000) |
+
+`SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` las inyecta Supabase automáticamente.
 
 > **Nunca** subas el archivo `.env` al repositorio. Está incluido en `.gitignore`.
 
@@ -274,8 +281,21 @@ La base de datos usa **PostgreSQL** a través de Supabase con **Row Level Securi
 
 | Función | Propósito |
 |---------|-----------|
-| `create-checkout-session` | Crea una sesión de pago en Stripe para cuota o carrito |
-| `stripe-webhook` | Recibe eventos de Stripe y actualiza pedidos/estado del hermano |
+| `registrar-hermano` | Alta pública: crea el usuario, sube la fe de bautismo al bucket privado y crea la ficha con rol `hermano` |
+| `admin-usuarios` | Crear y eliminar cuentas desde el panel (comprueba que quien llama es superadmin) |
+| `create-checkout-session` | Sesión de pago de Stripe. Los importes salen de la base de datos y el hermano del token, nunca del navegador |
+| `stripe-webhook` | Recibe eventos de Stripe (firma verificada) y marca pedidos pagados o activa la cuota |
+| `upload-image-from-url` | Importa una imagen por URL a `noticias`/`productos` (solo admin, https, máx. 5 MB) |
+
+### Seguridad (RLS)
+
+Toda la autorización vive en la base de datos: `supabase/migrations/20261214000000_seguridad_rls.sql`.
+
+- Funciones `es_admin()`, `es_superadmin()` y `mi_hermano_id()` usadas por las políticas.
+- Cada hermano ve y edita solo su ficha; un trigger impide que cambie su rol, estado o verificaciones. Los roles solo los cambia un superadmin.
+- Los pedidos los crea el propio hermano, pero el **total lo calcula un trigger** con el precio de la base de datos.
+- La fe de bautismo está en un bucket **privado**: solo la ven su dueño y los admin, mediante URLs firmadas de 10 minutos.
+- Probado con un Postgres local simulando visitante, hermano, admin, superadmin y webhook.
 
 ### Realtime
 
@@ -303,11 +323,20 @@ npm run build
 
 ### Checklist de Supabase antes de producción
 
-- [ ] Buckets `bautismos`, `noticias` y `productos` creados (acceso público)
-- [ ] RLS habilitado en todas las tablas
+- [ ] Ejecutar `supabase/migrations/20261214000000_seguridad_rls.sql` en el SQL Editor (crea buckets, RLS y triggers)
+- [ ] `VITE_SUPABASE_ANON_KEY` en Vercel = clave **anon/publishable**
 - [ ] Realtime habilitado en `procesion_estado` y `pasos_gps`
-- [ ] Edge Functions `create-checkout-session` y `stripe-webhook` desplegadas
-- [ ] Enum `rol_usuario` incluye `hermano`, `admin` y `superadmin`
+- [ ] Secretos de las funciones configurados (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SITE_URL`)
+- [ ] Funciones desplegadas:
+  ```bash
+  supabase functions deploy registrar-hermano --no-verify-jwt
+  supabase functions deploy stripe-webhook --no-verify-jwt
+  supabase functions deploy admin-usuarios
+  supabase functions deploy create-checkout-session
+  supabase functions deploy upload-image-from-url
+  ```
+- [ ] Webhook de Stripe apuntando a `…/functions/v1/stripe-webhook` con los eventos `checkout.session.completed` y `checkout.session.async_payment_succeeded`
+- [ ] Sin cuentas de prueba con contraseñas conocidas en producción
 
 ---
 
@@ -327,7 +356,8 @@ npm run build
 ## Aspectos técnicos destacados
 
 - **Patrón Repository** — Los componentes React no conocen Supabase directamente. Interactúan con interfaces, lo que hace el código desacoplado y testeable.
-- **Dos clientes Supabase** — `supabaseClient` (con sesión del usuario, sujeto a RLS) y `supabaseAdmin` (service_role, para operaciones privilegiadas sin exponer credenciales al usuario).
+- **Seguridad en el servidor** — el navegador solo tiene la clave pública; los permisos los decide RLS en PostgreSQL y lo privilegiado (altas, bajas, pagos) pasa por Edge Functions que verifican el token de quien llama.
+- **Carga diferida del panel admin** — `React.lazy` separa el panel y las gráficas: el JS inicial de un visitante baja de 443 KB a 165 KB (gzip).
 - **GPS con Supabase Realtime** — `watchPosition()` del navegador envía coordenadas a la BD; WebSockets actualizan el mapa de todos los visitantes al instante.
 - **TypeScript strict** — `noUnusedLocals`, `noUnusedParameters`, sin `any` implícito.
 - **SEO completo** — Meta tags, Open Graph, Twitter Card y JSON-LD Schema.org en `index.html`.
@@ -338,10 +368,12 @@ npm run build
 ## Pendiente
 
 - [ ] Activar Stripe con claves de producción
-- [ ] Completar chatbot con Google Gemini API
+- [ ] Chatbot con IA (si se hace, la clave de la IA debe ir en una Edge Function, no en el front)
 - [ ] Crear archivos de traducción para i18n (español/inglés)
 - [ ] Confirmación de email en el flujo de registro
-- [ ] Añadir número de WhatsApp real en ContactoPage
+- [ ] Datos de contacto reales en `src/lib/contacto.ts` (lo que esté a `null` no se muestra)
+- [ ] Gastos de la tienda: hoy se guardan en el navegador (`localStorage`); pasarlos a una tabla
+- [ ] Descontar stock al pagar un pedido
 
 ---
 

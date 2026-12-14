@@ -81,10 +81,13 @@ export interface HermanoRepository {
   crearPorAdmin(datos: CrearPorAdminDatos): Promise<{ error?: string }>;
 
   /** Elimina un hermano de la BD y de auth — solo superadmin */
-  eliminar(hermanoId: number, authId: string | null): Promise<{ error?: string }>;
+  eliminar(hermanoId: number): Promise<{ error?: string }>;
 
   /** Sube o reemplaza la foto de bautismo desde el panel admin */
   subirFotoBautismo(authId: string, file: File): Promise<{ url?: string; error?: string }>;
+
+  /** URL temporal firmada para ver una fe de bautismo (bucket privado) */
+  urlFirmadaBautismo(valor: string): Promise<string | null>;
 
   /** Marca o desmarca la fe de bautismo como verificada — solo superadmin */
   verificarBautismo(hermanoId: number, verificado: boolean): Promise<{ error?: string }>;

@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import type { PedidoAdmin } from '@/interfaces/Producto';
 import { useAuthStore } from '@/stores/authStore';
 import { productoRepository } from '@/database/repositories';
 import type { Producto, ProductoCreate, CategoriaProducto } from '@/interfaces/Producto';
@@ -52,7 +53,7 @@ function ProductoModal({
   const [subiendo, setSubiendo] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const set = (k: keyof ProductoCreate, v: any) =>
+  const set = <K extends keyof ProductoCreate>(k: K, v: ProductoCreate[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -153,7 +154,7 @@ function ProductoModal({
             <select
               id="prod-categoria"
               value={form.categoria ?? ''}
-              onChange={(e) => set('categoria', e.target.value || null)}
+              onChange={(e) => set('categoria', (e.target.value || null) as CategoriaProducto | null)}
               className="w-full border border-secondary/20 px-3 py-2 font-body text-sm focus:outline-none focus:border-secondary bg-white"
             >
               <option value="">Sin categoría</option>
@@ -294,7 +295,7 @@ export default function AdminTiendaPage() {
   const isSuperAdmin = useAuthStore((s) => s.isSuperAdmin);
   const [tab, setTab]           = useState<Tab>('productos');
   const [productos, setProductos] = useState<Producto[]>([]);
-  const [pedidos, setPedidos]     = useState<any[]>([]);
+  const [pedidos, setPedidos]     = useState<PedidoAdmin[]>([]);
   const [loading, setLoading]     = useState(true);
 
   // Modales producto
@@ -304,17 +305,14 @@ export default function AdminTiendaPage() {
   // Estado pedido en proceso
   const [cambiandoEstado, setCambiandoEstado] = useState<number | null>(null);
 
-  const cargar = useCallback(async () => {
-    const [prods, peds] = await Promise.all([
-      productoRepository.obtenerTodos(),
-      productoRepository.obtenerTodosPedidos(),
-    ]);
-    setProductos(prods.data ?? []);
-    setPedidos(peds.data ?? []);
-    setLoading(false);
+  useEffect(() => {
+    Promise.all([productoRepository.obtenerTodos(), productoRepository.obtenerTodosPedidos()])
+      .then(([prods, peds]) => {
+        setProductos(prods.data ?? []);
+        setPedidos(peds.data ?? []);
+        setLoading(false);
+      });
   }, []);
-
-  useEffect(() => { cargar(); }, [cargar]);
 
   /* ── Acciones producto ── */
   const handleGuardarProducto = async (datos: ProductoCreate & { id?: number }) => {
@@ -501,7 +499,7 @@ export default function AdminTiendaPage() {
               No hay pedidos registrados.
             </p>
           ) : (
-            pedidos.map((ped: any) => (
+            pedidos.map((ped: PedidoAdmin) => (
               <div key={ped.id} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/20 transition-colors">
                 <div className="flex-1 min-w-0">
                   <p className="font-serif text-sm text-primary">

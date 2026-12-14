@@ -1,5 +1,5 @@
-import { supabaseClient, supabaseAdmin } from './Client';
-import { traducirError } from '@/lib/utils';
+import { supabaseClient } from './Client';
+import { traducirError, mensajeDe } from '@/lib/utils';
 import type { ProcesionRepository } from '../repositories/ProcesionRepository';
 import type { ProcesionEstado, RecorridoPunto } from '../../interfaces/Procesion';
 
@@ -11,8 +11,8 @@ export class SupabaseProcesionRepository implements ProcesionRepository {
         .from('procesion_estado').select('*').eq('id', 1).single();
       if (error) throw error;
       return { data };
-    } catch (error: any) {
-      return { error: traducirError(error.message) };
+    } catch (error) {
+      return { error: traducirError(mensajeDe(error)) };
     }
   }
 
@@ -22,13 +22,13 @@ export class SupabaseProcesionRepository implements ProcesionRepository {
         .from('recorrido_puntos').select('*').eq('activo', true).order('orden');
       if (error) throw error;
       return { data };
-    } catch (error: any) {
-      return { error: traducirError(error.message) };
+    } catch (error) {
+      return { error: traducirError(mensajeDe(error)) };
     }
   }
 
   async activar(adminId: number): Promise<{ error?: string }> {
-    const { error } = await supabaseAdmin
+    const { error } = await supabaseClient
       .from('procesion_estado')
       .update({ activa: true, admin_id: adminId, ultima_actualizacion: new Date().toISOString() })
       .eq('id', 1);
@@ -36,7 +36,7 @@ export class SupabaseProcesionRepository implements ProcesionRepository {
   }
 
   async desactivar(): Promise<{ error?: string }> {
-    const { error } = await supabaseAdmin
+    const { error } = await supabaseClient
       .from('procesion_estado')
       .update({ activa: false, latitud_actual: null, longitud_actual: null })
       .eq('id', 1);
@@ -44,7 +44,7 @@ export class SupabaseProcesionRepository implements ProcesionRepository {
   }
 
   async actualizarGPS(lat: number, lng: number): Promise<{ error?: string }> {
-    const { error } = await supabaseAdmin
+    const { error } = await supabaseClient
       .from('procesion_estado')
       .update({ latitud_actual: lat, longitud_actual: lng, ultima_actualizacion: new Date().toISOString() })
       .eq('id', 1);
@@ -52,7 +52,7 @@ export class SupabaseProcesionRepository implements ProcesionRepository {
   }
 
   suscribirRealtime(onCambio: (estado: ProcesionEstado) => void): () => void {
-    const channel = supabaseAdmin
+    const channel = supabaseClient
       .channel('procesion-gps')
       .on(
         'postgres_changes',
@@ -61,6 +61,6 @@ export class SupabaseProcesionRepository implements ProcesionRepository {
       )
       .subscribe();
 
-    return () => { supabaseAdmin.removeChannel(channel); };
+    return () => { supabaseClient.removeChannel(channel); };
   }
 }
