@@ -38,7 +38,7 @@ export function CtaFinal() {
           <Link to="/contacto">
             <Button
               variant="outline"
-              className="w-full sm:w-auto border-primary-foreground/20 text-primary-foreground/60 hover:border-secondary/50 hover:text-secondary hover:bg-transparent rounded-none font-body text-[11px] tracking-widest uppercase px-10 py-6 h-auto"
+              className="w-full sm:w-auto bg-transparent border-primary-foreground/30 text-primary-foreground/80 hover:border-secondary/50 hover:text-secondary hover:bg-transparent rounded-none font-body text-[11px] tracking-widest uppercase px-10 py-6 h-auto"
             >
               Más información
             </Button>

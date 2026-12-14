@@ -27,8 +27,11 @@
   --color-destructive-foreground: #F5F2E9;
 
   /* --- TIPOGRAFÍAS DE LA IMAGEN --- */
-  --font-display: "Noto Serif", serif; /* Headline */
-  --font-body: "Manrope", sans-serif;   /* Body y Label */
+  --font-display: "Noto Serif Variable", Georgia, serif; /* Headline */
+  --font-body: "Manrope Variable", system-ui, sans-serif; /* Body y Label */
+  /* Las clases font-serif (botones, etiquetas) usan también Noto Serif */
+  --font-serif: "Noto Serif Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
 }
 
 @layer base {

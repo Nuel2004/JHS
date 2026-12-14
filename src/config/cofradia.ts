@@ -30,6 +30,10 @@ export const COFRADIA = {
     facebook: 'https://www.facebook.com/cofradiajhs' as string | null,
   },
 
+  /** Traducción de la Biblia de los versículos del Libro de la Palabra (null = no se muestra).
+   *  PENDIENTE: que la junta elija una traducción católica (ver estudio de mejoras). */
+  traduccionBiblia: null as string | null,
+
   /** Cuota anual en euros. Debe coincidir con CUOTA_ANUAL_CENTIMOS de la Edge Function. */
   cuotaAnual: Number(import.meta.env.VITE_CUOTA_ANUAL_EUR ?? 10),
 } as const;

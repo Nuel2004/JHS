@@ -19,7 +19,7 @@ const fadeUp = (delay = 0) => ({
 
 export function HistoriaSection() {
   return (
-    <section id="historia" className="bg-background py-28 px-6">
+    <section id="historia" className="bg-background pt-12 pb-24 md:pt-16 px-6">
       <div className="max-w-4xl mx-auto">
 
         {/* Cabecera */}

@@ -13,6 +13,7 @@ const PUBLIC_LINKS = [
   { href: '/#historia', label: 'Historia' },
   { href: '/#procesion', label: 'Procesión' },
   { href: '/noticias', label: 'Noticias' },
+  { href: '/palabra', label: 'Palabra' },
   { href: '/redes-sociales', label: 'Redes' },
   { href: '/contacto', label: 'Contacto' },
 ];

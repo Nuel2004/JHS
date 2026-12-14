@@ -29,6 +29,7 @@ import RedesSocialesPage from './pages/public/RedesSocialesPage';
 import AvisoLegalPage from './pages/public/AvisoLegalPage';
 import PrivacidadPage from './pages/public/PrivacidadPage';
 import CookiesPage from './pages/public/CookiesPage';
+import PalabraPage from './pages/public/PalabraPage';
 
 // Auth
 import LoginPage from './pages/auth/LoginPage';
@@ -49,6 +50,7 @@ const AdminGPSPage = lazy(() => import('./pages/admin/AdminGPSPage'));
 const AdminCuentasPage = lazy(() => import('./pages/admin/AdminCuentasPage'));
 const AdminProcesionPage = lazy(() => import('./pages/admin/AdminProcesionPage'));
 const AdminTiendaPage = lazy(() => import('./pages/admin/AdminTiendaPage'));
+const AdminPalabraPage = lazy(() => import('./pages/admin/AdminPalabraPage'));
 const AdminSuperadminPage = lazy(() => import('./pages/admin/AdminSuperadminPage'));
 
 // Hermano — tienda
@@ -68,6 +70,7 @@ const router = createBrowserRouter([
         element: <NavbarPageLayout />,
         children: [
           { path: '/noticias', element: <NoticiasPage /> },
+          { path: '/palabra', element: <PalabraPage /> },
           { path: '/contacto', element: <ContactoPage /> },
           { path: '/redes-sociales', element: <RedesSocialesPage /> },
           { path: '/aviso-legal', element: <AvisoLegalPage /> },
@@ -134,6 +137,7 @@ const router = createBrowserRouter([
               { path: '/admin/cuentas', element: <Diferida C={AdminCuentasPage} /> },
               { path: '/admin/procesion', element: <Diferida C={AdminProcesionPage} /> },
               { path: '/admin/tienda', element: <Diferida C={AdminTiendaPage} /> },
+              { path: '/admin/palabra', element: <Diferida C={AdminPalabraPage} /> },
             ],
           },
           // Rutas exclusivas de superadmin

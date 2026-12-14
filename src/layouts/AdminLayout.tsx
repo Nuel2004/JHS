@@ -6,7 +6,7 @@ import { hermanoRepository } from '../database/repositories';
 import { toast } from 'react-hot-toast';
 import {
   LayoutDashboard, Users, Newspaper, MapPin, ShoppingBag,
-  LogOut, ChevronRight, Landmark, ListOrdered, Menu, X, Home, ShieldAlert,
+  LogOut, ChevronRight, Landmark, ListOrdered, Menu, X, Home, ShieldAlert, BookOpen,
 } from 'lucide-react';
 import { COFRADIA } from '@/config/cofradia';
 
@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { to: '/admin/noticias',    icon: Newspaper,       label: 'Noticias' },
   { to: '/admin/gps',         icon: MapPin,          label: 'GPS Procesión' },
   { to: '/admin/tienda',      icon: ShoppingBag,     label: 'Tienda' },
+  { to: '/admin/palabra',     icon: BookOpen,        label: 'Palabra' },
   { to: '/admin/superadmin',  icon: ShieldAlert,     label: 'Superadmin', superadminOnly: true },
 ] as const;
 
